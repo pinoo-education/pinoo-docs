@@ -1,3 +1,7 @@
+---
+icon: material/hand-wave
+---
+
 # Hoş Geldin
 
 Pinoo Moto Docs'a hoş geldin. Buradan Pinoo Moto kartı için hazırlanmış projelere, bilgilere ve kullanım rehberlerine erişebilirsin.
@@ -12,7 +16,7 @@ Pinoo Moto kartını metin tabanlı kodlayabilmek için bilgisayarımıza Arduin
 2. İşletim sisteminize (Windows, macOS, Linux) uygun olan en güncel kararlı sürümü indirin.
 3. İndirdiğiniz kurulum dosyasını çalıştırarak ekrandaki yönergeleri takip edin ve kurulumu tamamlayın.
 
-* [Arduino IDE Nedir? Nasıl Kullanılır?](nedir/arduino-ide-nedir-nasil-kullanilir.md)
+* [Arduino IDE Nedir? Nasıl Kullanılır?](basics/arduino-ide.md)
 
 ### Pinoo Boards Kütüphanesini Yükleme
 
@@ -23,7 +27,7 @@ Arduino IDE'nin Pinoo kart ailesini tanıması için kart kütüphanesini (board
 3. Araçlar (Tools) > Kart (Board) > Kart Yöneticisi... (Boards Manager...) adımlarını takip edin.
 4. Arama çubuğuna `Pinoo` yazın ve çıkan kart paketini Kur (Install) butonuna basarak yükleyin.
 
-* [Pinoo Boards Kütüphanesi Nedir? Nasıl Kurulur ve Kullanılır?](nedir/pinoo-boards-kutuphanesi-nedir-nasil-kurulur-ve-kullanilir.md)
+* [Pinoo Boards Kütüphanesi Nedir? Nasıl Kurulur ve Kullanılır?](basics/pinoo-boards-library.md)
 
 ### Pinoo Moto Sürücüsünü Yükleme
 
@@ -55,13 +59,13 @@ Tebrikler! Kurulum adımlarını başarıyla tamamladınız ve ilk kodunuzu Pino
 
 Bir sonraki adıma geçerek hazır proje şablonlarını ve sensör/motor kütüphane fonksiyonlarının detaylı kullanımlarını inceleyebilirsiniz!
 
-* [Pinoo Moto Kart Şeması](../moto/nedir/pinoo-moto-kart-semasi.md)
-* [Motor Kanal Haritası](../moto/motorlarin-kullanimi/motor-kanal-haritasi.md)
-* [Dahili Bileşenlerin Kullanımı](../moto/dahili-bilesenlerin-kullanimi/dahili-buzzer-nasil-kullanilir.md)
-* [Modüllerin Kullanımı](../moto/modullerin-kullanimi/led-modulu-nedir-nasil-kullanilir.md)
-* [IoT Nedir?](pinoo-moto-ve-iot-iliskisi/iot-nedir.md)
-* [iot.pinoo.io Nedir?](pinoo-moto-ve-iot-iliskisi/iot.pinoo.io-nedir.md)
-* [iot.pinoo.io ile Pinoo Moto Nasıl Kullanılır?](pinoo-moto-ve-iot-iliskisi/iot.pinoo.io-ile-pinoo-moto-nasil-kullanilir.md)
-* [Sorun Giderme](../moto/sorun-giderme.md)
+* [Pinoo Moto Kart Şeması](basics/board-map.md)
+* [Motor Kanal Haritası](motors/channel-map.md)
+* [Dahili Bileşenlerin Kullanımı](onboard/buzzer.md)
+* [Modüllerin Kullanımı](modules/led.md)
+* [IoT Nedir?](iot/what-is-iot.md)
+* [iot.pinoo.io Nedir?](iot/what-is-iot-pinoo-io.md)
+* [iot.pinoo.io ile Pinoo Moto Nasıl Kullanılır?](iot/use-with-iot-pinoo-io.md)
+* [Sorun Giderme](troubleshooting.md)
 
 </div>

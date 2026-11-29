@@ -120,6 +120,181 @@ def out_rel(src_rel: str) -> str:
     return str(p)
 
 
+# ---------------------------------------------------------------- İngilizce adresler
+# Sayfa adresleri (URL) tüm dillerde aynı İngilizce yolu kullanır; yalnız dil öneki değişir
+# (/tr/moto/modules/led/ <-> /en/moto/modules/led/).
+
+EN_FOLDERS = {
+    "nedir": "basics",
+    "modullerin-kullanimi": "modules",
+    "dahili-bilesenlerin-kullanimi": "onboard",
+    "motorlarin-kullanimi": "motors",
+    "pinoo-moto-ve-iot-iliskisi": "iot",
+    "pinoo-pi-ve-iot-iliskisi": "iot",
+    "iot-projeleri": "iot-projects",
+    "iot-videolari": "iot-videos",
+    "ornek-projeler": "projects",
+    "iot.pinoo.io-nedir": "iot-pinoo-io",
+}
+
+# (kaynak dosya adının başı ya da tamamı için düzenli ifade, İngilizce ad); sıra önemlidir
+EN_STEMS = [
+    (r"^index$", "index"),
+    (r"^pinooyu-internete", "wifi-provisioning"),
+    (r"^buton-iot", "button-iot"),
+    (r"^isik-sensoru-iot", "light-sensor-iot"),
+    (r"^sicaklik-nem-sensoru-iot", "temperature-humidity-iot"),
+    (r"^su-seviye-sensoru-iot", "water-level-iot"),
+    (r"^toprak-nem-sensoru-iot", "soil-moisture-iot"),
+    (r"^ultrasonik-mesafe-sensoru-iot", "distance-sensor-iot"),
+    (r"^hava-kararirsa", "ifttt-light-at-dusk"),
+    (r"^bir-dugmeye-bas", "esp-now"),
+    (r"^esyalari-pinoo", "smart-objects"),
+    (r"^hey-google", "google-assistant"),
+    (r"^sicakliga-gore", "automation"),
+    (r"^pinoodan-telefona", "phone-notifications"),
+    (r"^telefonla-pinooyu", "blynk"),
+    (r"^karma-proje", "mixed-project"),
+    (r"^pinoo-ile-bitkimizi", "smart-plant"),
+    (r"^iote-giris-1", "part-1-what-is-iot-pinoo-io"),
+    (r"^iote-giris-2", "part-2-esp32-and-modules"),
+    (r"^iote-giris-3", "part-3-esp32-and-iot-pinoo-io"),
+    (r"^iote-giris-4", "part-4-example-projects"),
+    (r"^gosterge-paneli", "dashboards"),
+    (r"^rule-chain", "rule-chains"),
+    (r"^alarm", "alarms"),
+    (r"^cihaz", "devices"),
+    (r"^iot\.pinoo\.io-ile", "use-with-iot-pinoo-io"),
+    (r"^pinoo-studio-ile-iot", "use-with-iot-pinoo-io"),
+    (r"gelen-veriyi", "show-data-on-iot-pinoo-io"),
+    (r"^pinoo-os-ile-iot", "iot-activation"),
+    (r"^iot\.pinoo\.io-nedir", "what-is-iot-pinoo-io"),
+    (r"^iot-", "what-is-iot"),
+    (r"^led-modulu", "led"),
+    (r"^buzzer-modulu", "buzzer"),
+    (r"^buton", "button"),
+    (r"^hareket-sensoru", "motion-sensor"),
+    (r"^egim", "tilt-sensor"),
+    (r"^lcd-ekran", "lcd"),
+    (r"^sicaklik-nem-sensoru", "temperature-humidity-sensor"),
+    (r"^toprak", "soil-moisture-sensor"),
+    (r"^su-seviye-sensoru", "water-level-sensor"),
+    (r"^ultrasonik-mesafe-sensoru", "distance-sensor"),
+    (r"^potansiyometre", "potentiometer"),
+    (r"^isik", "light-sensor"),
+    (r"^joystick", "joystick"),
+    (r"^cizgi-izleme", "line-tracker"),
+    (r"^role", "relay"),
+    (r"kart-semasi$", "board-map"),
+    (r"^pinoo-moto-nedir", "what-is-pinoo-moto"),
+    (r"^pinoo-esp32-karti-nedir", "what-is-pinoo-esp32"),
+    (r"^pinoo-pi-nedir", "what-is-pinoo-pi"),
+    (r"^arduino-ide", "arduino-ide"),
+    (r"^pinoo-boards-kutuphanesi", "pinoo-boards-library"),
+    (r"^gelistirme-ortami", "setup"),
+    (r"^kod-nasil-yuklenir", "upload-code"),
+    (r"^raspberry-pi-imager", "raspberry-pi-imager"),
+    (r"^raspberry-pi-os", "raspberry-pi-os"),
+    (r"^raspberry-pi-nedir", "what-is-raspberry-pi"),
+    (r"^pinoo-studio-nedir", "pinoo-studio"),
+    (r"^pinoo-os-nasil-kurulur", "install-pinoo-os"),
+    (r"^pinoo-os-nedir", "pinoo-os"),
+    (r"^pinoo-yazilim-merkezi", "pinoo-software-center"),
+    (r"^pinoo-welcome", "pinoo-welcome"),
+    (r"^bluetooth-kumandali-4x4", "bluetooth-4x4-car"),
+    (r"^bluetooth", "bluetooth"),
+    (r"^dahili-buzzer", "buzzer"),
+    (r"rgb-led", "rgb-led"),
+    (r"^dahili-ir", "ir-receiver"),
+    (r"^dc-girisi", "dc-input"),
+    (r"^dc-motor", "dc-motor"),
+    (r"^step-motor", "stepper-motor"),
+    (r"^servo", "servo"),
+    (r"^motor-kanal-haritasi", "channel-map"),
+    (r"^sorun-giderme", "troubleshooting"),
+    (r"^bluetooth-kumandali-4x4", "bluetooth-4x4-car"),
+]
+
+
+# Kenar çubuğu ikonları (İngilizce dosya adına göre; Material Design Icons)
+ICONS = {
+    "board-map": "map-outline", "what-is-pinoo-moto": "information-outline",
+    "what-is-pinoo-esp32": "information-outline", "what-is-pinoo-pi": "information-outline",
+    "arduino-ide": "code-braces", "pinoo-boards-library": "package-variant", "setup": "tools",
+    "upload-code": "upload", "led": "led-on", "buzzer": "volume-high", "button": "gesture-tap-button",
+    "motion-sensor": "motion-sensor", "tilt-sensor": "angle-acute", "lcd": "monitor",
+    "temperature-humidity-sensor": "thermometer", "soil-moisture-sensor": "sprout",
+    "water-level-sensor": "water", "distance-sensor": "ruler", "potentiometer": "knob",
+    "light-sensor": "brightness-6", "joystick": "gamepad-variant", "line-tracker": "vector-polyline",
+    "relay": "electric-switch", "rgb-led": "palette", "bluetooth": "bluetooth",
+    "ir-receiver": "remote", "dc-input": "power-plug", "dc-motor": "engine",
+    "stepper-motor": "cog-sync", "servo": "rotate-right", "channel-map": "sitemap",
+    "troubleshooting": "wrench", "bluetooth-4x4-car": "car", "what-is-iot": "web",
+    "what-is-iot-pinoo-io": "cloud-outline", "use-with-iot-pinoo-io": "cloud-sync",
+    "show-data-on-iot-pinoo-io": "chart-line", "iot-activation": "power", "wifi-provisioning": "wifi",
+    "button-iot": "cloud-upload", "light-sensor-iot": "cloud-upload",
+    "temperature-humidity-iot": "cloud-upload", "water-level-iot": "cloud-upload",
+    "soil-moisture-iot": "cloud-upload", "distance-sensor-iot": "cloud-upload",
+    "automation": "robot", "google-assistant": "google-assistant", "blynk": "cellphone",
+    "phone-notifications": "message-text", "esp-now": "access-point",
+    "ifttt-light-at-dusk": "weather-night", "smart-objects": "home-automation",
+    "smart-plant": "flower", "mixed-project": "puzzle", "dashboards": "view-dashboard",
+    "rule-chains": "link-variant", "alarms": "alarm-light", "devices": "chip",
+    "what-is-raspberry-pi": "raspberry-pi", "raspberry-pi-os": "raspberry-pi",
+    "raspberry-pi-imager": "raspberry-pi", "pinoo-studio": "puzzle-outline", "pinoo-os": "harddisk",
+    "install-pinoo-os": "download", "pinoo-software-center": "store", "pinoo-welcome": "hand-wave",
+}
+
+
+def page_icon(en_full: str) -> str:
+    parts = en_full[:-3].split("/")
+    name = parts[-1]
+    if name == "index":
+        if len(parts) == 2:
+            return "material/hand-wave"
+        return {"motors": "material/engine-outline", "iot-pinoo-io": "material/cloud"}.get(parts[-2], "material/folder-outline")
+    if name.startswith("part-"):
+        return "material/youtube"
+    return "material/" + ICONS.get(name, "file-document-outline")
+
+
+def with_icon(text: str, icon: str) -> str:
+    if text.startswith("---\n"):
+        return text.replace("---\n", f"---\nicon: {icon}\n", 1)
+    return f"---\nicon: {icon}\n---\n\n{text}"
+
+
+def en_path(tr_full: str) -> str:
+    """docs/tr altındaki Türkçe yol -> İngilizce yol (ör. moto/nedir/pinoo-moto-nedir.md -> moto/basics/what-is-pinoo-moto.md)."""
+    parts = tr_full.split("/")
+    folders = [EN_FOLDERS.get(p, p) for p in parts[:-1]]
+    stem = parts[-1][:-3] if parts[-1].endswith(".md") else parts[-1]
+    for pat, name in EN_STEMS:
+        if re.search(pat, stem):
+            stem = name
+            break
+    else:
+        warnings.append(f"İngilizce ad tanımlı değil: {tr_full}")
+    return "/".join(folders + [stem + ".md"])
+
+
+def relink(text: str, tr_full: str) -> str:
+    """Sayfadaki göreli .md bağlantılarını İngilizce yollara göre yeniden hesaplar."""
+    import posixpath
+    here_tr = posixpath.dirname(tr_full)
+    here_en = posixpath.dirname(en_path(tr_full))
+
+    def repl(m):
+        target = m.group(2)
+        if target.startswith(("http://", "https://", "mailto:", "#")) or ".md" not in target:
+            return m.group(0)
+        path, _, anchor = target.partition("#")
+        resolved = posixpath.normpath(posixpath.join(here_tr, path))
+        new = posixpath.relpath(en_path(resolved), here_en or ".")
+        return f"{m.group(1)}({new}{'#' + anchor if anchor else ''})"
+    return re.sub(r"(\[[^\]]*\])\(([^)\s]+)\)", repl, text)
+
+
 # ---------------------------------------------------------------- dönüştürme
 
 class Converter:
@@ -200,6 +375,18 @@ class Converter:
                 path = "../" * (self.depth + 1) + "esp32/" + resolved
         return path + ("#" + anchor if anchor else "")
 
+    def link_md(self, m) -> str:
+        """[metin](hedef "başlık") -> [metin](yeni hedef). GitBook "mention" bağlantılarında
+        metin dosya adıdır; hedef sayfanın başlığıyla değiştirilir."""
+        label, target = m.group(1), m.group(2)
+        new = self.link(target)
+        if label.endswith(".md") and not target.startswith("http"):
+            import posixpath
+            base = posixpath.dirname(self.page_rel)
+            resolved = posixpath.normpath(posixpath.join(base, urllib.parse.unquote(target.split("#")[0])))
+            label = self.titles.get(f"{self.product}/{out_rel(resolved)}", label)
+        return f"[{label}]({new})"
+
     def product_link(self, prod: str, rest: str) -> str:
         """Başka (ya da aynı) ürünün sayfasına göreli bağlantı."""
         cands = [f"{rest}.md", f"{rest}/index.md"] if rest else ["index.md"]
@@ -242,7 +429,7 @@ class Converter:
         text = re.sub(r'(?m)^\s*<div align="[^"]*"[^>]*>\s*$\n?', "", text)
         text = re.sub(r"(?m)^\s*</div>\s*$\n?", "", text)
         text = self.md_images(text)
-        text = re.sub(r"(?<!!)\[([^\]]*)\]\(([^)\s]+)\)", lambda m: f"[{m.group(1)}]({self.link(m.group(2))})", text)
+        text = re.sub(r'(?<!!)\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)', self.link_md, text)
         text = re.sub(r"\\([&\"])", r"\1", text)
         text = re.sub(r"\\\n", "<br>\n", text)
         # adımlar için yeniden açılan div'ler (yukarıda silinen </div> pinoo-steps'i korumak için işaret kullanılır)
@@ -353,8 +540,47 @@ class Converter:
 
 # ---------------------------------------------------------------- ana akış
 
+# Uzun proje başlıkları için kenar çubuğundaki kısa adlar (İngilizce dosya adına göre)
+NAV_TITLES = {
+    "wifi-provisioning": "Wi-Fi Bağlantısı (Provisioning)",
+    "button-iot": "Buton ile Veri Gönder",
+    "light-sensor-iot": "Işık Seviyesi",
+    "temperature-humidity-iot": "Sıcaklık ve Nem",
+    "water-level-iot": "Su Seviyesi",
+    "soil-moisture-iot": "Toprak Nemi",
+    "distance-sensor-iot": "Mesafe",
+    "ifttt-light-at-dusk": "IFTTT ile Gece Lambası",
+    "esp-now": "ESP-NOW ile Haberleşme",
+    "smart-objects": "Eşyaları Akıllı Yapalım",
+    "google-assistant": "Google Asistan ile Kontrol",
+    "automation": "Sıcaklığa Göre Otomasyon",
+    "phone-notifications": "Telefona Mesaj Gönder",
+    "blynk": "Blynk ile Telefon Kontrolü",
+    "mixed-project": "Karma Proje",
+    "smart-plant": "Akıllı Bitki",
+    "part-1-what-is-iot-pinoo-io": "1. Bölüm: iot.pinoo.io Nedir?",
+    "part-2-esp32-and-modules": "2. Bölüm: ESP32 ve Modülleri",
+    "part-3-esp32-and-iot-pinoo-io": "3. Bölüm: ESP32 ve iot.pinoo.io",
+    "part-4-example-projects": "4. Bölüm: Örnek Projeler",
+    "show-data-on-iot-pinoo-io": "Veriyi iot.pinoo.io'da Göster",
+    "iot-activation": "IoT Aktivasyonu",
+    "use-with-iot-pinoo-io": "iot.pinoo.io ile Kullanım",
+}
+
+
+def short_title(title: str, en_full: str = "") -> str:
+    """Kenar çubuğu için kısa başlık: 'LED Modülü Nedir? Nasıl Kullanılır?' -> 'LED Modülü'."""
+    stem = en_full.rsplit("/", 1)[-1][:-3] if en_full else ""
+    if stem in NAV_TITLES:
+        return NAV_TITLES[stem]
+    t = re.sub(r"\s+Nedir\s*(\?|&)?\s*Nasıl (Kullanılır|Kurulur ve Kullanılır|Oluşturulur)\?$", "", title)
+    t = re.sub(r"\s+Nasıl Kullanılır\?$", "", t)
+    return t
+
+
 def nav_item(prod: str, title: str, path: str, children: list) -> str:
-    target = f"{prod}/{out_rel(path)}"
+    target = en_path(f"{prod}/{out_rel(path)}")
+    title = short_title(title, target)
     if not children:
         return f'{{ {toml_str(title)} = "{target}" }}'
     inner = [f'"{target}"'] + [nav_item(prod, t, p, c) for t, p, c in children]
@@ -430,8 +656,10 @@ def main() -> int:
             orel = out_rel(rel)
             conv = Converter(prod, src_dir, orel, titles, known, first_page)
             text = conv.convert(src.read_text(encoding="utf-8"))
-            # ek sayfaların görselleri SDK deposundaki docs/gorseller'den gelir
-            out = dst / orel
+            tr_full = f"{prod}/{orel}"
+            text = relink(text, tr_full)
+            text = with_icon(text, page_icon(en_path(tr_full)))
+            out = OUT / en_path(tr_full)
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(text, encoding="utf-8")
             total += 1
@@ -478,6 +706,9 @@ def main() -> int:
                 items.append(f'{{ {toml_str(sec.title() if sec.isupper() else sec)} = [{", ".join(entries)}] }}')
         nav.append(f'  {{ {toml_str(label)} = [\n    ' + ",\n    ".join(items) + "\n  ] },")
 
+    # Üst menüde dış bağlantılar
+    nav.append('  { "Pinoo Web Sitesi" = "https://pinoo.io" },')
+    nav.append('  { "iot.pinoo.io" = "https://iot.pinoo.io" },')
     nav_block = "nav = [\n" + "\n".join(nav) + "\n]"
     toml = TOML.read_text(encoding="utf-8")
     toml, n = re.subn(r"(?ms)^nav = \[\n.*?^\]", lambda _: nav_block, toml, count=1)

@@ -23,7 +23,7 @@ for page in pages:
         for m in re.finditer(pat, body):
             line = body[: m.start()].count("\n") + 1
             problems.append(f"{rel}:{line}: {name}")
-    for m in re.finditer(r"(!?)\[[^\]]*\]\(([^)\s]+)\)", body):
+    for m in re.finditer(r'(!?)\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)', body):
         target = m.group(2)
         if target.startswith(("http://", "https://", "mailto:", "#")):
             continue
