@@ -696,6 +696,13 @@ def main() -> int:
                 except Exception as e:  # noqa: BLE001
                     warnings.append(f"{prod}: uzak görsel indirilemedi {url}: {e}")
 
+        # GitBook'tan sonra güncellenen görseller (aynı adla üzerine yazılır)
+        upd = ROOT / "tools" / "gorsel-guncellemeleri" / prod
+        if upd.is_dir():
+            for f in upd.iterdir():
+                if f.is_file():
+                    shutil.copy2(f, dst / "assets" / f.name)
+
         # gezinme
         items = []
         for sec, its in sections:
