@@ -1,7 +1,7 @@
 # Pinoo Dokümanları
 
 Pinoo Moto, Pinoo ESP32, Pinoo Pi ve IoT Pinoo dokümanlarının kaynağı. Site [Zensical](https://zensical.org) ile derlenir ve GitHub Pages'te yayınlanır:
-https://iot-pinoo.github.io/pinoo-docs/
+https://pinoo-education.github.io/pinoo-docs/
 
 ## Yapı
 

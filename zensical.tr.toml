@@ -5,10 +5,10 @@
 [project]
 site_name = "Pinoo Dokümanları"
 site_description = "Pinoo Moto, Pinoo ESP32, Pinoo Pi ve IoT Pinoo dokümanları"
-site_url = "https://iot-pinoo.github.io/pinoo-docs/tr/"
+site_url = "https://pinoo-education.github.io/pinoo-docs/tr/"
 docs_dir = "docs/tr"
 site_dir = "site/tr"
-repo_url = "https://github.com/iot-pinoo/pinoo-docs"
+repo_url = "https://github.com/pinoo-education/pinoo-docs"
 edit_uri = "edit/main/docs/tr/"
 copyright = "© 2026 Pinoo Robotics"
 extra_css = ["stylesheets/pinoo.css"]
