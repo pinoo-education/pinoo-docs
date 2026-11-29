@@ -1,10 +1,14 @@
 /* =========================================================
    Pinoo teması: fıstık yeşili ve turuncu
    ========================================================= */
-:root {
+/* Tema kendi renklerini [data-md-color-*] seçicileriyle verdiği için aynı seçicilerle eziyoruz */
+:root,
+[data-md-color-scheme="default"],
+[data-md-color-primary],
+[data-md-color-accent] {
   --pinoo-green: #8cc63f;        /* fıstık yeşili (logo) */
   --pinoo-green-dark: #5f9a1c;   /* beyaz zeminde okunaklı yeşil (yazı ve bağlantı) */
-  --pinoo-green-light: #e9f5d9;
+  --pinoo-green-light: #eef7e2;
   --pinoo-orange: #f7931e;       /* turuncu (logo) */
   --pinoo-orange-dark: #d9770a;
 
@@ -17,7 +21,11 @@
   --md-accent-fg-color--transparent: rgba(247, 147, 30, 0.12);
   --md-typeset-a-color: var(--pinoo-green-dark);
 }
-[data-md-color-scheme="slate"] {
+[data-md-color-scheme="slate"],
+[data-md-color-scheme="slate"][data-md-color-accent],
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --pinoo-green-light: rgba(140, 198, 63, 0.15);
+  --md-accent-fg-color--transparent: rgba(140, 198, 63, 0.15);
   --md-primary-fg-color: var(--pinoo-green);
   --md-primary-fg-color--dark: var(--pinoo-green);
   --md-accent-fg-color: var(--pinoo-orange);
@@ -33,15 +41,34 @@
 [data-md-color-scheme="slate"] .md-header { background-color: #1e2129; color: #f2f2f2; }
 .md-header__button.md-logo img { height: 1.9rem; width: auto; }
 .md-tabs { background-color: var(--pinoo-green); color: #ffffff; }
-.md-tabs__link { opacity: 0.85; font-weight: 600; }
-.md-tabs__link--active, .md-tabs__link:hover { opacity: 1; color: #ffffff; }
-.md-tabs__item--active .md-tabs__link { border-bottom: 3px solid var(--pinoo-orange); }
+.md-tabs__link { opacity: 0.85; font-weight: 600; color: #ffffff; }
+.md-tabs__link:hover, .md-tabs__link:focus { opacity: 1; color: #ffffff; }
+/* Seçili sekme: çizgi yok, yalnız hafif beyaz zemin */
+.md-tabs__item--active { border-bottom: none !important; }
+.md-tabs__item--active .md-tabs__link {
+  opacity: 1;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  margin-left: -0.6rem;
+  margin-right: -0.6rem;
+}
 .md-search__form { background-color: rgba(0, 0, 0, 0.05); }
 
 /* Bağlantılar: yeşil, üzerine gelince turuncu */
 .md-typeset a:hover, .md-typeset a:focus { color: var(--pinoo-orange-dark); }
-.md-nav__link--active, .md-nav__item .md-nav__link--active { color: var(--pinoo-green-dark); font-weight: 700; }
+/* Kenar çubuğunda seçili sayfa: açık yeşil zemin, koyu yeşil yazı */
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--pinoo-green-dark) !important;
+  background: var(--pinoo-green-light) !important;
+  font-weight: 700;
+}
+[data-md-color-scheme="slate"] .md-nav__link--active { color: var(--pinoo-green) !important; }
 .md-nav__link:hover { color: var(--pinoo-orange-dark) !important; }
+/* Kaydırma çubukları */
+.md-sidebar__scrollwrap, .md-typeset pre > code { scrollbar-color: var(--pinoo-green) transparent; }
 
 /* Düğmeler */
 .md-typeset .md-button { color: var(--pinoo-green-dark); border-color: var(--pinoo-green); border-radius: 2rem; }
