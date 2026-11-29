@@ -42,7 +42,10 @@
 .md-header__button.md-logo img { height: 1.9rem; width: auto; }
 .md-tabs { background-color: var(--pinoo-green); color: #ffffff; }
 /* Tüm sekmeler aynı kutu ölçüsünde; seçili olanın yalnız zemini değişir (kayma olmaz) */
-.md-tabs__item { padding-left: 0.3rem; padding-right: 0.3rem; }
+/* Temanın sekmelere verdiği üst boşluk (margin-top) yerine dikeyde ortala */
+.md-tabs__list { display: flex; align-items: center; min-height: 2.6rem; margin-top: 0; margin-bottom: 0; }
+.md-tabs__item { display: flex; align-items: center; height: auto; padding-left: 0.3rem; padding-right: 0.3rem; }
+.md-tabs__link { margin-top: 0 !important; }
 .md-tabs__link {
   opacity: 0.85;
   font-weight: 600;
