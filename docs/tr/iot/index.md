@@ -1,4 +1,3 @@
-# IoT Pinoo
+# Hoş Geldin
 
-!!! info "Aktarılıyor"
-    Bu bölümün içeriği GitBook'tan aktarılıyor. Çok yakında burada olacak.
+IoT Pinoo Docs'a hoş geldin. Buradan Pinoo ESP32 kartı için hazırlanmış örnek projelere ve iot.pinoo.io platformunun dökümanlarına erişebilirsin.
