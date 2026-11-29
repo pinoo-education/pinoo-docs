@@ -3,7 +3,7 @@ icon: material/information-outline
 ---
 
 # Pinoo ESP32 Kartı Nedir?
-![Pinoo ESP32 kartı (Shield V1.2)](../assets/pinoo-esp32-v1-2.jpg){ width="563" loading=lazy }
+![Pinoo ESP32 kartı (Shield V1.2)](../assets/pinoo-esp32-v1-2.png){ width="563" loading=lazy }
 ### **Pinoo ESP32 Kartı Nedir?**
 
 **Pinoo ESP32**, sensörler, motorlar, ekranlar ve diğer modüllerle kolayca proje geliştirmeye olanak tanıyan bir geliştirme kartıdır. Temelinde Wi-Fi ve Bluetooth destekli **ESP32 mikrodenetleyici** bulunur. Bu kart, özellikle **kodlama eğitimleri, IoT projeleri** için uygundur.

@@ -325,6 +325,14 @@ class Converter:
             name = m.group(1)
             self.assets[name] = slug_file(name)
             name = self.assets[name]
+            # tools/gorsel-guncellemeleri'nde aynı adlı (uzantısı farklı olabilir) yeni görsel varsa onu kullan
+            upd = ROOT / "tools" / "gorsel-guncellemeleri" / self.product
+            stem = name.rsplit(".", 1)[0]
+            if upd.is_dir():
+                for f in upd.iterdir():
+                    if f.is_file() and f.stem == stem:
+                        name = f.name
+                        break
         return f"{self.to_product_root()}assets/{name}"
 
     def remote_asset(self, url: str) -> str:

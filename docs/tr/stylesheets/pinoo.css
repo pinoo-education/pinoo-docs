@@ -41,19 +41,18 @@
 [data-md-color-scheme="slate"] .md-header { background-color: #1e2129; color: #f2f2f2; }
 .md-header__button.md-logo img { height: 1.9rem; width: auto; }
 .md-tabs { background-color: var(--pinoo-green); color: #ffffff; }
-.md-tabs__link { opacity: 0.85; font-weight: 600; color: #ffffff; }
-.md-tabs__link:hover, .md-tabs__link:focus { opacity: 1; color: #ffffff; }
-/* Seçili sekme: çizgi yok, yalnız hafif beyaz zemin */
-.md-tabs__item--active { border-bottom: none !important; }
-.md-tabs__item--active .md-tabs__link {
-  opacity: 1;
-  font-weight: 700;
-  background: rgba(255, 255, 255, 0.22);
+/* Tüm sekmeler aynı kutu ölçüsünde; seçili olanın yalnız zemini değişir (kayma olmaz) */
+.md-tabs__item { padding-left: 0.3rem; padding-right: 0.3rem; }
+.md-tabs__link {
+  opacity: 0.85;
+  font-weight: 600;
+  color: #ffffff;
+  padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  padding: 0.1rem 0.6rem;
-  margin-left: -0.6rem;
-  margin-right: -0.6rem;
 }
+.md-tabs__link:hover, .md-tabs__link:focus { opacity: 1; color: #ffffff; background: rgba(255, 255, 255, 0.12); }
+.md-tabs__item--active { border-bottom: none !important; }
+.md-tabs__item--active .md-tabs__link { opacity: 1; font-weight: 700; background: rgba(255, 255, 255, 0.25); }
 .md-search__form { background-color: rgba(0, 0, 0, 0.05); }
 
 /* Bağlantılar: yeşil, üzerine gelince turuncu */
@@ -107,11 +106,11 @@
   max-width: 100% !important;
   height: 190px;
   object-fit: contain;
-  background: var(--pinoo-green-light);
+  background: transparent;
   border-radius: 8px;
   margin: 0 0 0.6rem;
 }
-[data-md-color-scheme="slate"] .pinoo-cards img { background: #2a2f38; }
+
 
 /* =========================================================
    Numaralı adımlar (GitBook "stepper" karşılığı)

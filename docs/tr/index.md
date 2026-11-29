@@ -18,7 +18,7 @@ Pinoo kartlarıyla ilk projeni yapmak için ihtiyacın olan her şey burada. Kar
 
     [:octicons-arrow-right-24: Pinoo Moto'ya başla](moto/index.md)
 
--   [![Pinoo ESP32 kartı](assets/images/kart-esp32.jpg)](esp32/index.md)
+-   [![Pinoo ESP32 kartı](assets/images/kart-esp32.png)](esp32/index.md)
 
     **:material-wifi: Pinoo ESP32**
 
