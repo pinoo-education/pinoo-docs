@@ -37,3 +37,4 @@ Motor bloklarıyla çalışma süresi ve yön gibi kontroller yapılabilir.
 !!! info "Bilgi"
 
     Bu sayfa için örnek blok ve Arduino IDE kodu ayrıca eklenecek.
+

@@ -100,10 +100,6 @@ Artık Arduino IDE, WiFiManager kütüphanesini kullanabilir.
 https://espressif.github.io/arduino-esp32/package_esp32_index.json
 ```
 
-- :material-arrow-right-circle: [IoT'e Giriş 3. Bölüm: iot.pinoo.io ile ESP32 iletişimi](../iot-videos/part-3-esp32-and-iot-pinoo-io.md)
-
-Yukarıdaki videoda ESP32 kart kütüphanesi kurulumu anlatılmıştır.
-
 ***
 
 ```cpp
@@ -312,3 +308,4 @@ Tıpkı bir çalışanın işe başladığında:
 * Görev tanımı yapılması gibi.
 
 **Cihaz da internete "kabul edilir" hale gelir.**
+

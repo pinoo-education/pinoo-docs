@@ -29,12 +29,6 @@ LCD ekran, Pinoo Pi üzerindeki **8 numaralı mor-yeşil kapıya** takılır.
 /// caption
 Pinoo Pi Kartı
 ///
-### Pinoo Studio ile kullanım
-
-Videodaki örnekte ekrana yazı yazdırmayı deneyebilirsin.
-
-[https://drive.google.com/file/d/1B0FUls08UHs0fnBYOfycS6hivfwGImeM/view?usp=drive_link](https://drive.google.com/file/d/1B0FUls08UHs0fnBYOfycS6hivfwGImeM/view?usp=drive_link)
-
 ### Arduino IDE kodu
 
 ```cpp
@@ -69,3 +63,4 @@ void _delay(float seconds){
 void _loop(){ 
 } 
 ```
+

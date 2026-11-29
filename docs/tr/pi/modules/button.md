@@ -26,12 +26,6 @@ Buton modülü, Pinoo Pi üzerindeki **3-8 arasındaki mor kapılara** takılır
 /// caption
 Pinoo Pi Kartı
 ///
-### Pinoo Studio ile kullanım
-
-Videodaki adımları izleyerek butona basıldığında bir LED yakabilirsin.
-
-[https://drive.google.com/file/d/1SwnXPZ7iWXf22eRgnJdWxC9zJm9A3J8f/view?usp=drive_link](https://drive.google.com/file/d/1SwnXPZ7iWXf22eRgnJdWxC9zJm9A3J8f/view?usp=drive_link)
-
 ### Arduino IDE kodu
 
 ```cpp
@@ -60,3 +54,4 @@ void _delay(float seconds){
 void _loop(){ 
 } 
 ```
+

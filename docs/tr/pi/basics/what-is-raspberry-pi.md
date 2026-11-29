@@ -61,3 +61,4 @@ Hazırsan şu sayfalara geç:
 
 * [Raspberry Pi OS Nedir?](raspberry-pi-os.md)
 * [Pinoo OS Nedir?](pinoo-os.md)
+

@@ -36,3 +36,4 @@ Bu bileşen kartın üstünde yer alır. Harici alıcı takmadan deneyebilirsin.
 !!! info "Bilgi"
 
     Bu sayfa için örnek blok ve Arduino IDE kodu ayrıca eklenecek.
+

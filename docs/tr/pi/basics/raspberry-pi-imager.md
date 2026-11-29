@@ -40,3 +40,4 @@ Sonunda Raspberry Pi açılmaya hazır olur.
 Pinoo OS'u da bu programla karta yazarsın. Özel imaj seçip işlemi tamamlarsın.
 
 Hazırsan [Pinoo OS Nasıl Kurulur?](install-pinoo-os.md) sayfasına geç.
+

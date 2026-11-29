@@ -37,10 +37,6 @@ Pinoo Pi Kartı
 
 Röle çıkışını açıp kapatarak bağlı cihazı kontrol edebilirsin.
 
-!!! info "Bilgi"
-
-    Bu sayfa için uygulama videosu ayrıca eklenecek.
-
 ### Arduino IDE kodu
 
 ```cpp
@@ -67,3 +63,4 @@ void _delay(float seconds){
 void _loop(){ 
 } 
 ```
+

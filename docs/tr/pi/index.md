@@ -44,3 +44,4 @@ Kurulumdan sonra bu bağlantılarla sistemi ve modülleri daha hızlı tanıyabi
 * [Pinoo Welcome Nedir?](basics/pinoo-welcome.md)
 * [Dahili Bileşenlerin Kullanımı](onboard/rgb-led.md)
 * [Modüllerin Kullanımı](modules/board-map.md)
+

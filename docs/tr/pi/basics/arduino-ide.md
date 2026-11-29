@@ -49,3 +49,4 @@ Basit mantık şöyledir:
 * **Arduino IDE** — Metin tabanlı kodlama sunarak daha ayrıntılı kullanmanı sağlar.
 
 İkisi de işe yarar. Seçeceğin araç seviyene ve hedefine bağlıdır.
+

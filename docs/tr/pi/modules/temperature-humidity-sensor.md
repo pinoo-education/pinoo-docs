@@ -27,12 +27,6 @@ Sıcaklık-nem sensörü, Pinoo Pi üzerindeki **3-8 arasındaki mor kapılara**
 /// caption
 Pinoo Pi Kartı
 ///
-### Pinoo Studio ile kullanım
-
-Videodaki örnekte sıcaklık ve nem değerlerini ekranda göstermeyi deneyebilirsin.
-
-[https://drive.google.com/file/d/1pWjs9NqKk2rcqphPYKefuaTEYGX_XPsL/view?usp=drive_link](https://drive.google.com/file/d/1pWjs9NqKk2rcqphPYKefuaTEYGX_XPsL/view?usp=drive_link)
-
 ### Arduino IDE kodu
 
 ```cpp
@@ -78,3 +72,4 @@ void _delay(float seconds){
 void _loop(){ 
 } 
 ```
+

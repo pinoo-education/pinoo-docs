@@ -28,12 +28,6 @@ Su seviye sensörü, Pinoo Pi üzerindeki **1 ve 2 numaralı kırmızı kapılar
 /// caption
 Pinoo Pi Kartı
 ///
-### Pinoo Studio ile kullanım
-
-Videodaki örnekte su seviyesini okuyup ekranda gösterebilirsin.
-
-[https://drive.google.com/file/d/1cR6GWIzdzNVXv9pFzCtdyoxpnuWYjf7O/view?usp=drive_link](https://drive.google.com/file/d/1cR6GWIzdzNVXv9pFzCtdyoxpnuWYjf7O/view?usp=drive_link)
-
 ### Arduino IDE kodu
 
 ```cpp
@@ -73,3 +67,4 @@ void _delay(float seconds){
 void _loop(){ 
 } 
 ```
+

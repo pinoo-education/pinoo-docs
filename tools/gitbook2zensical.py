@@ -40,9 +40,11 @@ IOT_KEEP = {
     "nedir/iot.pinoo.io-nedir/rule-chain-nedir-nasil-olusturulur.md",
     "nedir/iot.pinoo.io-nedir/alarm-nedir-nasil-olusturulur.md",
     "nedir/iot.pinoo.io-nedir/cihaz-nedir-nasil-olusturulur.md",
-    "iot-videolari/iote-giris-1.-bolum-iot.pinoo.io-nedir.md",
-    "iot-videolari/iote-giris-4.-bolum-iste-yapilabilecek-ornek-projeler.md",
 }
+
+# Bu ürünlerde videolar kaldırılır (2026-11-29 kararı); "IoT Videoları" sayfaları da aktarılmaz.
+NO_VIDEO = {"esp32", "iot", "pi"}
+NO_VIDEO_FOLDERS = ("iot-videolari/",)
 
 # GitBook'ta yayınlanmamış ama aktarılacak ek sayfalar: (ürün, hedef yol, kaynak dosya, bölüm adı)
 EXTRA_PAGES = [
@@ -50,6 +52,29 @@ EXTRA_PAGES = [
      ROOT.parent / "moto-taslak" / "sayfalar" / "ornek-projeler" / "bluetooth-kumandali-4x4-araba.md",
      "Örnek Projeler"),
 ]
+
+# Elle yazılan (GitBook'ta olmayan) bölümler: dönüştürücü bu klasörleri silmez, menüde ürünün en üstüne koyar.
+# (ürün, klasör, menü başlığı, [(menü adı, dosya), ...])
+HANDWRITTEN = [
+    ("esp32", "quick-start", "Hızlı Başlangıç", [
+        ("Başlarken", "index.md"),
+        ("1. Kartını Tanı", "meet-the-board.md"),
+        ("2. Programları Kur", "install.md"),
+        ("3. Kartı Bilgisayara Bağla", "connect.md"),
+        ("4. İlk Kodunu Yükle", "first-code.md"),
+        ("5. İlk Modülünü Tak", "first-module.md"),
+    ]),
+]
+
+# Aktarılan sayfalara eklenecek notlar (Türkçe kaynak yolu -> (konum, metin)); konum: "top" ya da "bottom"
+QS_NOTE = ('!!! tip "Yeni başlıyorsan"\n\n'
+           '    Kurulumu, kartı bağlamayı ve ilk kodu adım adım, resimlerle anlatan '
+           '[Hızlı Başlangıç Kılavuzu]({rel}quick-start/index.md)\'nu izle.\n')
+PAGE_NOTES = {
+    "esp32/index.md": ("top", QS_NOTE.format(rel="")),
+    "esp32/nedir/gelistirme-ortami-hazirliklari.md": ("bottom", QS_NOTE.format(rel="../")),
+    "esp32/nedir/kod-nasil-yuklenir.md": ("bottom", QS_NOTE.format(rel="../")),
+}
 
 # GitBook site ve alan (space) adresleri -> ürün klasörü
 SITE_URLS = {
@@ -256,6 +281,35 @@ def page_icon(en_full: str) -> str:
     if name.startswith("part-"):
         return "material/youtube"
     return "material/" + ICONS.get(name, "file-document-outline")
+
+
+def strip_videos(text: str, product: str) -> str:
+    """Video gömmelerini, video bağlantılarını, videoya değinen cümleleri ve içi boşalan başlıkları kaldırır."""
+    lines = text.split("\n")
+    out = []
+    video_sentence = re.compile(
+        r"^\s*(#+\s*)?\**\s*(Kurulum Videosu|Videoyu izleyerek|Videomuzu izleyerek|Videodaki |Yukarıdaki videoda)", re.I)
+    drive_line = re.compile(r"^\s*\[https://drive\.google\.com[^\]]*\]\(https://drive\.google\.com[^)]*\)\s*$")
+    MARK = "\x00VIDEO\x00"
+    for ln in lines:
+        if 'class="pinoo-video' in ln or video_sentence.search(ln):
+            out.append(MARK)
+            continue
+        if product == "pi" and drive_line.match(ln):
+            out.append(MARK)
+            continue
+        if ("iot-videos/" in ln or "iot-videolari/" in ln) and ln.lstrip().startswith(("-", "*")):
+            continue
+        out.append(ln)
+    text = "\n".join(out)
+    # yalnız "video eklenecek" diyen bilgi kutuları
+    text = re.sub(r'(?m)^!!! \w+ "[^"]*"\n\n    [^\n]*video[^\n]*\n', "", text, flags=re.I)
+    # yalnız video içeren bölümlerin başlıkları: başlık + (boş satır | video işareti)* + sonraki başlık/son
+    text = re.sub(r"(?m)^(#{2,6}) [^\n]*\n(?:(?:[ \t]*|\x00VIDEO\x00)\n)*\x00VIDEO\x00\n(?:[ \t]*\n)*(?=(#{1,6}) |\Z)",
+                  lambda m: "" if m.group(2) is None or len(m.group(2)) <= len(m.group(1)) else m.group(0),
+                  text + "\n")
+    text = text.replace(MARK + "\n", "").replace(MARK, "")
+    return re.sub(r"\n{3,}", "\n\n", text)
 
 
 def with_icon(text: str, icon: str) -> str:
@@ -627,6 +681,11 @@ def main() -> int:
                 return [(t, p, filt(c)) for t, p, c in items if p in IOT_KEEP]
             sections = [(s, filt(items)) for s, items in sections]
             sections = [(s, i) for s, i in sections if i]
+        if prod in NO_VIDEO:
+            def nov(items):
+                return [(t, p, nov(c)) for t, p, c in items if not p.startswith(NO_VIDEO_FOLDERS)]
+            sections = [(s, nov(items)) for s, items in sections]
+            sections = [(s, i) for s, i in sections if i]
         extra = [e for e in EXTRA_PAGES if e[0] == prod]
         for _, rel, path, sec in extra:
             h1 = re.search(r"(?m)^# (.+)$", path.read_text(encoding="utf-8"))
@@ -651,9 +710,19 @@ def main() -> int:
     total = 0
     for prod, label, src_dir, sections, pages, extra in plans:
         dst = OUT / prod
+        keep_dirs = {}
+        for hp, folder, _, _ in HANDWRITTEN:
+            if hp == prod and (dst / folder).is_dir():
+                tmp = ROOT / ".cache" / f"elle-yazilan-{prod}-{folder}"
+                if tmp.exists():
+                    shutil.rmtree(tmp)
+                shutil.copytree(dst / folder, tmp)
+                keep_dirs[folder] = tmp
         if dst.exists():
             shutil.rmtree(dst)
         (dst / "assets").mkdir(parents=True)
+        for folder, tmp in keep_dirs.items():
+            shutil.copytree(tmp, dst / folder)
         extra_src = {rel: path for _, rel, path, _ in extra}
         remote: dict[str, str] = {}
         for title, rel in pages:
@@ -665,6 +734,16 @@ def main() -> int:
             conv = Converter(prod, src_dir, orel, titles, known, first_page)
             text = conv.convert(src.read_text(encoding="utf-8"))
             tr_full = f"{prod}/{orel}"
+            if prod in NO_VIDEO:
+                text = strip_videos(text, prod)
+            if tr_full in PAGE_NOTES:
+                where, note = PAGE_NOTES[tr_full]
+                if where == "bottom":
+                    text = text.rstrip("\n") + "\n\n" + note
+                else:
+                    h1 = re.search(r"(?m)^# .+\n", text)
+                    pos = h1.end() if h1 else 0
+                    text = text[:pos] + "\n" + note + "\n" + text[pos:]
             text = relink(text, tr_full)
             text = with_icon(text, page_icon(en_path(tr_full)))
             out = OUT / en_path(tr_full)
@@ -713,6 +792,10 @@ def main() -> int:
 
         # gezinme
         items = []
+        for hp, folder, sec_title, pages_ in HANDWRITTEN:
+            if hp == prod:
+                entries = [f'{{ {toml_str(t)} = "{prod}/{folder}/{f}" }}' for t, f in pages_]
+                items.append(f'{{ {toml_str(sec_title)} = [{", ".join(entries)}] }}')
         for sec, its in sections:
             entries = [nav_item(prod, t or titles.get(f"{prod}/{out_rel(p)}", p), p, c) for t, p, c in its]
             if sec is None:

@@ -108,3 +108,4 @@ Seri monitörde (115200 baud) sensörü eğince ya da sarsınca `EGIM / DARBE VA
 ## Sonraki Adım
 
 Diğer modülleri keşfetmek için [Modüllerin Kullanımı](led.md) bölümüne, hangi modülün hangi kapıya takıldığını görmek için [Kart Şeması](../basics/board-map.md) sayfasına bak.
+

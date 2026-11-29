@@ -16,6 +16,6 @@ Arduino geliştirme ortamı için aşağıdaki adımları izleyerek Arduino IDE'
 4. **Yükleyin**: İnen dosyayı açın ve kurulum talimatlarını izleyerek Arduino IDE’yi yükleyin.
 5. **Ayarlar**: Kurulum tamamlandıktan sonra Arduino IDE’yi açarak Arduino kartınız için gerekli ayarları yapın.
 
-**Kurulum Videosu**
+!!! tip "Yeni başlıyorsan"
 
-<div class="pinoo-video"><iframe src="https://www.youtube-nocookie.com/embed/6K1f8lSmwwc" title="Video" loading="lazy" allowfullscreen></iframe></div>
+    Kurulumu, kartı bağlamayı ve ilk kodu adım adım, resimlerle anlatan [Hızlı Başlangıç Kılavuzu](../quick-start/index.md)'nu izle.

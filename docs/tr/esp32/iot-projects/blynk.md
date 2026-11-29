@@ -31,8 +31,6 @@ Bu LED’i **cep telefonumuzdaki Blynk uygulamasından açıp kapatacağız**<br
 
 ***
 
-Videomuzu izleyerek kurulum adımlarını anlayabilirsiniz.
-
 ### 1. Blynk Hesabı Oluşturma
 
 #### &#x20;[https://blynk.cloud](https://blynk.cloud) adresine git
@@ -169,3 +167,4 @@ Ve bunların hepsi **uzaktan**, internetle çalışır!
 * Wi-Fi şifreni doğru girmezsen bağlantı kurulmaz
 * Blynk’e bağlanamıyorsan Wi-Fi 5GHz değil 2.4GHz olmalı
 * Kartın bağlı olduğu port doğru seçilmeli
+

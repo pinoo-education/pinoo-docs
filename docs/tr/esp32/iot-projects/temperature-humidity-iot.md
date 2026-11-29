@@ -173,3 +173,4 @@ Sıcaklık için bu ayarları yapalım.
 Nem için bu ayarları yapalım.
 
 Kaydet’e bastığımızda değerleri canlı olarak görüyorsanız işlem tamamdır.
+

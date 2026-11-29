@@ -34,10 +34,6 @@ Bunu şu şekilde düşünebilirsin:
 
 ***
 
-### Videoyu izleyerek adımları anlayabilirsiniz.
-
-<div class="pinoo-video"><iframe src="https://www.youtube-nocookie.com/embed/1dvYPkM-QpQ" title="Video" loading="lazy" allowfullscreen></iframe></div>
-
 ### 1. IFTTT Üzerinden Komut Oluşturma
 
 #### IFTTT sitesine git → [https://ifttt.com](https://ifttt.com)
@@ -156,10 +152,6 @@ Bu komutla röleyi **kapatmış** olursun.
 
 ***
 
-### Videoyu izleyerek adımları anlayabilirsiniz.
-
-<div class="pinoo-video pinoo-video--short"><iframe src="https://www.youtube-nocookie.com/embed/IvZwiqel6Mw" title="Video" loading="lazy" allowfullscreen></iframe></div>
-
 ### 5. Google Home Uygulamasıyla Eşleştir
 
 1. **Google Home** uygulamasını telefonunuza indirin
@@ -186,3 +178,4 @@ Google Asistan’a şöyle diyebilirsin:
 * Röle üzerinden 220V cihaz kontrol ediyorsan, **izolasyonlu röle modülü** kullan
 * Kablolamada uzman biriyle çalış
 * Webhook bağlantılarında token’i kimseyle paylaşma
+

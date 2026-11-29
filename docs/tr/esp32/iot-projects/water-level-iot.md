@@ -157,3 +157,4 @@ RPC_Response ledKontrol(const RPC_Data &data) {
 Ayarları yapalım. Ardından “Ekle” düğmesine basalım.
 
 Kaydet’e bastığımızda değerleri canlı olarak görüyorsanız işlem tamamdır.
+

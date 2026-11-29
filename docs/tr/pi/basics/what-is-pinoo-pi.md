@@ -73,3 +73,4 @@ Devam etmeden önce şu sayfalar işini kolaylaştırır:
 * [Raspberry Pi Nedir?](what-is-raspberry-pi.md)
 * [Pinoo Studio Nedir?](pinoo-studio.md)
 * [Pinoo Pi Kart Şeması](../modules/board-map.md)
+

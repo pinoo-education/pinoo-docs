@@ -38,3 +38,4 @@ DC güç girişi, karta dışarıdan enerji vermek için kullanılan yerdir.
 !!! warning "Dikkat"
 
     Güç bağlantısı yapılırken acele etme. Yanlış adaptör seçimi karta zarar verebilir.
+

@@ -27,3 +27,4 @@ Bir projeye başlamadan önce şemaya bakman işini kolaylaştırır. Böylece y
     Bir modül çalışmıyorsa önce doğru kapıya takılı olup olmadığını kontrol et.
 
 ![](../assets/pinoo-pi-sema.png){ loading=lazy }
+

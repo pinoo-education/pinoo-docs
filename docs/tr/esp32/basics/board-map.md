@@ -106,3 +106,4 @@ Arduino IDE'de kodu yüklemeden önce **Araçlar > Kart > Pinoo ESP32 Boards > P
 
 * [Pinoo ESP32 Kartı Nedir?](what-is-pinoo-esp32.md)
 * [Modüllerin Kullanımı](../modules/led.md)
+

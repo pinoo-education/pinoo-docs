@@ -30,12 +30,6 @@ Pinoo Pi Kartı
 
     Kırmızı kapılar analog modüller içindir. Bu sensör de ölçüm değeri ürettiği için analog çalışır.
 
-### Pinoo Studio ile kullanım
-
-Videodaki örnekte toprak nemini ekranda göstermeyi deneyebilirsin.
-
-[https://drive.google.com/file/d/1EdPb32mkvmfVP_dGEUfv0ha5zRExwI0X/view?usp=drive_link](https://drive.google.com/file/d/1EdPb32mkvmfVP_dGEUfv0ha5zRExwI0X/view?usp=drive_link)
-
 ### Arduino IDE kodu
 
 ```cpp
@@ -75,3 +69,4 @@ void _delay(float seconds){
 void _loop(){ 
 } 
 ```
+

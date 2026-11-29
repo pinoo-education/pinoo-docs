@@ -178,3 +178,4 @@ Her iki karta yukarıdaki kodlar yüklendikten ve devre bağlantıları yapıld�
 * **Verici karttaki butona basıldığında**,
 * **Alıcı karttaki LED yanacak**,
 * **Buton bırakıldığında LED sönecektir**.
+

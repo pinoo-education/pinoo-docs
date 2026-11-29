@@ -117,3 +117,4 @@ Seri monitörde (115200 baud) X ve Y eksen değerleri ile butonun durumu yazar. 
 ## Sonraki Adım
 
 Diğer modülleri keşfetmek için [Modüllerin Kullanımı](led.md) bölümüne, hangi modülün hangi kapıya takıldığını görmek için [Kart Şeması](../basics/board-map.md) sayfasına bak.
+

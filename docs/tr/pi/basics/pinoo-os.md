@@ -45,3 +45,4 @@ Yani sistemi kurduktan sonra daha az ayar yaparsın. Projeye daha hızlı geçer
 ### Sonraki adım
 
 Kuruluma geçmek için [Pinoo OS Nasıl Kurulur?](install-pinoo-os.md) sayfasını aç.
+

@@ -32,10 +32,6 @@ Bu projede:
 
 ***
 
-Videomuzu izleyerek kurulum adımlarını anlayabilirsiniz.
-
-<div class="pinoo-video"><iframe src="https://www.youtube-nocookie.com/embed/-l19hty9aqI" title="Video" loading="lazy" allowfullscreen></iframe></div>
-
 ### 1. Tilt Sensörü Nereye Bağlanır?
 
 Tilt sensörü, sarsıntıyı/hareketi algılar.<br>
@@ -266,3 +262,4 @@ IFTTT bu olayı yakalayıp → SMS tetikliyor.
 * Tilt sensörünü düzgün bağladığınızdan emin olun (GND yanlış bağlanırsa çalışmaz)
 * SMS çalışmıyorsa e-posta bildirimi veya Google Asistan ile entegrasyon deneyin
 * IFTTT’de “activity” kısmından tetiklenip tetiklenmediğini kontrol edebilirsiniz
+

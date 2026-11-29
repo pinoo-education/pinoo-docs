@@ -33,10 +33,6 @@ Pinoo Pi Kartı
 
 Joystick ile X ve Y eksen değerlerini okuyarak yön kontrolü yapabilirsin.
 
-!!! info "Bilgi"
-
-    Bu sayfa için uygulama videosu ayrıca eklenecek.
-
 ### Arduino IDE kodu
 
 ```cpp
@@ -82,3 +78,4 @@ void _delay(float seconds){
 void _loop(){ 
 } 
 ```
+

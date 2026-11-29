@@ -31,3 +31,4 @@ Kartta **10 kapı** bulunur. Kapılar dijital, analog ve I2C olarak farklı tür
 * **Kapı 10:** I2C (LCD ekran).
 
 Hangi kapının hangi pine bağlı olduğunu ve hangi modülün nereye takılacağını [Pinoo ESP32 Kart Şeması](board-map.md) sayfasında bulabilirsin.
+

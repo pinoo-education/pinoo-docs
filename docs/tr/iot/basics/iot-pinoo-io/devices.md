@@ -75,3 +75,4 @@ Oluşturmuş olduğunuz cihazın iot.pinoo.io ile iletişim kurabilmesi için;
 - :material-arrow-right-circle: [pinooyu-internete-baglayalim-provisioning-wi-fi-baglantisi-nedir.md](../../../esp32/iot-projects/wifi-provisioning.md)
 
 dökümanını incelemeniz önemle rica olunur.
+

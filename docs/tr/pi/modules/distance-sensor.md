@@ -27,12 +27,6 @@ Ultrasonik mesafe sensörü, Pinoo Pi üzerindeki **3 ve 8 numaralı mor-yeşil 
 /// caption
 Pinoo Pi Kartı
 ///
-### Pinoo Studio ile kullanım
-
-Videodaki örnekte ölçülen mesafeyi ekranda göstermeyi deneyebilirsin.
-
-[https://drive.google.com/file/d/1FqAt7nN5G9KcFp-ecfV8oafz1wa-L6Mc/view?usp=drive_link](https://drive.google.com/file/d/1FqAt7nN5G9KcFp-ecfV8oafz1wa-L6Mc/view?usp=drive_link)
-
 ### Arduino IDE kodu
 
 ```cpp
@@ -82,3 +76,4 @@ void _delay(float seconds){
 void _loop(){ 
 } 
 ```
+

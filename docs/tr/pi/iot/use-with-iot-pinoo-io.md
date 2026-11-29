@@ -47,3 +47,4 @@ Böylece sensör değerlerini sadece kart üzerinde değil, internet üzerinden 
 Pinoo Studio projeni çalıştırır. IoT platformu ise bu projenin verisini görünür hale getirir.
 
 Bir sonraki adım için [Pinoo Studio'dan Gelen Veriyi iot.pinoo.io'da Göstermek](show-data-on-iot-pinoo-io.md) sayfasına geç.
+

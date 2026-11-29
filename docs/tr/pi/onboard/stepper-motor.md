@@ -35,3 +35,4 @@ Step motor, kart üzerindeki uygun motor girişine bağlanır. Kodla kaç adım 
 !!! info "Bilgi"
 
     Bu sayfa için örnek blok ve Arduino IDE kodu ayrıca eklenecek.
+

@@ -28,12 +28,6 @@ Potansiyometre, Pinoo Pi üzerindeki **1 ve 2 numaralı kırmızı kapılara** t
 /// caption
 Pinoo Pi Kartı
 ///
-### Pinoo Studio ile kullanım
-
-Videodaki örnekte çevirdiğin değeri ekranda göstermeyi deneyebilirsin.
-
-[https://drive.google.com/file/d/1eP0o23TzKzO_I5s-JHA-g-lga3y1mgS8/view?usp=drive_link](https://drive.google.com/file/d/1eP0o23TzKzO_I5s-JHA-g-lga3y1mgS8/view?usp=drive_link)
-
 ### Arduino IDE kodu
 
 ```cpp
@@ -73,3 +67,4 @@ void _delay(float seconds){
 void _loop(){ 
 } 
 ```
+

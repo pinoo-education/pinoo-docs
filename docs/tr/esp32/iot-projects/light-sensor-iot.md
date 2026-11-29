@@ -163,3 +163,4 @@ Gelen ekranda oluşturduğunuz cihazı seçin ve “Data key” kısmını “is
 ![](../assets/image-55.png){ loading=lazy }
 
 Kaydet’e bastığımızda değerleri canlı olarak görüyorsanız işlem tamamdır.
+

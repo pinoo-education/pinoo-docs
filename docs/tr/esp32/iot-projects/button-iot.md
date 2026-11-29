@@ -140,3 +140,4 @@ void sendDataToThingsBoard(int butonStat) {
 Ayarları yapalım. Ardından “Ekle” düğmesine basalım.
 
 Kaydet’e bastığımızda değerleri canlı olarak görüyorsanız işlem tamamdır.
+

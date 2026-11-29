@@ -60,3 +60,4 @@ Tüm widget’ları ekledikten sonra:
 
 Sağ üstten "Save" tuşuna basarak gösterge panelini kaydet.<br>
 Artık gösterge panelin **canlı veriyle çalışmaya başlar.**
+

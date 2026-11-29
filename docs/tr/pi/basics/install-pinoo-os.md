@@ -83,3 +83,4 @@ Pinoo OS açılır. Pinoo ile uyumlu araçlar kullanıma hazır olur.
 Sonrasında IoT aktivasyonunu yaparak Pinoo OS'u kullanmaya başlayabilirsin.
 
 * [Pinoo OS ile IoT Aktivasyonu Nasıl Yapılır?](../iot/iot-activation.md)
+

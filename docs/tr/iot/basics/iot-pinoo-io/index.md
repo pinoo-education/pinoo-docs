@@ -150,3 +150,4 @@ Ve sen bu sistemi sadece **iot.pinoo.io’dan izliyorsun.**
 **veri toplaman**,<br>
 **otomasyon kurman** ve<br>
 **her şeyi tek yerden yönetmen** için tasarlanmış süper bir kontrol merkezidir.
+

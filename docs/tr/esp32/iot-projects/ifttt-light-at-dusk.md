@@ -117,3 +117,4 @@ Uzaktan kontrol → dünyanın neresinde olsan da cihazları yönetebilirsin
 - :material-arrow-right-circle: ['Hey Google, Lambayı Aç' Diyelim! Google Asistan ile Pinoo'yu Kontrol Etmek](google-assistant.md)
 
 - :material-arrow-right-circle: [Pinoo'dan Telefona Mesaj Gönderelim!](phone-notifications.md)
+

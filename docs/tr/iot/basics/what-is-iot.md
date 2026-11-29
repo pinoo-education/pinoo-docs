@@ -21,8 +21,6 @@ O sırada:
 <br>
 Nasıl mı? İşte bu olayın adı **IoT**, yani **Nesnelerin İnterneti**.
 
-<div class="pinoo-video"><iframe src="https://www.youtube-nocookie.com/embed/6mBO2vqLv38" title="Video" loading="lazy" allowfullscreen></iframe></div>
-
 ***
 
 ![](../assets/image-1-1.png){ loading=lazy }
@@ -176,3 +174,4 @@ Bu tüm süreç IoT sayesinde **insana ihtiyaç duymadan işler.**
 * Veriye dayalı kararlarla hatalar azalır, verim artar.
 * Sürdürülebilirlik sağlanır, israf önlenir.
 * Küresel tedarik zincirleriyle entegre olunur.
+

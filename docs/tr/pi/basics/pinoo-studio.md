@@ -56,3 +56,4 @@ Bu sürüm özellikle şunları kolaylaştırır:
 ### Sonraki adım
 
 Şimdi [Arduino IDE Nedir? Nasıl Kullanılır?](arduino-ide.md) sayfasına da göz atabilirsin.
+

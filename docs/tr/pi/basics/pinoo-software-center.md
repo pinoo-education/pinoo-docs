@@ -40,3 +40,4 @@ Pinoo Yazılım Merkezi, Pinoo OS içindeki uygulama kurma ekranıdır.
 * Tüm seviyeler
 
 Bu yapı doğru aracı daha hızlı bulmanı sağlar.
+

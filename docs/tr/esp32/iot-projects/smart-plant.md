@@ -173,3 +173,4 @@ void sendSensorDataToThingsBoard() {
 Kodumuzu yükleyelim.
 
 Kodunuz yüklendiğinde grafiklerden sıcaklık, nem ve ışık şiddeti verilerini okuyabilecek, butonu kullanarak röleyi çalıştırabileceksiniz.
+

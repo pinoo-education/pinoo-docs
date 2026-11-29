@@ -238,3 +238,4 @@ Artık ne oldu?
 * Gerçek dünya ile dijital dünya arasında bir **köprü kurdun**
 
 İstersen röleye bir **lamba**, **sulama sistemi**, **siren**, ya da başka bir cihaz bağlayarak uzaktan yönetebilirsin.
+

@@ -49,6 +49,3 @@ Kod doğrulanınca hesabın hazırlanır. Cihazın bu hesapla bağlanır.
 * Veriler panelde görünür
 * IoT projelerini uzaktan izleyebilirsin
 
-!!! info "Bilgi"
-
-    Görsel sorunlar düzeltildiğinde bu sayfaya aktivasyon videosu da eklenecek.

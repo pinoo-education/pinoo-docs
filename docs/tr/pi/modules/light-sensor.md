@@ -26,12 +26,6 @@ Işık şiddeti sensörü, Pinoo Pi üzerindeki **1 ve 2 numaralı kırmızı ka
 /// caption
 Pinoo Pi Kartı
 ///
-### Pinoo Studio ile kullanım
-
-Videodaki örnekte ışık değerini okuyup ekranda göstermeyi deneyebilirsin.
-
-[https://drive.google.com/file/d/1lnvCVYhUALOIBmnmnu-IPDkjRQOv4ck2/view?usp=drive_link](https://drive.google.com/file/d/1lnvCVYhUALOIBmnmnu-IPDkjRQOv4ck2/view?usp=drive_link)
-
 ### Arduino IDE kodu
 
 ```cpp
@@ -71,3 +65,4 @@ void _delay(float seconds){
 void _loop(){ 
 } 
 ```
+

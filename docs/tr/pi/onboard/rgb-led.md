@@ -43,3 +43,4 @@ Pinoo Studio'da RGB LED bloklarını seçip renk değişimini deneyebilirsin.
 !!! info "Bilgi"
 
     Bu sayfa için örnek blok ve Arduino IDE kodu ayrıca eklenecek.
+

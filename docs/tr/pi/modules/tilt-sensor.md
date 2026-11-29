@@ -27,12 +27,6 @@ Eğim ve darbe sensörü, Pinoo Pi üzerindeki **3-8 arasındaki mor kapılara**
 /// caption
 Pinoo Pi Kartı
 ///
-### Pinoo Studio ile kullanım
-
-Videodaki örnekte sensör darbe algıladığında LED yakmayı deneyebilirsin.
-
-[https://drive.google.com/file/d/1j2nKdrE042zbroKYWB7gem_jvTOSX-Cd/view?usp=drive_link](https://drive.google.com/file/d/1j2nKdrE042zbroKYWB7gem_jvTOSX-Cd/view?usp=drive_link)
-
 ### Arduino IDE kodu
 
 ```cpp
@@ -61,3 +55,4 @@ void _delay(float seconds){
 void _loop(){ 
 } 
 ```
+

@@ -113,3 +113,4 @@ Seri monitörde (115200 baud) ham değer ve toprak nemi (yüzde) yazar. Probu ı
 ## Sonraki Adım
 
 Diğer modülleri keşfetmek için [Modüllerin Kullanımı](led.md) bölümüne, hangi modülün hangi kapıya takıldığını görmek için [Kart Şeması](../basics/board-map.md) sayfasına bak.
+

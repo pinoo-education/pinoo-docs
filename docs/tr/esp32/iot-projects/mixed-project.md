@@ -207,3 +207,4 @@ dökümanındaki adımları takip ederek hareket algılanması durumunda SMS gö
 - :material-arrow-right-circle: ['Hey Google, Lambayı Aç' Diyelim! Google Asistan ile Pinoo'yu Kontrol Etmek](google-assistant.md)
 
 dökümanındaki adımları takip ederek Pinoo kartınızı Google Asistan ile kontrol edebilirsiniz.
+

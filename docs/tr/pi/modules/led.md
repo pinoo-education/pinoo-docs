@@ -30,12 +30,6 @@ Pinoo Pi Kartı
 
     Mor kapılar dijital modüller içindir. LED de dijital mantıkla çalışır.
 
-### Pinoo Studio ile kullanım
-
-Videodaki adımları izleyerek LED'i yakıp söndürebilirsin.
-
-[https://drive.google.com/file/d/1uCDdcolSupkCA9iKr3SmhSfMpeLNVHmH/view?usp=sharing](https://drive.google.com/file/d/1uCDdcolSupkCA9iKr3SmhSfMpeLNVHmH/view?usp=sharing)
-
 ### Arduino IDE kodu
 
 ```cpp
@@ -62,3 +56,4 @@ void _delay(float seconds){
 void _loop(){ 
 } 
 ```
+

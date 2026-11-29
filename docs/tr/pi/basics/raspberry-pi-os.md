@@ -51,3 +51,4 @@ Genel kurulum sırası şöyledir:
 
 * **Raspberry Pi OS** — Daha genel kullanım içindir.
 * **Pinoo OS** — Pinoo Pi ile uyumlu iç içe bir deneyim sunar.
+

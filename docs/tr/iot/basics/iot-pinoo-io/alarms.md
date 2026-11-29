@@ -85,3 +85,4 @@ Alarm oluşması durumunda Alarms sayfasından alarmlarınızı görüntüleyebi
 ![](../../assets/image-107.png){ loading=lazy }
 
 Ayrıca oluşan alarmlar size bildirim olarak da düşmektedir.
+

@@ -116,3 +116,4 @@ Buzzer yarım saniye öter, yarım saniye susar, sonra 200 milisaniyelik kısa b
 ## Sonraki Adım
 
 Diğer modülleri keşfetmek için [Modüllerin Kullanımı](led.md) bölümüne, hangi modülün hangi kapıya takıldığını görmek için [Kart Şeması](../basics/board-map.md) sayfasına bak.
+

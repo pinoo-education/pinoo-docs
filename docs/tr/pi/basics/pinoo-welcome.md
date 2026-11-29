@@ -30,3 +30,4 @@ Pinoo Welcome, Pinoo OS açıldığında görülen karşılama ekranıdır.
 ### Neden önemli?
 
 Yeni başlayan biri için ilk birkaç dakika çok önemlidir. Pinoo Welcome bu ilk adımı daha kolay hale getirir.
+

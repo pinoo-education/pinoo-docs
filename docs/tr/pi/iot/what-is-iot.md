@@ -55,3 +55,4 @@ Bir serada nem sensörü olduğunu düşün. Toprak kuruduğunda sistem bunu far
 Pinoo Pi, sensör verilerini toplar. Uygun kurulum yapıldığında bu veriler internet üzerinden izlenebilir.
 
 Bu noktada [iot.pinoo.io Nedir?](what-is-iot-pinoo-io.md) sayfası devreye girer.
+

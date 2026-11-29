@@ -203,3 +203,4 @@ Artık sistemimiz hazır! 🎉
 * Oda sıcaklığı **30 derecenin altına düşerse LED yanacak.**
 
 Sen hiçbir şey yapmasan bile ışık, ortamın sıcaklığına göre kendi kendine çalışacak. İşte gerçek otomasyon tam da budur!
+

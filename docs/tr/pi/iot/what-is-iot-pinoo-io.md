@@ -72,3 +72,4 @@ Rule chain, kuralları sırayla birleştirmeyi sağlar.
 ### Sonraki adım
 
 Hazırsan [Pinoo OS ile IoT Aktivasyonu Nasıl Yapılır?](iot-activation.md) sayfasına geç.
+

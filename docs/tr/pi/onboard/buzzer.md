@@ -34,3 +34,4 @@ Bu bileşen için kablo takman gerekmez. Pinoo Studio'da ses üreten bloklarla d
 !!! info "Bilgi"
 
     Bu sayfa için örnek blok ve Arduino IDE kodu ayrıca eklenecek.
+
