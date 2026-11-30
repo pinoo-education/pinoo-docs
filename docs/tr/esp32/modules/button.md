@@ -8,7 +8,7 @@ Buton modülü, kullanıcının sisteme manuel olarak giriş yapmasını sağlay
 
 !!! info "Bilgi"
 
-    **Takılabileceği kapılar:** Kapı 1, 2, 3, 4, 6, 7, 8 (dijital). Kapıların haritasını [Pinoo ESP32 Kart Şeması](../basics/board-map.md) sayfasında görebilirsin.
+    **Takılabileceği kapılar:** Kapı 1, 2, 3, 4, 5, 6, 7, 8, 9 (dijital giriş). Kapıların haritasını [Pinoo ESP32 Kart Şeması](../basics/board-map.md) sayfasında görebilirsin.
 
 ![Buton Modülü, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-buton-modulu.jpg)
 
@@ -20,11 +20,11 @@ Bu modül Pinoo ESP32 üzerinde uygun özelliklere sahip bir kapıya (door) bağ
 
 | Kart Modeli | Kullanılabilecek Kapılar (Doors) |
 | --- | --- |
-| **Pinoo ESP32** | Kapı 1, 2, 3, 4, 6, 7, 8 |
+| **Pinoo ESP32** | Kapı 1, 2, 3, 4, 5, 6, 7, 8, 9 |
 
 !!! warning "Dikkat"
 
-    Kapı 5 ve Kapı 9 yalnızca okuma yapan analog kapılardır, Kapı 10 ise I2C hattıdır. Bu modül o kapılara takılmaz.
+    Kapı 10 I2C hattıdır, bu modül oraya takılmaz.
 
 ### Bağlantı Diyagramı
 
@@ -107,7 +107,7 @@ void loop() {
 
 | Belirti | Olası neden | Çözüm |
 | --- | --- | --- |
-| Derleme hatası `E13` | Modül dijital olmayan bir kapıya tanımlandı (Kapı 5, 9 ya da 10) | `DOOR1`, `DOOR2`, `DOOR3`, `DOOR4`, `DOOR6`, `DOOR7` ya da `DOOR8` kullan |
+| Derleme hatası `E13` | Modül I2C kapısına (Kapı 10) tanımlandı | `DOOR1` ile `DOOR9` arasındaki bir kapıyı kullan |
 | Modül çalışmıyor | Kablo yanlış kapıya takılı ya da koddaki kapı farklı | Kabloyu ve koddaki `DOORn` ifadesini karşılaştır |
 
 ***

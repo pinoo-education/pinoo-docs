@@ -28,7 +28,7 @@ Bu modül Pinoo ESP32 üzerinde uygun özelliklere sahip bir kapıya (door) bağ
 
 !!! warning "Dikkat"
 
-    Kapı 5 ve Kapı 9 yalnızca okuma yapan analog kapılardır, Kapı 10 ise I2C hattıdır. Bu modül o kapılara takılmaz.
+    Kapı 5 ve Kapı 9 yalnız giriş kapısıdır, yani modüle sinyal gönderemez. Kapı 10 ise I2C hattıdır. Bu modül o kapılara takılmaz.
 
 ### Bağlantı Diyagramı
 

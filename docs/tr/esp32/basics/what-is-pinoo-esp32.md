@@ -26,7 +26,7 @@ icon: material/information-outline
 Kartta **10 kapı** bulunur. Kapılar dijital, analog ve I2C olarak farklı türdedir:
 
 * **Kapı 1 – 4:** Dijital (LED, buton, hareket sensörü gibi modüller). Ultrasonik gibi iki sinyalli modüller Kapı 3 ve 4'e takılır.
-* **Kapı 5 ve 9:** Yalnızca okuma yapan analog kapılar (ışık, potansiyometre, joystick gibi modüller).
+* **Kapı 5 ve 9:** Yalnızca okuma yapan kapılar (buton, ışık sensörü, potansiyometre gibi modüller).
 * **Kapı 6 – 8:** Hem dijital hem analog.
 * **Kapı 10:** I2C (LCD ekran).
 

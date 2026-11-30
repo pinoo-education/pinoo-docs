@@ -50,7 +50,7 @@ Kodda her kapıyı `DOOR1` … `DOOR10` adlarıyla kullanırsın. Pin numaralar�
 
 !!! warning "Dikkat"
 
-    * **Kapı 5 ve Kapı 9 yalnızca okur.** Bu kapıların pinleri (D34, D35, D36, D39) çıkış veremez. LED, buzzer gibi çıkış modülleri buraya takılmaz. Işık, potansiyometre, joystick gibi analog modüller için idealdir.
+    * **Kapı 5 ve Kapı 9 yalnızca okur.** Bu kapıların pinleri (D34, D35, D36, D39) çıkış veremez. LED, buzzer gibi çıkış modülleri buraya takılmaz. Buton, eğim ve hareket sensörü gibi giriş modülleri ile ışık, potansiyometre gibi analog modüller için uygundur.
     * **Wi-Fi açıkken Kapı 6 ve Kapı 7'den analog okuma yapılamaz.** Bu kapılar ESP32'nin ikinci analog dönüştürücüsüne (ADC2) bağlıdır ve Wi-Fi bu dönüştürücüyü kullanır. İnternete bağlı (IoT) projelerde analog sensörleri **Kapı 5, 8 ya da 9**'a tak.
     * **Kapı 6 ve Kapı 8 modüle 3,3V verir**, diğer kapılar 5V verir.
 
@@ -60,10 +60,11 @@ Kodda her kapıyı `DOOR1` … `DOOR10` adlarıyla kullanırsın. Pin numaralar�
 
 | Modül türü | Örnekler | Takılabileceği kapılar |
 | --- | --- | --- |
-| Dijital (tek sinyal) | LED, Buzzer, Buton, Hareket (PIR), Eğim ve Darbe, RGB LED, Sıcaklık-Nem | 1, 2, 3, 4, 6, 7, 8 |
+| Dijital çıkış | LED, Buzzer, RGB LED, Sıcaklık-Nem | 1, 2, 3, 4, 6, 7, 8 |
+| Dijital giriş | Buton, Hareket (PIR), Eğim ve Darbe | 1, 2, 3, 4, 5, 6, 7, 8, 9 |
 | Çift sinyal dijital | Ultrasonik mesafe | 3, 4, 6, 7, 8 |
 | Analog | Işık (LDR), Potansiyometre, Toprak nem, Su seviye | 5, 6, 7, 8, 9 (Wi-Fi açıkken 5, 8, 9) |
-| İki analog | Joystick, Çizgi izleme | 5, 6, 7, 8, 9 (Wi-Fi açıkken 5, 8, 9) |
+| İki analog | Joystick, Çizgi izleme | 6, 7, 8 (Wi-Fi açıkken 8) |
 | I2C | LCD ekran | 10 |
 
 Bir modülü yanlış türde bir kapıya tanımlarsan kod derlenirken Pinoo SDK sana hata verir.

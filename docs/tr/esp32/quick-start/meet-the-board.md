@@ -30,13 +30,17 @@ Her kapının üzerinde bir **numara** ve **renkler** var. Renkler o kapıya han
 
 | Renk | Anlamı | Örnek modüller |
 | --- | --- | --- |
-| <span class="pinoo-renk" style="background:#8a1538"></span> **Mor** ve <span class="pinoo-renk" style="background:#2e9e3e"></span> **yeşil** | **Dijital**: açık ya da kapalı, iki durumu var | LED, buton, buzzer |
-| <span class="pinoo-renk" style="background:#e02020"></span> **Kırmızı** ve <span class="pinoo-renk" style="background:#f4d000"></span> **sarı** | **Analog**: değer yavaş yavaş değişir | Işık sensörü, potansiyometre |
+| <span class="pinoo-renk" style="background:#8a1538"></span> **Mor** | **Dijital**: açık ya da kapalı, iki durumu var | LED, buton, buzzer, hareket sensörü |
+| <span class="pinoo-renk" style="background:#8a1538"></span> **Mor** ve <span class="pinoo-renk" style="background:#2e9e3e"></span> **yeşil** | **İki sinyalli dijital** | Ultrasonik mesafe sensörü |
+| <span class="pinoo-renk" style="background:#e02020"></span> **Kırmızı** | **Analog**: değer yavaş yavaş değişir | Işık sensörü, potansiyometre, toprak nemi |
+| <span class="pinoo-renk" style="background:#e02020"></span> **Kırmızı** ve <span class="pinoo-renk" style="background:#f4d000"></span> **sarı** | **İki analog**: iki değeri birden okur | Joystick, çizgi izleme |
 | <span class="pinoo-renk" style="background:#e02020"></span> **Kırmızı** ve <span class="pinoo-renk" style="background:#ffffff;border:1px solid #999"></span> **beyaz** | **I2C**: ekran gibi akıllı modüller | LCD ekran (Kapı 10) |
+
+Modüllerin üzerinde de aynı renkli etiketler var. **Modülün etiketindeki renklerin hepsi kapıda da varsa**, o modül o kapıya takılır. Örneğin joystick'in etiketi kırmızı-sarıdır, bu yüzden kırmızı ve sarı rengi olan Kapı 6, 7 ya da 8'e takılır.
 
 !!! example "Kolay hatırla"
 
-    **Mor kapı = aç/kapa işleri** (ışık yak, düğmeye bas). **Kırmızı-sarı kapı = ölçme işleri** (ne kadar aydınlık, ne kadar nemli).
+    **Mor = aç/kapa işleri** (ışık yak, düğmeye bas). **Kırmızı = ölçme işleri** (ne kadar aydınlık, ne kadar nemli).
 
 !!! warning "Kapı 5 ve Kapı 9'a dikkat"
 

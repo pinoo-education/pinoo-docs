@@ -8,7 +8,7 @@ Joystick modülü, genellikle iki boyutlu hareket kontrolü (X ve Y eksenlerinde
 
 !!! info "Bilgi"
 
-    **Takılabileceği kapılar:** Kapı 5, 6, 7, 8, 9 (iki analog). Kapıların haritasını [Pinoo ESP32 Kart Şeması](../basics/board-map.md) sayfasında görebilirsin.
+    **Takılabileceği kapılar:** Kapı 6, 7, 8 (iki analog). Kapıların haritasını [Pinoo ESP32 Kart Şeması](../basics/board-map.md) sayfasında görebilirsin.
 
 ![Joystick, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-joystick.jpg)
 
@@ -20,11 +20,11 @@ Bu modül Pinoo ESP32 üzerinde uygun özelliklere sahip bir kapıya (door) bağ
 
 | Kart Modeli | Kullanılabilecek Kapılar (Doors) |
 | --- | --- |
-| **Pinoo ESP32** | Kapı 5, 6, 7, 8, 9 |
+| **Pinoo ESP32** | Kapı 6, 7, 8 |
 
 !!! warning "Dikkat"
 
-    Bu modül iki analog sinyal kullanır (kapının pin4'ü ve pin2'si). Wi-Fi açıkken **Kapı 6 ve Kapı 7**'den analog okuma yapılamaz (ADC2). İnternete bağlı projelerde **Kapı 5, 8 ya da 9**'u kullan.
+    Bu modül iki analog sinyal kullanır (kapının pin4'ü ve pin2'si). Wi-Fi açıkken **Kapı 6 ve Kapı 7**'den analog okuma yapılamaz (ADC2). İnternete bağlı projelerde **Kapı 8**'i kullan.
 
 ### Bağlantı Diyagramı
 
@@ -109,7 +109,7 @@ Seri monitörde (115200 baud) X ve Y eksen değerleri ile butonun durumu yazar. 
 
 | Belirti | Olası neden | Çözüm |
 | --- | --- | --- |
-| Derleme hatası `E04` | Modül iki analog girişli bir kapı istiyor | `DOOR5`, `DOOR8` ya da `DOOR9` kullan |
+| Derleme hatası `E04` | Modül iki analog girişli bir kapı istiyor | `DOOR6`, `DOOR7` ya da `DOOR8` kullan |
 | Modül çalışmıyor | Kablo yanlış kapıya takılı ya da koddaki kapı farklı | Kabloyu ve koddaki `DOORn` ifadesini karşılaştır |
 
 ***

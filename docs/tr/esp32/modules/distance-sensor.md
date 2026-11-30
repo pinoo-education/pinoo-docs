@@ -98,7 +98,7 @@ Seri monitörde (115200 baud) `Mesafe / Distance: .. cm` yazar. Sensörün önü
 
 | Belirti | Olası neden | Çözüm |
 | --- | --- | --- |
-| Derleme hatası `E02` | Modül iki dijital sinyalli bir kapı istiyor | `DOOR3`, `DOOR4` ya da `DOOR7` kullan |
+| Derleme hatası `E02` | Modül iki dijital sinyalli bir kapı istiyor | `DOOR3`, `DOOR4`, `DOOR6`, `DOOR7` ya da `DOOR8` kullan |
 | Modül çalışmıyor | Kablo yanlış kapıya takılı ya da koddaki kapı farklı | Kabloyu ve koddaki `DOORn` ifadesini karşılaştır |
 
 ***
