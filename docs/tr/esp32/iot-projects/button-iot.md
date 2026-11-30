@@ -6,128 +6,111 @@ icon: material/cloud-upload
 
 Bu dökümanda Pinoo kartımıza bağlı olan butondan gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
 
-&#x20;
+
 
 ## **Buton Nedir?**
 
 Buton, bir elektrik devresinde akımı başlatmak veya durdurmak için kullanılan basit bir anahtardır. Genellikle basıldığında iki temas noktası arasında elektrik bağlantısı kurarak devreyi tamamlar veya keser. Elektronik projelerde sıkça kullanılan butonlar, kullanıcının fiziksel bir hareketle devre üzerinde etkileşimde bulunmasını sağlar.
 
-1\.   Adım: Buton için Gerekli Ortamı Hazırlama
+**1. Adım: Modülü Bağlama**
 
-Buton modülünü Pinoo kartımızdaki mor gözüken kapılardan birine bağlayalım. Pin numarasını not edelim.
-![](../assets/image-39.png){ loading=lazy }
-Aşağıdaki kodu Arduino IDE üzerine yapıştıralım.
+Buton modülünü Pinoo ESP32'nin **Kapı 2**'ye bağlayalım. (Kapı 1-9 arasındaki herhangi bir kapı da olur; o zaman koddaki `DOOR2` ifadesini değiştir.)
 
-Koddaki Wi-Fi kısımlarını ve TOKEN bilgisini girelim.
+!!! info "Pinoo SDK gerekli"
+    Kod Pinoo SDK'yı kullanır. Kurulu değilse [Arduino IDE kurulumu](../quick-start/install.md) sayfasındaki adımları izle.
+
+**2. Adım: Kodu Yükleme**
+
+Aşağıdaki kodu Arduino IDE'ye yapıştıralım. En üstteki üç satıra Wi-Fi adını, Wi-Fi şifreni ve iot.pinoo.io'daki cihazının **TOKEN**'ını yazalım. Sonra kodu karta yükleyelim.
+
+!!! warning "Yüklemeden önce: Huge APP"
+    Wi-Fi ve iot.pinoo.io kütüphaneleri büyük olduğu için kod varsayılan alana zor sığar. Arduino IDE'de **Araçlar > Partition Scheme** menüsünden **Huge APP (3MB No OTA/1MB SPIFFS)** seçeneğini seç. Seçmezsen "Sketch too big" hatası alabilirsin.
+
+Buton durumu her değiştiğinde (basınca 1, bırakınca 0) iot.pinoo.io'ya gönderilir. Gönderilen veri adı (data key) `butonStat`. Panoda bu adı kullanacağız.
 
 ```arduino
-#define buton 17 // (2. kapı)
-```
+#include <Pinoo.h>
+#include <WiFi.h>
+#include <Arduino_MQTT_Client.h>
+#include <ThingsBoard.h>
 
-Kodu Arduino IDE ile yükleyin.
+// ---- Bu üç satırı kendi bilgilerinle değiştir ----
+const char* WIFI_ADI   = "Wi-Fi Adınız";
+const char* WIFI_SIFRE = "Wi-Fi Şifreniz";
+const char* TOKEN      = "Cihaz Token";   // iot.pinoo.io'daki cihazının erişim anahtarı
+// ---------------------------------------------------
 
-```arduino
-#include <WiFi.h> // ESP32 ile gelen WiFi kütüphanesi
-#include <Arduino_MQTT_Client.h> // MQTT Bağlantı Kütüphanesi (ThingsBoard için)
-#include <ThingsBoard.h> // ThingsBoard Kütüphanesi
+const char* SUNUCU = "iot.pinoo.io";
+const uint16_t PORT = 1883;
+const unsigned long GONDERME_ARALIGI = 2000;  // milisaniye
 
-// Wi-Fi ve ThingsBoard ayarlamaları
-constexpr char WIFI_SSID[] = "Wi-Fi"; // Wifi Adı
-constexpr char WIFI_PASSWORD[] = "Şifre"; // Wifi Şifresi
-constexpr char TOKEN[] = "token"; // ThingsBoard erişim anahtarı
-constexpr char THINGSBOARD_SERVER[] = "iot.pinoo.io"; // ThingsBoard sunucusu
+Pinoo_Button buton(DOOR2);   // Buton Kapı 2'de
 
-// Gerekli kısımlar
-constexpr uint16_t THINGSBOARD_PORT = 1883U; // ThingsBoard sunucu portu
-constexpr uint32_t MAX_MESSAGE_SIZE = 2048U; // Maksimum mesaj boyutu
-constexpr uint32_t SERIAL_DEBUG_BAUD = 115200U; // Seri port hızı
+int oncekiDurum = -1;  // butonun son gönderilen durumu
 
-// WiFi ve MQTT istemcilerinin ayarlanması
-WiFiClient wifiClient;
-Arduino_MQTT_Client mqttClient(wifiClient);
-ThingsBoardSized<32> tb(mqttClient, MAX_MESSAGE_SIZE);
+WiFiClient wifiIstemcisi;
+Arduino_MQTT_Client mqttIstemcisi(wifiIstemcisi);
+ThingsBoard tb(mqttIstemcisi);
 
-// Metod tanımlamaları
-void initWiFi(); // WiFi başlatma metodu
-bool reconnect(); // WiFi yeniden bağlanma kontrol metodu
-void processTime(const JsonVariantConst &data); // Zaman işleme metodu
-void sendDataToThingsBoard(int butonStat); // Verileri ThingsBoard'a gönderme metodu
+unsigned long sonGonderim = 0;
 
-// RPC callback tanımlamaları
-const std::array<RPC_Callback, 12U> callbacks = {
-  
-};
-
-#define buton 17
-
-void setup() {
-  Serial.begin(SERIAL_DEBUG_BAUD); // Seri port başlatma
-  pinMode(buton, INPUT);
-
-  analogReadResolution(10); // Analog okuma çözünürlüğü
-  delay(1000); // 1 saniye bekle
-  initWiFi(); // WiFi başlat
-
-  // ThingsBoard bağlantısını başlat
-  if (!tb.connect(THINGSBOARD_SERVER, TOKEN, THINGSBOARD_PORT)) {
-    Serial.println("Failed to connect to ThingsBoard"); // ThingsBoard bağlantısı başarısız
-    while (true)
-      ;
-  }
-
-  // RPC geri aramaları için abone ol
-  if (!tb.RPC_Subscribe(callbacks.cbegin(), callbacks.cend())) {
-    Serial.println("Failed to subscribe for RPC"); // RPC abone olma başarısız
-    while (true)
-      ;
-  }
-}
-
-// loop metodu
-void loop() {
-  if (!reconnect()) { // WiFi yeniden bağlanma kontrol
-    return;
-  }
-  butonKontrol();
-  tb.loop(); // ThingsBoard döngüsü
-  delay(10);  // Küçük bir gecikme
-}
-
-void butonKontrol(){
-  if(digitalRead(buton) == 1){
-    sendDataToThingsBoard(1);
-  }
-  else{
-    sendDataToThingsBoard(0);
-  }
-}
-
-// WiFi başlatma metodu
-void initWiFi() {
-  Serial.println("Connecting to WiFi...");
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+void wifiyeBaglan() {
+  Serial.print("Wi-Fi'ye bağlanılıyor");
+  WiFi.begin(WIFI_ADI, WIFI_SIFRE);
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
   }
-  Serial.println("WiFi connected");
+  Serial.println(" bağlandı!");
 }
 
-// WiFi yeniden bağlanma kontrol metodu
-bool reconnect() {
-  if (WiFi.status() != WL_CONNECTED) {
-    initWiFi();
+bool sunucuyaBaglan() {
+  Serial.println("iot.pinoo.io'ya bağlanılıyor...");
+  if (!tb.connect(SUNUCU, TOKEN, PORT)) {
+    Serial.println("Bağlanamadı. TOKEN'ı kontrol et.");
+    return false;
   }
-  return WiFi.status() == WL_CONNECTED;
+  Serial.println("iot.pinoo.io'ya bağlandı!");
+  return true;
 }
 
-// Verileri ThingsBoard'a gönderme metodu
-void sendDataToThingsBoard(int butonStat) {
-  String jsonData = "{\"butonStat\":" + String(butonStat) + "}";
-  tb.sendTelemetryJson(jsonData.c_str());
-  Serial.println("Data sent to ThingsBoard");
+void setup() {
+  Serial.begin(115200);
+  buton.begin();
+  wifiyeBaglan();
+}
+
+void loop() {
+  // Bağlantı koptuysa yeniden bağlan
+  if (WiFi.status() != WL_CONNECTED) {
+    wifiyeBaglan();
+    return;
+  }
+  if (!tb.connected() && !sunucuyaBaglan()) {
+    delay(3000);
+    return;
+  }
+  tb.loop();
+
+  // Butonun durumu değişince hemen gönder
+  int butonStat = buton.isPressed() ? 1 : 0;  // 1 = basılı, 0 = basılı değil
+  if (butonStat != oncekiDurum) {
+    oncekiDurum = butonStat;
+    Serial.print("Buton: ");
+    Serial.println(butonStat);
+    tb.sendTelemetryData("butonStat", butonStat);
+  }
+  delay(20);
 }
 ```
+
+Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve ölçülen değerleri görebilirsin.
+
+**3. Adım: Değeri Panoda Gösterme**
+
+Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve ölçülen değerleri görebilirsin.
+
+**3. Adım: Değeri Panoda Gösterme**
 
 “Edit Mode” düğmesine ve ardından ”Add widget” düğmesine basalım. Cards kısmından “Simple value and chart card” nesnesini seçelim.
 

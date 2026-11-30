@@ -33,7 +33,7 @@ Bu LED’i **cep telefonumuzdaki Blynk uygulamasından açıp kapatacağız**<br
 
 ### 1. Blynk Hesabı Oluşturma
 
-#### &#x20;[https://blynk.cloud](https://blynk.cloud) adresine git
+#### [https://blynk.cloud](https://blynk.cloud) adresine git
 
 #### Veya telefona **Blynk IoT** uygulamasını indir
 
@@ -42,7 +42,7 @@ Bu LED’i **cep telefonumuzdaki Blynk uygulamasından açıp kapatacağız**<br
 
 ***
 
-### &#x20;2. Web Üzerinden Cihaz Oluşturma
+### 2. Web Üzerinden Cihaz Oluşturma
 
 #### Giriş yaptıktan sonra:
 
@@ -69,7 +69,7 @@ Bu LED’i **cep telefonumuzdaki Blynk uygulamasından açıp kapatacağız**<br
 
 ![](../assets/ekran-goruntusu-2025-07-04-113203.png){ loading=lazy }
 
-#### &#x20;Değiştirilecek alanlar:
+#### Değiştirilecek alanlar:
 
 Blynk sitesinde **Activate Device** butonuna bas →<br>
 Açılan ekrandaki bilgileri kopyala:
@@ -79,13 +79,13 @@ Açılan ekrandaki bilgileri kopyala:
 #define BLYNK_TEMPLATE_NAME "Device"
 ```
 
-&#x20;Bunları `.ino` dosyasındaki yerle **değiştir**.
+Bunları `.ino` dosyasındaki yerle **değiştir**.
 
 ![](../assets/ekran-goruntusu-2025-07-04-113327.png){ loading=lazy }
 
 ***
 
-### &#x20;4. LED'i Bağla ve Pin Numarasını Ayarla
+### 4. LED'i Bağla ve Pin Numarasını Ayarla
 
 Koddaki şu satırı bul:
 
@@ -132,7 +132,7 @@ Kod karta yüklenecek!
 
 ***
 
-### &#x20;7. Telefon Uygulaması ile Kurulum
+### 7. Telefon Uygulaması ile Kurulum
 
 1. **Blynk IoT** uygulamasını aç
 2. Hesabınla giriş yap
@@ -142,7 +142,7 @@ Kod karta yüklenecek!
 ![](../assets/ekran-goruntusu-2025-07-04-112954-1.png){ width="375" loading=lazy }
 ![](../assets/ekran-goruntusu-2025-07-04-113940.png){ width="375" loading=lazy }
 ![](../assets/ekran-goruntusu-2025-07-04-114042.png){ width="375" loading=lazy }
-#### &#x20;Uygulama senden:
+#### Uygulama senden:
 
 * **Konum izni**
 * **Yakındaki cihazlara erişim izni** ister → Hepsine “**İzin ver**”

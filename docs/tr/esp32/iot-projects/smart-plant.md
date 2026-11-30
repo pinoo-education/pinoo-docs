@@ -44,130 +44,112 @@ ayarları yapalım.
 
 Ardından aşağıdaki kodu Arduino IDE programına yapıştıralım ve cihaz erişim anahtarı ile Wi-Fi bilgilerini dolduralım.
 
-```cpp
+!!! warning "Yüklemeden önce: Huge APP"
+    Wi-Fi ve iot.pinoo.io kütüphaneleri büyük olduğu için kod varsayılan alana zor sığar. Arduino IDE'de **Araçlar > Partition Scheme** menüsünden **Huge APP (3MB No OTA/1MB SPIFFS)** seçeneğini seç. Seçmezsen "Sketch too big" hatası alabilirsin.
+
+```arduino
+#include <Pinoo.h>
 #include <WiFi.h>
 #include <Arduino_MQTT_Client.h>
 #include <ThingsBoard.h>
-#include <DHT11.h>
 
-// Wi-Fi ve ThingsBoard ayarları
-constexpr char WIFI_SSID[] = "Wi-Fi";
-constexpr char WIFI_PASSWORD[] = "PASS";
-constexpr char TOKEN[] = "token";
-constexpr char THINGSBOARD_SERVER[] = "iot.pinoo.io";
-constexpr uint16_t THINGSBOARD_PORT = 1883U;
-constexpr uint32_t MAX_MESSAGE_SIZE = 2048U;
-constexpr uint32_t SERIAL_DEBUG_BAUD = 115200U;
+// ---- Bu üç satırı kendi bilgilerinle değiştir ----
+const char* WIFI_ADI   = "Wi-Fi Adınız";
+const char* WIFI_SIFRE = "Wi-Fi Şifreniz";
+const char* TOKEN      = "Cihaz Token";   // iot.pinoo.io'daki cihazının erişim anahtarı
+// ---------------------------------------------------
 
-// Donanım pinleri
-#define ROLE_PIN 18
-#define LDR_PIN 36
-#define DHT_PIN 17
+const char* SUNUCU = "iot.pinoo.io";
+const uint16_t PORT = 1883;
 
-// Bağlantılar
-WiFiClient wifiClient;
-Arduino_MQTT_Client mqttClient(wifiClient);
-ThingsBoardSized<32> tb(mqttClient, MAX_MESSAGE_SIZE);
-DHT11 dht(DHT_PIN);
+// Modüller
+Pinoo_TempHumidity dht(DOOR2);  // Sıcaklık-nem sensörü Kapı 2'de
+Pinoo_Led  role(DOOR3);         // Röle Kapı 3'te (röle de LED gibi açılıp kapanır)
+Pinoo_Ldr  isikSensoru(DOOR5);  // Işık sensörü Kapı 5'te
 
-// Fonksiyon prototipleri
-void initWiFi();
-bool reconnect();
-RPC_Response roleKontrol(const RPC_Data &data);
-void sendSensorDataToThingsBoard();
+WiFiClient wifiIstemcisi;
+Arduino_MQTT_Client mqttIstemcisi(wifiIstemcisi);
+ThingsBoard tb(mqttIstemcisi);
 
-// RPC tanımları
-const std::array<RPC_Callback, 12U> callbacks = {
+unsigned long sonGonderim = 0;
+
+// Panodaki "Röle" düğmesi bu fonksiyonu çağırır
+RPC_Response roleKontrol(const RPC_Data &veri) {
+  bool ac = veri.as<bool>();
+  if (ac) role.turnOn(); else role.turnOff();
+  Serial.println(ac ? "Röle açıldı" : "Röle kapandı");
+  return RPC_Response("status", ac);
+}
+
+const std::array<RPC_Callback, 1U> komutlar = {
   RPC_Callback{ "roleKontrol", roleKontrol }
 };
 
-// Zaman kontrolü
-unsigned long lastSensorSentTime = 0;
-
-void setup() {
-  Serial.begin(SERIAL_DEBUG_BAUD);
-  pinMode(ROLE_PIN, OUTPUT);
-  pinMode(LDR_PIN, INPUT);
-
-  analogReadResolution(10);
-  delay(1000);
-  initWiFi();
-
-  if (!tb.connect(THINGSBOARD_SERVER, TOKEN, THINGSBOARD_PORT)) {
-    Serial.println("ThingsBoard bağlantısı başarısız.");
-    while (true);
-  }
-
-  if (!tb.RPC_Subscribe(callbacks.cbegin(), callbacks.cend())) {
-    Serial.println("RPC aboneliği başarısız.");
-    while (true);
-  }
-
-  Serial.println("Sistem hazır.");
-}
-
-void loop() {
-  if (!reconnect()) {
-    return;
-  }
-
-  // Her 500 milisaniyede bir sensör verilerini gönder
-  if (millis() - lastSensorSentTime > 500) {
-    lastSensorSentTime = millis();
-    sendSensorDataToThingsBoard();
-  }
-
-  tb.loop();
-  delay(100); // CPU'yu yormamak için küçük gecikme
-}
-
-// WiFi bağlantısı başlat
-void initWiFi() {
-  Serial.print("WiFi bağlanıyor...");
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+void wifiyeBaglan() {
+  Serial.print("Wi-Fi'ye bağlanılıyor");
+  WiFi.begin(WIFI_ADI, WIFI_SIFRE);
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
   }
-  Serial.println("\nWiFi bağlandı!");
-  Serial.println(WiFi.localIP());
+  Serial.println(" bağlandı!");
 }
 
-// WiFi yeniden bağlantı kontrolü
-bool reconnect() {
-  if (WiFi.status() != WL_CONNECTED) {
-    initWiFi();
+bool sunucuyaBaglan() {
+  Serial.println("iot.pinoo.io'ya bağlanılıyor...");
+  if (!tb.connect(SUNUCU, TOKEN, PORT)) {
+    Serial.println("Bağlanamadı. TOKEN'ı kontrol et.");
+    return false;
   }
-  return WiFi.status() == WL_CONNECTED;
+  tb.RPC_Subscribe(komutlar.cbegin(), komutlar.cend());  // panodan gelen komutları dinle
+  Serial.println("iot.pinoo.io'ya bağlandı!");
+  return true;
 }
 
-// roleKontrol RPC metodu
-RPC_Response roleKontrol(const RPC_Data &data) {
-  int dataInt = data;
-  digitalWrite(ROLE_PIN, dataInt == 1 ? HIGH : LOW);
-  return RPC_Response("status", dataInt);
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+  role.begin();
+  isikSensoru.begin();
+  wifiyeBaglan();
 }
 
-// Sensör verilerini ThingsBoard'a gönder
-void sendSensorDataToThingsBoard() {
-  int ldrDegeri = analogRead(LDR_PIN);
-  int sicaklik = dht.readTemperature();
-  int nem = dht.readHumidity();
+void loop() {
+  // Bağlantı koptuysa yeniden bağlan
+  if (WiFi.status() != WL_CONNECTED) {
+    wifiyeBaglan();
+    return;
+  }
+  if (!tb.connected() && !sunucuyaBaglan()) {
+    delay(3000);
+    return;
+  }
+  tb.loop();
 
-  String jsonData = "{\"isikSiddeti\":";
-  jsonData += ldrDegeri;
-  jsonData += ",\"sicaklik\":";
-  jsonData += sicaklik;
-  jsonData += ",\"nem\":";
-  jsonData += nem;
-  jsonData += "}";
+  // Sensörleri 2 saniyede bir ölç ve gönder
+  if (millis() - sonGonderim >= 2000) {
+    sonGonderim = millis();
 
-  tb.sendTelemetryJson(jsonData.c_str());
+    int isikSiddeti = isikSensoru.readValue();  // 0-1023 arası ham değer
+    tb.sendTelemetryData("isikSiddeti", isikSiddeti);
+    Serial.print("Işık: ");
+    Serial.print(isikSiddeti);
 
-  Serial.println("Veriler gönderildi:");
-  Serial.println(jsonData);
+    if (dht.read()) {
+      float sicaklik = dht.getTemperature();
+      float nem = dht.getHumidity();
+      tb.sendTelemetryData("sicaklik", sicaklik);
+      tb.sendTelemetryData("nem", nem);
+      Serial.print("   Sıcaklık: ");
+      Serial.print(sicaklik);
+      Serial.print(" °C   Nem: %");
+      Serial.print(nem);
+    }
+    Serial.println();
+  }
+
+  delay(50);
 }
-
 ```
 
 Kodumuzu yükleyelim.

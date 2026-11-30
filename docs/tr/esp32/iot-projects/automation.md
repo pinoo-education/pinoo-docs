@@ -27,169 +27,136 @@ Biz de bu yazıda, **Pinoo ESP32 kartı** ve **sıcaklık-nem sensörü** kullan
 
 Bağlantılar:
 
-*
-  1. kapıya **sıcaklık-nem sensörü**
-*
-  2. kapıya **LED modülü**
+* **Kapı 1**: sıcaklık-nem sensörü
+* **Kapı 2**: LED modülü
 
 ***
 
 ### Kartımıza Kod Yükleme
 
-İlk olarak, aşağıdaki bilgileri kendinize göre düzenleyeceğiz:
+Aşağıdaki kodu Arduino IDE'ye yapıştıralım. En üstteki üç satıra Wi-Fi adını, Wi-Fi şifreni ve iot.pinoo.io'daki cihazının **TOKEN**'ını yazalım. Kod Pinoo SDK'yı kullanır, ayrıca kütüphane kurmana gerek yok.
 
-* Wi-Fi adınız ve şifreniz
-* iot.pinoo.io platformundan aldığınız cihaz erişim anahtarı (TOKEN)
+Kart sıcaklığı (`temperature`) ve nemi (`humidity`) 5 saniyede bir gönderir. Otomasyon zinciri sıcaklığa bakıp karta `setLight` komutunu yollar; kart da LED'i yakar ya da söndürür.
 
-```arduino
-const char* WIFI_SSID = "Wi-Fi"; // Wi-Fi adı
-const char* WIFI_PASSWORD = "PASS"; // Wi-Fi şifresi
-
-const char* TB_TOKEN = "TOKEN"; // Cihaz erişim anahtarı
-```
-
-Bunları kodun ilgili yerine yazdıktan sonra, Arduino IDE üzerinden kodumuzu kartımıza yükleyeceğiz.
-
-> Not: Arduino IDE’ye **Adafruit DHT Sensor Library** kütüphanesini yüklemeyi unutmayın.
+!!! warning "Yüklemeden önce: Huge APP"
+    Wi-Fi ve iot.pinoo.io kütüphaneleri büyük olduğu için kod varsayılan alana zor sığar. Arduino IDE'de **Araçlar > Partition Scheme** menüsünden **Huge APP (3MB No OTA/1MB SPIFFS)** seçeneğini seç. Seçmezsen "Sketch too big" hatası alabilirsin.
 
 ```arduino
+#include <Pinoo.h>
 #include <WiFi.h>
-#include <PubSubClient.h>
-#include <ArduinoJson.h>
-#include <DHT.h>
+#include <Arduino_MQTT_Client.h>
+#include <ThingsBoard.h>
 
-// ====== USER CONFIG ======
-const char* WIFI_SSID = "Wi-Fi";
-const char* WIFI_PASSWORD = "PASS";
-const char* TB_HOST = "iot.pinoo.io"; 
-const uint16_t TB_PORT = 1883;
-const char* TB_TOKEN = "TOKEN";
+// ---- Bu üç satırı kendi bilgilerinle değiştir ----
+const char* WIFI_ADI   = "Wi-Fi Adınız";
+const char* WIFI_SIFRE = "Wi-Fi Şifreniz";
+const char* TOKEN      = "Cihaz Token";   // iot.pinoo.io'daki cihazının erişim anahtarı
+// ---------------------------------------------------
 
-const int LED_PIN = 17; // GPIO2 default
-const int DHT_PIN = 16;   // DHT11 on GPIO16 (D16)
-#define DHTTYPE DHT11
-// ==========================
+const char* SUNUCU = "iot.pinoo.io";
+const uint16_t PORT = 1883;
 
-WiFiClient wifi;
-PubSubClient mqtt(wifi);
-volatile bool lightOn = false;
-unsigned long lastAttr = 0;
-unsigned long lastDht = 0;
+// Modüller
+Pinoo_TempHumidity dht(DOOR1);  // Sıcaklık-nem sensörü Kapı 1'de
+Pinoo_Led led(DOOR2);           // LED Kapı 2'de
 
-DHT dht(DHT_PIN, DHTTYPE);
+WiFiClient wifiIstemcisi;
+Arduino_MQTT_Client mqttIstemcisi(wifiIstemcisi);
+ThingsBoard tb(mqttIstemcisi);
 
-void ensureWiFi() {
-  if (WiFi.status() == WL_CONNECTED) return;
-  WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
-  unsigned long start = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - start < 20000) {
-    delay(250);
-    Serial.print('.');
+bool isikAcik = false;
+unsigned long sonOlcum = 0;
+
+// Kural zinciri (otomasyon) sıcaklığa göre bu komutu gönderir:
+// setLight(true) -> LED yanar, setLight(false) -> LED söner
+RPC_Response setLight(const RPC_Data &veri) {
+  isikAcik = veri.as<bool>();
+  if (isikAcik) led.turnOn(); else led.turnOff();
+  Serial.println(isikAcik ? "Otomasyon: LED yandı" : "Otomasyon: LED söndü");
+  tb.sendAttributeData("light", isikAcik);  // LED'in durumunu platforma bildir
+  return RPC_Response("light", isikAcik);
+}
+
+const std::array<RPC_Callback, 1U> komutlar = {
+  RPC_Callback{ "setLight", setLight }
+};
+
+void wifiyeBaglan() {
+  Serial.print("Wi-Fi'ye bağlanılıyor");
+  WiFi.begin(WIFI_ADI, WIFI_SIFRE);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
   }
-  Serial.println();
+  Serial.println(" bağlandı!");
 }
 
-void publishLightAttr() {
-  StaticJsonDocument<96> s;
-  s["light"] = lightOn;
-  String out; serializeJson(s, out);
-  mqtt.publish("v1/devices/me/attributes", out.c_str());
-}
-
-void publishDhtTelemetry(float temperatureC, float humidity) {
-  StaticJsonDocument<128> doc;
-  doc["temperature"] = temperatureC;
-  doc["humidity"] = humidity;
-  String out; serializeJson(doc, out);
-  mqtt.publish("v1/devices/me/telemetry", out.c_str());
-}
-
-void handleRpc(char* topic, byte* payload, unsigned int length) {
-  StaticJsonDocument<256> doc;
-  if (deserializeJson(doc, payload, length)) return;
-  const char* method = doc["method"] | "";
-  if (strcmp(method, "setLight") == 0) {
-    bool value = doc["params"].as<bool>();
-    lightOn = value;
-    digitalWrite(LED_PIN, lightOn ? HIGH : LOW);
-
-    // reply to RPC
-    String t(topic);
-    int idx = t.lastIndexOf('/') + 1;
-    String id = t.substring(idx);
-    StaticJsonDocument<96> resp;
-    resp["success"] = true;
-    resp["light"] = lightOn;
-    String out; serializeJson(resp, out);
-    String respTopic = String("v1/devices/me/rpc/response/") + id;
-    mqtt.publish(respTopic.c_str(), out.c_str());
-
-    publishLightAttr();
+bool sunucuyaBaglan() {
+  Serial.println("iot.pinoo.io'ya bağlanılıyor...");
+  if (!tb.connect(SUNUCU, TOKEN, PORT)) {
+    Serial.println("Bağlanamadı. TOKEN'ı kontrol et.");
+    return false;
   }
-}
-
-bool ensureMqtt() {
-  if (mqtt.connected()) return true;
-  Serial.print("Connecting to TB as "); Serial.println(TB_TOKEN);
-  if (mqtt.connect("light-esp32", TB_TOKEN, nullptr)) {
-    mqtt.subscribe("v1/devices/me/rpc/request/+", 1);
-    Serial.println("TB connected");
-    return true;
-  }
-  Serial.print("TB connect failed, rc="); Serial.println(mqtt.state());
-  return false;
+  tb.RPC_Subscribe(komutlar.cbegin(), komutlar.cend());  // otomasyondan gelen komutları dinle
+  tb.sendAttributeData("light", isikAcik);
+  Serial.println("iot.pinoo.io'ya bağlandı!");
+  return true;
 }
 
 void setup() {
   Serial.begin(115200);
-  pinMode(LED_PIN, OUTPUT);
-  digitalWrite(LED_PIN, LOW);
-  mqtt.setServer(TB_HOST, TB_PORT);
-  mqtt.setCallback(handleRpc);
   dht.begin();
+  led.begin();
+  wifiyeBaglan();
 }
 
 void loop() {
-  ensureWiFi();
-  if (ensureMqtt()) {
-    mqtt.loop();
-    // Publish temperature and humidity every 5 seconds
-    if (millis() - lastDht > 5000) {
-      lastDht = millis();
-      float h = dht.readHumidity();
-      float t = dht.readTemperature(); // Celsius
-      if (!isnan(h) && !isnan(t)) {
-        publishDhtTelemetry(t, h);
-      } else {
-        Serial.println("DHT read failed");
-      }
-    }
-    if (millis() - lastAttr > 30000) {
-      lastAttr = millis();
-      publishLightAttr();
-    }
-  } else {
-    delay(1000);
+  // Bağlantı koptuysa yeniden bağlan
+  if (WiFi.status() != WL_CONNECTED) {
+    wifiyeBaglan();
+    return;
   }
+  if (!tb.connected() && !sunucuyaBaglan()) {
+    delay(3000);
+    return;
+  }
+  tb.loop();
+
+  // 5 saniyede bir sıcaklık ve nemi gönder
+  if (millis() - sonOlcum >= 5000) {
+    sonOlcum = millis();
+    if (dht.read()) {
+      float sicaklik = dht.getTemperature();
+      float nem = dht.getHumidity();
+      tb.sendTelemetryData("temperature", sicaklik);
+      tb.sendTelemetryData("humidity", nem);
+      Serial.print("Sıcaklık: ");
+      Serial.print(sicaklik);
+      Serial.print(" °C   Nem: %");
+      Serial.println(nem);
+    } else {
+      Serial.println("Sensör okunamadı, kabloyu kontrol et.");
+    }
+  }
+
+  delay(20);
 }
 ```
 
 ### iot.pinoo.io Üzerinde Otomasyon Zinciri Kurma
 
-* **Rule Chains** sekmesine girin.
-* Sağ üstten **Import Rule Chain** seçeneğini açın.
-*
-![](../assets/image.png){ loading=lazy }
-[https://drive.google.com/file/d/1OKPF8rEis2X1jbxAbGlE8KG50An15FdP/view?usp=sharing](https://drive.google.com/file/d/1OKPF8rEis2X1jbxAbGlE8KG50An15FdP/view?usp=sharing)
+1. iot.pinoo.io'da **Rule Chains** (Kural Zincirleri) sekmesine girin.
+2. Sağ üstteki **+** düğmesinden **Import rule chain** seçeneğini açın.
 
-* Drive linkinden kural zinciri şemasını indirin.
-*
-![](../assets/image-1.png){ width="461" loading=lazy }
-* Size verdiğimiz dosyayı açılan kısma sürükleyip bırakın.
-* Dosya sisteme yüklendikten sonra otomasyon zinciriniz görünecek.
-* Zinciri kendinize göre düzenleyebilirsiniz.
-* Sağ alttaki tik işaretine basarak kaydedin.
+    ![](../assets/image.png){ loading=lazy }
+
+3. Kural zinciri dosyasını [bu bağlantıdan](https://drive.google.com/file/d/1OKPF8rEis2X1jbxAbGlE8KG50An15FdP/view?usp=sharing) indirin.
+4. İndirdiğiniz dosyayı açılan pencereye sürükleyip bırakın ve **Import**'a basın.
+
+    ![](../assets/image-1.png){ width="461" loading=lazy }
+
+5. Otomasyon zinciriniz ekranda görünecek. İsterseniz kendinize göre düzenleyebilirsiniz (örneğin 30 derece sınırını değiştirmek gibi).
+6. Sağ alttaki tik işaretine basarak kaydedin.
 
 Son olarak, **Root Rule Chain** üzerinden otomasyon zincirinizi bağlayın ve tekrar kaydedin.
 

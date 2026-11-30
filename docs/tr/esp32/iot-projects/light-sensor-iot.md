@@ -4,151 +4,110 @@ icon: material/cloud-upload
 
 # Işık Seviyesini iot.pinoo.io'da Gösterelim
 
-Bu dökümanda Pinoo kartımıza bağlı olan LDR ışık şiddeti sensöründen gelen veriyi iot.pinoo.io üzerinde göstereceğiz.&#x20;
+Bu dökümanda Pinoo kartımıza bağlı olan LDR ışık şiddeti sensöründen gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
 
-&#x20;
+
 
 ## LDR Sensörü Nedir?
 
 LDR (Light Dependent Resistor) sensörü, ışık şiddetine bağlı olarak direnci değişen bir elektronik bileşendir. Üzerine düşen ışık miktarı arttığında direnci azalır, azaldığında ise arttır. Bu özellik, LDR sensörlerini çevresel ışık seviyelerini algılamak için ideal hale getirir. LDR sensörleri, otomatik aydınlatma sistemleri, akıllı cihazlar ve çeşitli ölçüm uygulamalarında sıkça kullanılmaktadır.
 
-**1.  Adım: Sensör için Gerekli Ortamı Hazırlama**
+**1. Adım: Modülü Bağlama**
 
-LDR modülünü Pinoo kartımızdaki kırmızı gözüken kapılardan birine bağlayalım. Pin numarasını not edelim.
+Işık şiddeti sensörünü (LDR) Pinoo ESP32'nin **Kapı 5**'e bağlayalım. (Kapı 5, 8 ya da 9 da olur; o zaman koddaki `DOOR5` ifadesini değiştir.)
 
-![](../assets/image-53.png){ loading=lazy }
+!!! info "Pinoo SDK gerekli"
+    Kod Pinoo SDK'yı kullanır. Kurulu değilse [Arduino IDE kurulumu](../quick-start/install.md) sayfasındaki adımları izle.
 
-Aşağıdaki kodu Arduino IDE üzerine yapıştıralım.
+**2. Adım: Kodu Yükleme**
 
-Koddaki Wi-Fi kısımlarını ve TOKEN bilgisini girelim.
+Aşağıdaki kodu Arduino IDE'ye yapıştıralım. En üstteki üç satıra Wi-Fi adını, Wi-Fi şifreni ve iot.pinoo.io'daki cihazının **TOKEN**'ını yazalım. Sonra kodu karta yükleyelim.
 
-```arduino
-#define ldrPin 32 // 8. kapı
-```
+!!! warning "Yüklemeden önce: Huge APP"
+    Wi-Fi ve iot.pinoo.io kütüphaneleri büyük olduğu için kod varsayılan alana zor sığar. Arduino IDE'de **Araçlar > Partition Scheme** menüsünden **Huge APP (3MB No OTA/1MB SPIFFS)** seçeneğini seç. Seçmezsen "Sketch too big" hatası alabilirsin.
 
-kısmında Işık Sensörünü bağladığınız kapının pin numarasını yazın.
-
-Kodu Arduino IDE ile yükleyin.
+Kart ölçtüğü değeri 2 saniyede bir iot.pinoo.io'ya gönderir. Gönderilen veri adı (data key) `isikSiddeti`. Panoda bu adı kullanacağız.
 
 ```arduino
-#include <WiFi.h> // ESP32 ile gelen WiFi kütüphanesi
-#include <Arduino_MQTT_Client.h> // MQTT Bağlantı Kütüphanesi (ThingsBoard için)
-#include <ThingsBoard.h> // ThingsBoard Kütüphanesi
+#include <Pinoo.h>
+#include <WiFi.h>
+#include <Arduino_MQTT_Client.h>
+#include <ThingsBoard.h>
 
-// Wi-Fi ve ThingsBoard ayarlamaları
-constexpr char WIFI_SSID[] = "Wi-Fi Adınız"; // Wifi Adı
-constexpr char WIFI_PASSWORD[] = "Wi-Fi Şifreniz"; // Wifi Şifresi
-constexpr char TOKEN[] = "Token"; // ThingsBoard erişim anahtarı
-constexpr char THINGSBOARD_SERVER[] = "iot.pinoo.io"; // ThingsBoard sunucusu
+// ---- Bu üç satırı kendi bilgilerinle değiştir ----
+const char* WIFI_ADI   = "Wi-Fi Adınız";
+const char* WIFI_SIFRE = "Wi-Fi Şifreniz";
+const char* TOKEN      = "Cihaz Token";   // iot.pinoo.io'daki cihazının erişim anahtarı
+// ---------------------------------------------------
 
-// Gerekli kısımlar
-constexpr uint16_t THINGSBOARD_PORT = 1883U; // ThingsBoard sunucu portu
-constexpr uint32_t MAX_MESSAGE_SIZE = 2048U; // Maksimum mesaj boyutu
-constexpr uint32_t SERIAL_DEBUG_BAUD = 115200U; // Seri port hızı
+const char* SUNUCU = "iot.pinoo.io";
+const uint16_t PORT = 1883;
+const unsigned long GONDERME_ARALIGI = 2000;  // milisaniye
 
-// WiFi ve MQTT istemcilerinin ayarlanması
-WiFiClient wifiClient;
-Arduino_MQTT_Client mqttClient(wifiClient);
-ThingsBoardSized<32> tb(mqttClient, MAX_MESSAGE_SIZE);
+Pinoo_Ldr isikSensoru(DOOR5);   // Işık sensörü Kapı 5'te
 
-// Metod tanımlamaları
-void initWiFi(); // WiFi başlatma metodu
-bool reconnect(); // WiFi yeniden bağlanma kontrol metodu
-void processTime(const JsonVariantConst &data); // Zaman işleme metodu
-void sendDataToThingsBoard(float isikSiddeti); // Verileri ThingsBoard'a gönderme metodu
-RPC_Response ledKontrol(const RPC_Data &data);
+WiFiClient wifiIstemcisi;
+Arduino_MQTT_Client mqttIstemcisi(wifiIstemcisi);
+ThingsBoard tb(mqttIstemcisi);
 
-// RPC callback tanımlamaları
-const std::array<RPC_Callback, 12U> callbacks = {
-  RPC_Callback{ "ledKontrol", ledKontrol }
-};
+unsigned long sonGonderim = 0;
 
-#define led 16
-#define ldrPin 32 // LDR'yi bağladığınız pin
-
-int ldrValue = 0;        // LDR'den okunan değer
-int ldrPercentage = 0;
-
-void setup() {
-  Serial.begin(SERIAL_DEBUG_BAUD); // Seri port başlatma
-  pinMode(led, OUTPUT);
-
-  analogReadResolution(10); // Analog okuma çözünürlüğü
-  delay(1000); // 1 saniye bekle
-  initWiFi(); // WiFi başlat
-
-  // ThingsBoard bağlantısını başlat
-  if (!tb.connect(THINGSBOARD_SERVER, TOKEN, THINGSBOARD_PORT)) {
-    Serial.println("Failed to connect to ThingsBoard"); // ThingsBoard bağlantısı başarısız
-    while (true)
-      ;
-  }
-
-  // RPC geri aramaları için abone ol
-  if (!tb.RPC_Subscribe(callbacks.cbegin(), callbacks.cend())) {
-    Serial.println("Failed to subscribe for RPC"); // RPC abone olma başarısız
-    while (true)
-      ;
-  }
-}
-
-// loop metodu
-void loop() {
-  if (!reconnect()) { // WiFi yeniden bağlanma kontrol
-    return;
-  }
-  isikSiddetiKontrol();
-  sendDataToThingsBoard(ldrValue);
-  tb.loop(); // ThingsBoard döngüsü
-  delay(10);  // Küçük bir gecikme
-}
-
-void isikSiddetiKontrol() {
-  ldrValue = analogRead(ldrPin);  // LDR'den veri oku
-  ldrPercentage = map(ldrValue, 0, 1023, 0, 100);
-  Serial.print("Işık Seviyesi: ");
-  Serial.println(ldrValue);       // Işık seviye değerini seri monitöre yaz
-}
-
-// WiFi başlatma metodu
-void initWiFi() {
-  Serial.println("Connecting to WiFi...");
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+void wifiyeBaglan() {
+  Serial.print("Wi-Fi'ye bağlanılıyor");
+  WiFi.begin(WIFI_ADI, WIFI_SIFRE);
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
   }
-  Serial.println("WiFi connected");
+  Serial.println(" bağlandı!");
 }
 
-// WiFi yeniden bağlanma kontrol metodu
-bool reconnect() {
+bool sunucuyaBaglan() {
+  Serial.println("iot.pinoo.io'ya bağlanılıyor...");
+  if (!tb.connect(SUNUCU, TOKEN, PORT)) {
+    Serial.println("Bağlanamadı. TOKEN'ı kontrol et.");
+    return false;
+  }
+  Serial.println("iot.pinoo.io'ya bağlandı!");
+  return true;
+}
+
+void setup() {
+  Serial.begin(115200);
+  isikSensoru.begin();
+  wifiyeBaglan();
+}
+
+void loop() {
+  // Bağlantı koptuysa yeniden bağlan
   if (WiFi.status() != WL_CONNECTED) {
-    initWiFi();
+    wifiyeBaglan();
+    return;
   }
-  return WiFi.status() == WL_CONNECTED;
-}
-
-// Verileri ThingsBoard'a gönderme metodu
-void sendDataToThingsBoard(float isikSiddeti) {
-  String jsonData = "{\"isikSiddeti\":" + String(isikSiddeti) + "}";
-  tb.sendTelemetryJson(jsonData.c_str());
-  Serial.println("Data sent to ThingsBoard");
-}
-
-// Sulama kontrol metodu
-RPC_Response ledKontrol(const RPC_Data &data) {
-  int dataInt = data;
-  if (dataInt == 1) {
-    digitalWrite(led, HIGH);
+  if (!tb.connected() && !sunucuyaBaglan()) {
+    delay(3000);
+    return;
   }
-  else{
-    digitalWrite(led, LOW);
-  }
-  return RPC_Response("status", dataInt);  // Yeni durum ile yanıt ver
-}
+  tb.loop();
 
+  // Her 2 saniyede bir ölç ve gönder
+  if (millis() - sonGonderim < GONDERME_ARALIGI) return;
+  sonGonderim = millis();
+
+  int isikSiddeti = isikSensoru.getLightPercentage();  // 0-100 arası
+  Serial.print("Işık şiddeti: %");
+  Serial.println(isikSiddeti);
+  tb.sendTelemetryData("isikSiddeti", isikSiddeti);
+}
 ```
+
+Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve ölçülen değerleri görebilirsin.
+
+**3. Adım: Değeri Panoda Gösterme**
+
+Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve ölçülen değerleri görebilirsin.
+
+**3. Adım: Değeri Panoda Gösterme**
 
 “Edit Mode” düğmesine ve ardından ”Add widget” düğmesine basalım. Cards kısmından “Simple value and chart card” nesnesini seçelim.
 

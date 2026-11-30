@@ -57,7 +57,7 @@ ve her şey hazır olduğunda, kartımızla **veri göndermeye başlayacağız.*
     Ayrıntılı cihaz oluşturma rehberi için [Cihaz Oluşturma](../../iot/basics/iot-pinoo-io/devices.md) rehberine bakın.
 
 Cihazın üzerine tıklayın, açılan sayfada:<br>
-&#xNAN;**“Erişim şifresini kopyala”** butonuna basın.<br>
+**“Erişim şifresini kopyala”** butonuna basın.<br>
 (Bu bizim kartın bulutla konuşabilmesi için ihtiyacı olan "şifre"dir.)
 
 ![](../assets/image-56.png){ loading=lazy }
@@ -151,7 +151,7 @@ void setup() {
   pinMode(MOTION_PIN, INPUT);
 
   setupWiFi();
-  
+
   analogReadResolution(10);
 
   // ThingsBoard MQTT bağlantısı (retry eklenmiş)

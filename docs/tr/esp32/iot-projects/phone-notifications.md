@@ -2,11 +2,11 @@
 icon: material/message-text
 ---
 
-# SMS Göndermek
+# Telefona Bildirim Gönderelim
 
-## Pinoo ile SMS Gönderme Projesi
+## Pinoo ile Telefona Bildirim Gönderme Projesi
 
-> **“Sensör sallanır → Pinoo algılar → Telefonuna SMS gelir”**
+> **“Sensör sallanır → Pinoo algılar → Telefonuna bildirim gelir”**
 
 ***
 
@@ -17,7 +17,7 @@ Bu projede:
 ✅ Pinoo ESP32 kartına bir **tilt sensörü** (sallanma sensörü) bağlayacağız<br>
 ✅ Bu sensör bir **hareket algıladığında**,<br>
 ✅ Kartımız bu bilgiyi **iot.pinoo.io** platformuna gönderecek<br>
-✅ iot.pinoo.io üzerinden de **IFTTT kullanarak telefonumuza bir SMS göndereceğiz**
+✅ iot.pinoo.io üzerinden de **IFTTT kullanarak telefonumuza bir bildirim göndereceğiz**
 
 ***
 
@@ -28,17 +28,19 @@ Bu projede:
 * Bağlantı kabloları
 * Arduino IDE yüklü bilgisayar
 * Aktif Wi-Fi bağlantısı
-* Telefon ve IFTTT hesabı
+* Telefon ve IFTTT Pro hesabı (telefonda IFTTT uygulaması kurulu)
 
 ***
 
 ### 1. Tilt Sensörü Nereye Bağlanır?
 
 Tilt sensörü, sarsıntıyı/hareketi algılar.<br>
-Bu projede sensör 1. kapıya bağlanacak.
+Bu projede sensör **Kapı 1**'e bağlanacak.
 
 #### Bağlantı Şeması:
+
 ![](../assets/sema-4.png){ width="375" loading=lazy }
+
 ***
 
 ### 2. Arduino Kodunu Yükleyelim
@@ -49,217 +51,153 @@ Aşağıdaki kod, Pinoo kartının:
 * Tilt sensöründen gelen sinyali okur
 * Hareket algılandığında bunu **iot.pinoo.io** üzerinden gönderir
 
-**Not:** Kodda `WIFI_SSID`, `WIFI_PASSWORD`, `TOKEN` bilgilerini kendi ağınıza göre doldurun.
+**Not:** Kodun en üstündeki üç satıra Wi-Fi adını, Wi-Fi şifresini ve iot.pinoo.io'daki cihazının **TOKEN**'ını yazın. Kod Pinoo SDK'yı kullanır.
 
-```cpp
+!!! warning "Yüklemeden önce: Huge APP"
+    Wi-Fi ve iot.pinoo.io kütüphaneleri büyük olduğu için kod varsayılan alana zor sığar. Arduino IDE'de **Araçlar > Partition Scheme** menüsünden **Huge APP (3MB No OTA/1MB SPIFFS)** seçeneğini seç. Seçmezsen "Sketch too big" hatası alabilirsin.
+
+```arduino
+#include <Pinoo.h>
 #include <WiFi.h>
 #include <Arduino_MQTT_Client.h>
 #include <ThingsBoard.h>
 
-// Wi-Fi ve ThingsBoard ayarları
-constexpr char WIFI_SSID[] = "Wi-Fi";
-constexpr char WIFI_PASSWORD[] = "PASS";
-constexpr char TOKEN[] = "token";
-constexpr char THINGSBOARD_SERVER[] = "iot.pinoo.io";
-constexpr uint16_t THINGSBOARD_PORT = 1883U;
-constexpr uint32_t MAX_MESSAGE_SIZE = 2048U;
-constexpr uint32_t SERIAL_DEBUG_BAUD = 115200U;
+// ---- Bu üç satırı kendi bilgilerinle değiştir ----
+const char* WIFI_ADI   = "Wi-Fi Adınız";
+const char* WIFI_SIFRE = "Wi-Fi Şifreniz";
+const char* TOKEN      = "Cihaz Token";   // iot.pinoo.io'daki cihazının erişim anahtarı
+// ---------------------------------------------------
 
-// Donanım pinleri
-#define LED_PIN 16
-#define MOTION_PIN 17
-#define ROLE_PIN 18
-#define LDR_PIN 36
+const char* SUNUCU = "iot.pinoo.io";
+const uint16_t PORT = 1883;
 
-// Bağlantılar
-WiFiClient wifiClient;
-Arduino_MQTT_Client mqttClient(wifiClient);
-ThingsBoardSized<32> tb(mqttClient, MAX_MESSAGE_SIZE);
+Pinoo_Tilt egimSensoru(DOOR1);  // Eğim (tilt) sensörü Kapı 1'de
 
-// Fonksiyon prototipleri
-void initWiFi();
-bool reconnect();
-RPC_Response roleKontrol(const RPC_Data &data);
-RPC_Response ledKontrol(const RPC_Data &data);
-void sendMotionToThingsBoard(bool hareketVar);
-void sendLDRToThingsBoard();
+WiFiClient wifiIstemcisi;
+Arduino_MQTT_Client mqttIstemcisi(wifiIstemcisi);
+ThingsBoard tb(mqttIstemcisi);
 
-// RPC tanımları
-const std::array<RPC_Callback, 12U> callbacks = {
-  RPC_Callback{ "roleKontrol", roleKontrol },
-  RPC_Callback{ "ledKontrol", ledKontrol }
-};
+bool oncekiHareket = false;
 
-// Hareket değişimini izlemek için değişken
-bool previousMotionState = false;
-unsigned long lastLdrSentTime = 0;
-
-void setup() {
-  Serial.begin(SERIAL_DEBUG_BAUD);
-  pinMode(ROLE_PIN, OUTPUT);
-  pinMode(MOTION_PIN, INPUT);
-  pinMode(LED_PIN, OUTPUT);
-  pinMode(LDR_PIN, INPUT);
-
-  analogReadResolution(10);
-  delay(1000);
-  initWiFi();
-
-  if (!tb.connect(THINGSBOARD_SERVER, TOKEN, THINGSBOARD_PORT)) {
-    Serial.println("ThingsBoard bağlantısı başarısız.");
-    while (true);
-  }
-
-  if (!tb.RPC_Subscribe(callbacks.cbegin(), callbacks.cend())) {
-    Serial.println("RPC aboneliği başarısız.");
-    while (true);
-  }
-
-  Serial.println("Sistem hazır.");
-}
-
-void loop() {
-  if (!reconnect()) {
-    return;
-  }
-
-  // Hareket algılama
-  bool currentMotionState = digitalRead(MOTION_PIN);
-  if (currentMotionState != previousMotionState) {
-    previousMotionState = currentMotionState;
-    sendMotionToThingsBoard(currentMotionState);
-  }
-
-  // Her 2 saniyede bir LDR verisi gönder
-  if (millis() - lastLdrSentTime > 2000) {
-    lastLdrSentTime = millis();
-    sendLDRToThingsBoard();
-  }
-
-  tb.loop();
-  delay(100); // CPU'yu yormamak için küçük gecikme
-}
-
-// WiFi bağlantısı başlat
-void initWiFi() {
-  Serial.print("WiFi bağlanıyor...");
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+void wifiyeBaglan() {
+  Serial.print("Wi-Fi'ye bağlanılıyor");
+  WiFi.begin(WIFI_ADI, WIFI_SIFRE);
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
   }
-  Serial.println("\nWiFi bağlandı!");
-  Serial.println(WiFi.localIP());
+  Serial.println(" bağlandı!");
 }
 
-// WiFi yeniden bağlantı kontrolü
-bool reconnect() {
-  if (WiFi.status() != WL_CONNECTED) {
-    initWiFi();
+bool sunucuyaBaglan() {
+  Serial.println("iot.pinoo.io'ya bağlanılıyor...");
+  if (!tb.connect(SUNUCU, TOKEN, PORT)) {
+    Serial.println("Bağlanamadı. TOKEN'ı kontrol et.");
+    return false;
   }
-  return WiFi.status() == WL_CONNECTED;
+  Serial.println("iot.pinoo.io'ya bağlandı!");
+  return true;
 }
 
-// Hareket durumunu ThingsBoard'a gönder
-void sendMotionToThingsBoard(bool hareketVar) {
-  String jsonData = "{\"hareketVar\":";
-  jsonData += hareketVar ? "true" : "false";
-  jsonData += "}";
-
-  tb.sendTelemetryJson(jsonData.c_str());
-  Serial.print("Hareket durumu gönderildi: ");
-  Serial.println(hareketVar ? "Var" : "Yok");
+void setup() {
+  Serial.begin(115200);
+  egimSensoru.begin();
+  wifiyeBaglan();
 }
 
-// LDR değerini ThingsBoard'a gönder
-void sendLDRToThingsBoard() {
-  int ldrDegeri = analogRead(LDR_PIN);
-  String jsonData = "{\"isikSiddeti\":" + String(ldrDegeri) + "}";
-  tb.sendTelemetryJson(jsonData.c_str());
-  Serial.print("LDR değeri gönderildi: ");
-  Serial.println(ldrDegeri);
-}
+void loop() {
+  // Bağlantı koptuysa yeniden bağlan
+  if (WiFi.status() != WL_CONNECTED) {
+    wifiyeBaglan();
+    return;
+  }
+  if (!tb.connected() && !sunucuyaBaglan()) {
+    delay(3000);
+    return;
+  }
+  tb.loop();
 
-// roleKontrol RPC metodu
-RPC_Response roleKontrol(const RPC_Data &data) {
-  int dataInt = data;
-  digitalWrite(ROLE_PIN, dataInt == 1 ? HIGH : LOW);
-  return RPC_Response("status", dataInt);
-}
+  // Hareket durumu değişince hemen gönder
+  bool hareket = egimSensoru.isTilted();
+  if (hareket != oncekiHareket) {
+    oncekiHareket = hareket;
+    tb.sendTelemetryData("hareketVar", hareket);
+    Serial.print("Hareket durumu gönderildi: ");
+    Serial.println(hareket ? "Var" : "Yok");
+  }
 
-// ledKontrol RPC metodu
-RPC_Response ledKontrol(const RPC_Data &data) {
-  int dataInt = data;
-  digitalWrite(LED_PIN, dataInt == 1 ? HIGH : LOW);
-  return RPC_Response("ledStatus", dataInt);
-}
-
-```
-
-***
-
-### 3. IFTTT ile SMS Otomasyonu Oluşturma
-
-#### 1. [https://ifttt.com](https://ifttt.com)'a gidin ve oturum açın
-
-#### 2. “Create” butonuna basın
-
-***
-
-#### IF THIS: Webhooks
-
-1. “**If This**” butonuna tıklayın
-2. Arama kutusuna **“Webhooks”** yazın
-3. “**Receive a web request**” seçeneğini seçin
-4. **Event Name** olarak: `hareketVar` yazın
-5. “Create Trigger” butonuna basın
-
-***
-
-#### THEN THAT: SMS
-
-1. “Then That” adımında **SMS** yazıp **SMS hizmetini seçin**
-2. **“Send me an SMS”** seçeneğini seç
-3.  Mesaj içeriğine şunu yazın:
-
-    ```
-    Pinoo hareket algıladı!
-    ```
-4. “Create Action” → “Continue” → “Finish” deyin.
-
-> İlk SMS otomasyonun hazır!
-
-**Not:** SMS hizmeti yalnızca bazı bölgelerde çalışır. Türkiye'de IFTTT SMS bazen desteklenmeyebilir. Eğer SMS çalışmazsa **Telegram, Email veya WhatsApp entegrasyonu** alternatif olarak kullanılabilir.
-
-***
-
-### 4. iot.pinoo.io ile Webhook Bağlantısını Kurma
-
-Tilt sensörü hareketi algıladığında, Arduino kodu şu JSON verisini gönderiyor:
-
-```json
-{
-  "hareketVar": true
+  delay(50);
 }
 ```
 
-Bu sayede iot.pinoo.io, “hareketVar” adında bir olay oluştuğunu IFTTT’ye bildiriyor.<br>
-IFTTT bu olayı yakalayıp → SMS tetikliyor.
+***
+
+### 3. IFTTT'de Bildirim Kuralı Oluşturma
+
+1. [ifttt.com](https://ifttt.com)'a girin ve oturum açın. Telefonunuza da **IFTTT** uygulamasını kurup aynı hesapla giriş yapın.
+2. **Create** düğmesine basın.
+
+#### If This: Webhooks
+
+1. **If This**'e tıklayın, arama kutusuna **Webhooks** yazıp seçin.
+2. **Receive a web request** seçeneğini seçin.
+3. **Event Name** kutusuna `hareketVar` yazın ve **Create trigger**'a basın.
+
+#### Then That: Bildirim
+
+1. **Then That**'e tıklayın, arama kutusuna **Notifications** yazıp seçin.
+2. **Send a notification from the IFTTT app** seçeneğini seçin.
+3. Mesaj kutusuna şunu yazın: `Pinoo hareket algıladı!`
+4. **Create action** → **Continue** → **Finish** deyin.
+
+!!! warning "Webhooks için IFTTT Pro gerekir"
+    IFTTT, Webhooks servisini yalnız Pro üyelikte açıyor. Bu yüzden bu projede bir IFTTT Pro hesabı gerekir.
+
+!!! note "SMS ne olacak?"
+    IFTTT'nin SMS servisi yalnız ABD ve Kanada'daki numaralarda çalışır. Türkiye'de bildirim, e-posta (**Email**) ya da **Telegram** servisini kullanın.
+
+#### IFTTT anahtarınızı alın
+
+1. [ifttt.com/maker_webhooks](https://ifttt.com/maker_webhooks) sayfasını açın ve sağ üstteki **Documentation**'a tıklayın.
+2. Sayfanın başında **Your key is:** yazan yerdeki anahtarı kopyalayın. Bir sonraki adımda bu anahtarı kullanacağız.
+
+***
+
+### 4. iot.pinoo.io'dan IFTTT'ye Haber Verme
+
+Kart, hareket olduğunda iot.pinoo.io'ya `hareketVar: true` verisini gönderir. Şimdi iot.pinoo.io'ya şunu öğreteceğiz: "Bu veri gelince IFTTT'yi çağır."
+
+1. iot.pinoo.io'da **Rule Chains** (Kural Zincirleri) sekmesine girip **Root Rule Chain**'i açın.
+2. Soldaki listeden bir **script** (filter) düğümünü ekrana sürükleyin. Adını `Hareket var mı?` koyun ve içine şunu yazın:
+
+    ```javascript
+    return msg.hareketVar == true;
+    ```
+
+3. **Message Type Switch** düğümünden bu yeni düğüme bir ok çekin ve bağlantı türü olarak **Post telemetry**'yi seçin.
+4. Soldaki listeden bir **rest api call** (external) düğümünü sürükleyin ve şöyle doldurun:
+    * **Endpoint URL pattern**: `https://maker.ifttt.com/trigger/hareketVar/with/key/IFTTT_ANAHTARINIZ`
+    * **Request method**: `POST`
+5. `Hareket var mı?` düğümünden bu düğüme bir ok çekin ve bağlantı türü olarak **True**'yu seçin.
+6. Sağ alttaki tik işaretine basarak zinciri kaydedin.
+
+Artık kart her hareket algıladığında iot.pinoo.io, IFTTT'deki `hareketVar` olayını tetikler. IFTTT de telefonunuza bildirimi gönderir.
 
 ***
 
 ### 5. Test Edelim
 
-1. Arduino kodunu kartınıza yükleyin
-2. Tilt sensörünü hafifçe sallayın veya eğin
-3. Serial monitörde “Hareket durumu gönderildi: Var” yazısını görün
-4. Eğer her şey doğruysa **telefonunuza SMS geldiğini göreceksiniz** 📩
+1. Kodu kartınıza yükleyin.
+2. Tilt sensörünü hafifçe sallayın ya da eğin.
+3. Seri Port Ekranı'nda `Hareket durumu gönderildi: Var` yazısını görün.
+4. Birkaç saniye içinde telefonunuza **Pinoo hareket algıladı!** bildirimi gelir. 📩
 
 ***
 
 ### Güvenlik ve İpuçları
 
 * Tilt sensörünü düzgün bağladığınızdan emin olun (GND yanlış bağlanırsa çalışmaz)
-* SMS çalışmıyorsa e-posta bildirimi veya Google Asistan ile entegrasyon deneyin
-* IFTTT’de “activity” kısmından tetiklenip tetiklenmediğini kontrol edebilirsiniz
+* Bildirim gelmiyorsa telefonda IFTTT uygulamasının bildirim izni açık mı, kontrol edin
+* IFTTT'de applet'in **Activity** kısmından tetiklenip tetiklenmediğini görebilirsiniz
+* IFTTT anahtarınızı kimseyle paylaşmayın
 

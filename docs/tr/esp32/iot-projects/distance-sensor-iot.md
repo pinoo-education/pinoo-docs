@@ -10,157 +10,109 @@ Bu dökümanda Pinoo kartımıza bağlı olan mesafe sensöründen gelen veriyi 
 
 Ultrasonik mesafe sensörleri, ses dalgaları kullanarak bir nesneye olan mesafeyi ölçen cihazlardır. Çalışma prensibi, ses dalgalarının bir nesneye gönderilmesi ve bu dalgaların nesneden yansıyarak geri dönmesini ölçme esasına dayanır. Geri dönen dalgaların süresi, mesafe hesaplamasında kullanılır. Bu sensörler; robotik uygulamalar, otomasyon sistemleri ve engel tespiti gibi alanlarda yaygın olarak kullanılır.
 
-&#x20;
 
-**1.  Adım: Sensör için Gerekli Ortamı Hazırlama**
 
-Mesafe sensör modülünü Pinoo kartımızdaki yeşil-mor gözüken kapılardan birine bağlayalım. 3. veya 4. kapılardan birine bağlantı uygun olacaktır.
-![](../assets/image-34.png){ loading=lazy }
-Aşağıdaki kodu Arduino IDE üzerine yapıştıralım.
+**1. Adım: Modülü Bağlama**
 
-Koddaki Wi-Fi kısımlarını ve TOKEN bilgisini girelim.
+Ultrasonik mesafe sensörünü Pinoo ESP32'nin **Kapı 3**'e bağlayalım. (Kapı 3, 4 ya da 8 da olur; o zaman koddaki `DOOR3` ifadesini değiştir.)
 
-```arduino
-// 3. kapı için
-#define trigPin 19
-#define echoPin 18
+!!! info "Pinoo SDK gerekli"
+    Kod Pinoo SDK'yı kullanır. Kurulu değilse [Arduino IDE kurulumu](../quick-start/install.md) sayfasındaki adımları izle.
 
-// 4. kapı için
-#define trigPin 23
-#define echoPin 5
-```
+**2. Adım: Kodu Yükleme**
 
-Kodu Arduino IDE ile yükleyin.
+Aşağıdaki kodu Arduino IDE'ye yapıştıralım. En üstteki üç satıra Wi-Fi adını, Wi-Fi şifreni ve iot.pinoo.io'daki cihazının **TOKEN**'ını yazalım. Sonra kodu karta yükleyelim.
+
+!!! warning "Yüklemeden önce: Huge APP"
+    Wi-Fi ve iot.pinoo.io kütüphaneleri büyük olduğu için kod varsayılan alana zor sığar. Arduino IDE'de **Araçlar > Partition Scheme** menüsünden **Huge APP (3MB No OTA/1MB SPIFFS)** seçeneğini seç. Seçmezsen "Sketch too big" hatası alabilirsin.
+
+Kart ölçtüğü değeri 1 saniyede bir iot.pinoo.io'ya gönderir. Gönderilen veri adı (data key) `mesafe`. Panoda bu adı kullanacağız.
 
 ```arduino
-// Some code
+#include <Pinoo.h>
+#include <WiFi.h>
+#include <Arduino_MQTT_Client.h>
+#include <ThingsBoard.h>
 
-#include <WiFi.h> // ESP32 ile gelen WiFi kütüphanesi
-#include <Arduino_MQTT_Client.h> // MQTT Bağlantı Kütüphanesi (ThingsBoard için)
-#include <ThingsBoard.h> // ThingsBoard Kütüphanesi
+// ---- Bu üç satırı kendi bilgilerinle değiştir ----
+const char* WIFI_ADI   = "Wi-Fi Adınız";
+const char* WIFI_SIFRE = "Wi-Fi Şifreniz";
+const char* TOKEN      = "Cihaz Token";   // iot.pinoo.io'daki cihazının erişim anahtarı
+// ---------------------------------------------------
 
-// Wi-Fi ve ThingsBoard ayarlamaları
-constexpr char WIFI_SSID[] = "Wi-Fi"; // Wifi Adı
-constexpr char WIFI_PASSWORD[] = "Şifre"; // Wifi Şifresi
-constexpr char TOKEN[] = "TOKEN"; // ThingsBoard erişim anahtarı
-constexpr char THINGSBOARD_SERVER[] = "iot.pinoo.io"; // ThingsBoard sunucusu
+const char* SUNUCU = "iot.pinoo.io";
+const uint16_t PORT = 1883;
+const unsigned long GONDERME_ARALIGI = 1000;  // milisaniye
 
-// Gerekli kısımlar
-constexpr uint16_t THINGSBOARD_PORT = 1883U; // ThingsBoard sunucu portu
-constexpr uint32_t MAX_MESSAGE_SIZE = 2048U; // Maksimum mesaj boyutu
-constexpr uint32_t SERIAL_DEBUG_BAUD = 115200U; // Seri port hızı
+Pinoo_DistanceSensor mesafeSensoru(DOOR3);   // Mesafe sensörü Kapı 3'te
 
-// WiFi ve MQTT istemcilerinin ayarlanması
-WiFiClient wifiClient;
-Arduino_MQTT_Client mqttClient(wifiClient);
-ThingsBoardSized<32> tb(mqttClient, MAX_MESSAGE_SIZE);
+WiFiClient wifiIstemcisi;
+Arduino_MQTT_Client mqttIstemcisi(wifiIstemcisi);
+ThingsBoard tb(mqttIstemcisi);
 
-// Metod tanımlamaları
-void initWiFi(); // WiFi başlatma metodu
-bool reconnect(); // WiFi yeniden bağlanma kontrol metodu
-void processTime(const JsonVariantConst &data); // Zaman işleme metodu
-void sendDataToThingsBoard(int mesafe); // Verileri ThingsBoard'a gönderme metodu
+unsigned long sonGonderim = 0;
 
-// RPC callback tanımlamaları
-const std::array<RPC_Callback, 12U> callbacks = {
-  
-};
-
-#define trigPin 19
-#define echoPin 18
-
-long duration;
-float distanceCm;
-float distanceInch;
-
-#define SOUND_SPEED 0.034
-#define CM_TO_INCH 0.393701
-
-void setup() {
-  Serial.begin(SERIAL_DEBUG_BAUD); // Seri port başlatma
-  pinMode(echoPin, INPUT);
-  pinMode(trigPin, OUTPUT);
-
-  analogReadResolution(10); // Analog okuma çözünürlüğü
-  delay(1000); // 1 saniye bekle
-  initWiFi(); // WiFi başlat
-
-  // ThingsBoard bağlantısını başlat
-  if (!tb.connect(THINGSBOARD_SERVER, TOKEN, THINGSBOARD_PORT)) {
-    Serial.println("Failed to connect to ThingsBoard"); // ThingsBoard bağlantısı başarısız
-    while (true)
-      ;
-  }
-
-  // RPC geri aramaları için abone ol
-  if (!tb.RPC_Subscribe(callbacks.cbegin(), callbacks.cend())) {
-    Serial.println("Failed to subscribe for RPC"); // RPC abone olma başarısız
-    while (true)
-      ;
-  }
-}
-
-// loop metodu
-void loop() {
-  if (!reconnect()) { // WiFi yeniden bağlanma kontrol
-    return;
-  }
-  // trigPin'i temizler
-  digitalWrite(trigPin, LOW);
-  delayMicroseconds(2);
-  // TrigPin'i 10 mikro saniye boyunca YÜKSEK durumuna ayarlar
-  digitalWrite(trigPin, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);
-
-  // echoPin'i okur, ses dalgası seyahat süresini mikrosaniye cinsinden döndürür
-  duration = pulseIn(echoPin, HIGH);
-
-  // mesafeyi hesapla
-  distanceCm = duration * SOUND_SPEED / 2;
-
-  // İnçe dönüştür
-  distanceInch = distanceCm * CM_TO_INCH;
-
-  // Seri Monitörde mesafeyi yazdırır
-  Serial.print("Distance (cm): ");
-  Serial.println(distanceCm);
-  Serial.print("Distance (inch): ");
-  Serial.println(distanceInch);
-
-  sendDataToThingsBoard(distanceCm);
-
-  tb.loop(); // ThingsBoard döngüsü
-  delay(10);  // Küçük bir gecikme
-}
-
-// WiFi başlatma metodu
-void initWiFi() {
-  Serial.println("Connecting to WiFi...");
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+void wifiyeBaglan() {
+  Serial.print("Wi-Fi'ye bağlanılıyor");
+  WiFi.begin(WIFI_ADI, WIFI_SIFRE);
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
   }
-  Serial.println("WiFi connected");
+  Serial.println(" bağlandı!");
 }
 
-// WiFi yeniden bağlanma kontrol metodu
-bool reconnect() {
-  if (WiFi.status() != WL_CONNECTED) {
-    initWiFi();
+bool sunucuyaBaglan() {
+  Serial.println("iot.pinoo.io'ya bağlanılıyor...");
+  if (!tb.connect(SUNUCU, TOKEN, PORT)) {
+    Serial.println("Bağlanamadı. TOKEN'ı kontrol et.");
+    return false;
   }
-  return WiFi.status() == WL_CONNECTED;
+  Serial.println("iot.pinoo.io'ya bağlandı!");
+  return true;
 }
 
-// Verileri ThingsBoard'a gönderme metodu
-void sendDataToThingsBoard(int mesafe) {
-  String jsonData = "{\"mesafe\":" + String(mesafe) + "}";
-  tb.sendTelemetryJson(jsonData.c_str());
-  Serial.println("Data sent to ThingsBoard");
+void setup() {
+  Serial.begin(115200);
+  mesafeSensoru.begin();
+  wifiyeBaglan();
 }
 
+void loop() {
+  // Bağlantı koptuysa yeniden bağlan
+  if (WiFi.status() != WL_CONNECTED) {
+    wifiyeBaglan();
+    return;
+  }
+  if (!tb.connected() && !sunucuyaBaglan()) {
+    delay(3000);
+    return;
+  }
+  tb.loop();
+
+  // Her 1 saniyede bir ölç ve gönder
+  if (millis() - sonGonderim < GONDERME_ARALIGI) return;
+  sonGonderim = millis();
+
+  float mesafe = mesafeSensoru.getDistance();  // santimetre
+  if (mesafe < 0) {
+    Serial.println("Ölçüm yok: önünde cisim yok ya da çok uzakta.");
+    return;
+  }
+  Serial.print("Mesafe: ");
+  Serial.print(mesafe);
+  Serial.println(" cm");
+  tb.sendTelemetryData("mesafe", mesafe);
+}
 ```
+
+Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve ölçülen değerleri görebilirsin.
+
+**3. Adım: Değeri Panoda Gösterme**
+
+Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve ölçülen değerleri görebilirsin.
+
+**3. Adım: Değeri Panoda Gösterme**
 
 “Edit Mode” düğmesine ve ardından ”Add widget” düğmesine basalım. Cards kısmından “Simple value and chart card” nesnesini seçelim.
 

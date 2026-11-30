@@ -51,149 +51,119 @@ ayarlarımızı yapalım.
 
 Aşağıdaki kodu Arduino IDE programına yapıştıralım ve cihaz erişim anahtarı ile Wi-Fi bilgilerini dolduralım.
 
-```cpp
+!!! warning "Yüklemeden önce: Huge APP"
+    Wi-Fi ve iot.pinoo.io kütüphaneleri büyük olduğu için kod varsayılan alana zor sığar. Arduino IDE'de **Araçlar > Partition Scheme** menüsünden **Huge APP (3MB No OTA/1MB SPIFFS)** seçeneğini seç. Seçmezsen "Sketch too big" hatası alabilirsin.
+
+```arduino
+#include <Pinoo.h>
 #include <WiFi.h>
 #include <Arduino_MQTT_Client.h>
 #include <ThingsBoard.h>
 
-// Wi-Fi ve ThingsBoard ayarları
-constexpr char WIFI_SSID[] = "Wi-Fi";
-constexpr char WIFI_PASSWORD[] = "PASS";
-constexpr char TOKEN[] = "token";
-constexpr char THINGSBOARD_SERVER[] = "iot.pinoo.io";
-constexpr uint16_t THINGSBOARD_PORT = 1883U;
-constexpr uint32_t MAX_MESSAGE_SIZE = 2048U;
-constexpr uint32_t SERIAL_DEBUG_BAUD = 115200U;
+// ---- Bu üç satırı kendi bilgilerinle değiştir ----
+const char* WIFI_ADI   = "Wi-Fi Adınız";
+const char* WIFI_SIFRE = "Wi-Fi Şifreniz";
+const char* TOKEN      = "Cihaz Token";   // iot.pinoo.io'daki cihazının erişim anahtarı
+// ---------------------------------------------------
 
-// Donanım pinleri
-#define LED_PIN 16
-#define MOTION_PIN 17
-#define ROLE_PIN 18
-#define LDR_PIN 36
+const char* SUNUCU = "iot.pinoo.io";
+const uint16_t PORT = 1883;
 
-// Bağlantılar
-WiFiClient wifiClient;
-Arduino_MQTT_Client mqttClient(wifiClient);
-ThingsBoardSized<32> tb(mqttClient, MAX_MESSAGE_SIZE);
+// Modüller
+Pinoo_Led  led(DOOR1);          // LED Kapı 1'de
+Pinoo_Tilt egimSensoru(DOOR2);  // Eğim (tilt) sensörü Kapı 2'de
+Pinoo_Led  role(DOOR3);         // Röle Kapı 3'te (röle de LED gibi açılıp kapanır)
+Pinoo_Ldr  isikSensoru(DOOR5);  // Işık sensörü Kapı 5'te
 
-// Fonksiyon prototipleri
-void initWiFi();
-bool reconnect();
-RPC_Response roleKontrol(const RPC_Data &data);
-RPC_Response ledKontrol(const RPC_Data &data);
-void sendMotionToThingsBoard(bool hareketVar);
-void sendLDRToThingsBoard();
+WiFiClient wifiIstemcisi;
+Arduino_MQTT_Client mqttIstemcisi(wifiIstemcisi);
+ThingsBoard tb(mqttIstemcisi);
 
-// RPC tanımları
-const std::array<RPC_Callback, 12U> callbacks = {
+bool oncekiHareket = false;
+unsigned long sonIsikGonderimi = 0;
+
+// Panodaki "Röle" düğmesi bu fonksiyonu çağırır
+RPC_Response roleKontrol(const RPC_Data &veri) {
+  bool ac = veri.as<bool>();
+  if (ac) role.turnOn(); else role.turnOff();
+  Serial.println(ac ? "Röle açıldı" : "Röle kapandı");
+  return RPC_Response("status", ac);
+}
+
+// Panodaki "LED" düğmesi bu fonksiyonu çağırır
+RPC_Response ledKontrol(const RPC_Data &veri) {
+  bool ac = veri.as<bool>();
+  if (ac) led.turnOn(); else led.turnOff();
+  Serial.println(ac ? "LED yandı" : "LED söndü");
+  return RPC_Response("ledStatus", ac);
+}
+
+const std::array<RPC_Callback, 2U> komutlar = {
   RPC_Callback{ "roleKontrol", roleKontrol },
   RPC_Callback{ "ledKontrol", ledKontrol }
 };
 
-// Hareket değişimini izlemek için değişken
-bool previousMotionState = false;
-unsigned long lastLdrSentTime = 0;
-
-void setup() {
-  Serial.begin(SERIAL_DEBUG_BAUD);
-  pinMode(ROLE_PIN, OUTPUT);
-  pinMode(MOTION_PIN, INPUT);
-  pinMode(LED_PIN, OUTPUT);
-  pinMode(LDR_PIN, INPUT);
-  
-  analogReadResolution(10);
-  delay(1000);
-  initWiFi();
-
-  if (!tb.connect(THINGSBOARD_SERVER, TOKEN, THINGSBOARD_PORT)) {
-    Serial.println("ThingsBoard bağlantısı başarısız.");
-    while (true);
-  }
-
-  if (!tb.RPC_Subscribe(callbacks.cbegin(), callbacks.cend())) {
-    Serial.println("RPC aboneliği başarısız.");
-    while (true);
-  }
-
-  Serial.println("Sistem hazır.");
-}
-
-void loop() {
-  if (!reconnect()) {
-    return;
-  }
-
-  // Hareket algılama
-  bool currentMotionState = digitalRead(MOTION_PIN);
-  if (currentMotionState != previousMotionState) {
-    previousMotionState = currentMotionState;
-    sendMotionToThingsBoard(currentMotionState);
-  }
-
-  // Her 2 saniyede bir LDR verisi gönder
-  if (millis() - lastLdrSentTime > 2000) {
-    lastLdrSentTime = millis();
-    sendLDRToThingsBoard();
-  }
-
-  tb.loop();
-  delay(100); // CPU'yu yormamak için küçük gecikme
-}
-
-// WiFi bağlantısı başlat
-void initWiFi() {
-  Serial.print("WiFi bağlanıyor...");
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+void wifiyeBaglan() {
+  Serial.print("Wi-Fi'ye bağlanılıyor");
+  WiFi.begin(WIFI_ADI, WIFI_SIFRE);
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
   }
-  Serial.println("\nWiFi bağlandı!");
-  Serial.println(WiFi.localIP());
+  Serial.println(" bağlandı!");
 }
 
-// WiFi yeniden bağlantı kontrolü
-bool reconnect() {
-  if (WiFi.status() != WL_CONNECTED) {
-    initWiFi();
+bool sunucuyaBaglan() {
+  Serial.println("iot.pinoo.io'ya bağlanılıyor...");
+  if (!tb.connect(SUNUCU, TOKEN, PORT)) {
+    Serial.println("Bağlanamadı. TOKEN'ı kontrol et.");
+    return false;
   }
-  return WiFi.status() == WL_CONNECTED;
+  tb.RPC_Subscribe(komutlar.cbegin(), komutlar.cend());  // panodan gelen komutları dinle
+  Serial.println("iot.pinoo.io'ya bağlandı!");
+  return true;
 }
 
-// Hareket durumunu ThingsBoard'a gönder
-void sendMotionToThingsBoard(bool hareketVar) {
-  String jsonData = "{\"hareketVar\":";
-  jsonData += hareketVar ? "true" : "false";
-  jsonData += "}";
-
-  tb.sendTelemetryJson(jsonData.c_str());
-  Serial.print("Hareket durumu gönderildi: ");
-  Serial.println(hareketVar ? "Var" : "Yok");
+void setup() {
+  Serial.begin(115200);
+  led.begin();
+  egimSensoru.begin();
+  role.begin();
+  isikSensoru.begin();
+  wifiyeBaglan();
 }
 
-// LDR değerini ThingsBoard'a gönder
-void sendLDRToThingsBoard() {
-  int ldrDegeri = analogRead(LDR_PIN);
-  String jsonData = "{\"isikSiddeti\":" + String(ldrDegeri) + "}";
-  tb.sendTelemetryJson(jsonData.c_str());
-  Serial.print("LDR değeri gönderildi: ");
-  Serial.println(ldrDegeri);
-}
+void loop() {
+  // Bağlantı koptuysa yeniden bağlan
+  if (WiFi.status() != WL_CONNECTED) {
+    wifiyeBaglan();
+    return;
+  }
+  if (!tb.connected() && !sunucuyaBaglan()) {
+    delay(3000);
+    return;
+  }
+  tb.loop();
 
-// roleKontrol RPC metodu
-RPC_Response roleKontrol(const RPC_Data &data) {
-  int dataInt = data;
-  digitalWrite(ROLE_PIN, dataInt == 1 ? HIGH : LOW);
-  return RPC_Response("status", dataInt);
-}
+  // Hareket durumu değişince hemen gönder
+  bool hareket = egimSensoru.isTilted();
+  if (hareket != oncekiHareket) {
+    oncekiHareket = hareket;
+    tb.sendTelemetryData("hareketVar", hareket);
+    Serial.println(hareket ? "Hareket var" : "Hareket yok");
+  }
 
-// ledKontrol RPC metodu
-RPC_Response ledKontrol(const RPC_Data &data) {
-  int dataInt = data;
-  digitalWrite(LED_PIN, dataInt == 1 ? HIGH : LOW);
-  return RPC_Response("ledStatus", dataInt);
-}
+  // Işık şiddetini 2 saniyede bir gönder
+  if (millis() - sonIsikGonderimi >= 2000) {
+    sonIsikGonderimi = millis();
+    int isikSiddeti = isikSensoru.readValue();  // 0-1023 arası ham değer
+    tb.sendTelemetryData("isikSiddeti", isikSiddeti);
+    Serial.print("Işık şiddeti: ");
+    Serial.println(isikSiddeti);
+  }
 
+  delay(50);
+}
 ```
 
 Kodu yükleyelim.
@@ -202,7 +172,7 @@ Kodu yükledikten sonra ev otomasyonunu test edebilir;
 
 - :material-arrow-right-circle: [Pinoo'dan Telefona Mesaj Gönderelim!](phone-notifications.md)
 
-dökümanındaki adımları takip ederek hareket algılanması durumunda SMS gönderebilir,
+dökümanındaki adımları takip ederek hareket algılandığında telefonunuza bildirim gönderebilir,
 
 - :material-arrow-right-circle: ['Hey Google, Lambayı Aç' Diyelim! Google Asistan ile Pinoo'yu Kontrol Etmek](google-assistant.md)
 

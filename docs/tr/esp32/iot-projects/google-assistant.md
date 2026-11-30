@@ -12,7 +12,7 @@ icon: material/google-assistant
 
 Bu çalışmada amacımız:
 
-&#x20;Pinoo ESP32 kartımıza bağlı bir **röleyi**<br>
+Pinoo ESP32 kartımıza bağlı bir **röleyi**<br>
 **Google Asistan** komutuyla<br>
 **internetten (IFTTT üzerinden)** açıp kapatmak
 
@@ -20,7 +20,7 @@ Bunu şu şekilde düşünebilirsin:
 
 > “Hey Google, activate relay” diyorsun → Google bunu IFTTT’ye iletiyor →<br>
 > IFTTT, iot.pinoo.io üzerinden Pinoo kartına komut gönderiyor →<br>
-> Röle açılıyor&#x20;
+> Röle açılıyor
 
 ***
 
@@ -30,6 +30,9 @@ Bunu şu şekilde düşünebilirsin:
 * IFTTT hesabı
 * iot.pinoo.io hesabı
 * Röle modülü ve Pinoo ESP32 kartı
+
+!!! info "Önce kartı hazırla"
+    Kartında [Eşyaları Pinoo ile Akıllı Hale Getirelim!](smart-objects.md) sayfasındaki kod yüklü olmalı. O kod `roleKontrol` komutunu dinler; Google Asistan da tam olarak bu komutu gönderecek.
 * Aktif internet bağlantısı
 
 ***
@@ -45,7 +48,7 @@ Hesabına giriş yap veya yeni hesap oluştur.
 1. “**Create**” butonuna tıkla
 2. “**If This**” kısmına bas
 3. Arama kutusuna "**Google Assistant**" yaz → seç
-4. Aşağıdan "**Say a phrase with a text ingredient**" seçeneğini **değil**, "**Add Scene**" seçeneğini seç
+4. Tetikleyici olarak **Activate scene** seçeneğini seç
 
 #### 🎙 Scene oluşturma:
 
@@ -110,11 +113,14 @@ JWT (JSON Web Token) Token ise kullanıcı yetkilendirmesi için kullanılan bir
 
 1. iot.pinoo.io'da sağ üstten profil simgesine tıkla
 2. "**Copy JWT Token**" butonuna bas
-3. IFTTT ekranında **"Add Header"** seçeneğini kullanarak aşağıdaki gibi ekle:
+3. IFTTT'deki Webhook ekranında **Additional Headers** kutusuna şunu yaz:
 
-| Header Key    | Header Value                       |
-| ------------- | ---------------------------------- |
-| Authorization | Bearer `BURAYA_KOPYALADIĞIN_TOKEN` |
+```
+Authorization: Bearer BURAYA_KOPYALADIĞIN_TOKEN
+```
+
+!!! warning "JWT token'ın süresi dolar"
+    iot.pinoo.io'dan kopyaladığın JWT token belli bir süre sonra geçersiz olur; süresini profil sayfasında, token'ın yanında görebilirsin. Süre dolunca Google Asistan komutu çalışmaz. O zaman yeni bir token kopyalayıp IFTTT'deki **Additional Headers** kutusunu güncelle.
 
 ***
 

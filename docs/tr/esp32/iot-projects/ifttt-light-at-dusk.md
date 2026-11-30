@@ -12,8 +12,7 @@ icon: material/weather-night
 
 #### IFTTT açılımı:
 
-**"If This Then That"** yani Türkçesiyle:<br>
-&#xNAN;**“Eğer Bu Olursa, Şunu Yap”**
+**"If This Then That"**, yani Türkçesiyle **“Eğer Bu Olursa, Şunu Yap”**.
 
 Bu, bir otomasyon sistemidir.<br>
 Yani bir şey olduğunda, başka bir şeyi **sen uğraşmadan** yapar.
@@ -41,7 +40,7 @@ Senin yapacağın işleri, **önceden belirlenmiş kurallar** ile otomatikleşti
 | ------------------------------ | ---------------------------------------------------------------- |
 | **Akıllı Ev**                  | Hareket algılanınca ışıklar yansın                               |
 | **Güvenlik**                   | Kapı açıldığında e-posta gönderilsin                             |
-| **Sosyal Medya**               | Tweet atınca aynı içerik Instagram’a da yüklensin                |
+| **Sosyal Medya**               | Instagram'da fotoğraf paylaşınca Google Drive'a yedeklensin      |
 | **Tarım**                      | Toprak kuruyunca otomatik sulama başlasın                        |
 | **IoT (Nesnelerin İnterneti)** | Pinoo ESP32 sensör veri gönderdiğinde belirli bir işlem yapılsın |
 
