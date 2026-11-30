@@ -28,7 +28,7 @@ Bu adımda kartının iki ışığını **polis arabası** gibi yakıp söndüre
 
 </div>
 
-Bu sayfada **pinoocode.com** ile ilerleyeceğiz. Pinoo Studio uygulamasını kurduysan adımlar aynı.
+Bu sayfadaki adımları **Pinoo Studio** uygulamasıyla denedik. pinoocode.com'da da bloklar ve adımlar aynıdır.
 
 ## Editörü aç
 
@@ -36,13 +36,13 @@ Bu sayfada **pinoocode.com** ile ilerleyeceğiz. Pinoo Studio uygulamasını kur
 
 ### Kartını seç
 
-[pinoocode.com](https://pinoocode.com){ target="_blank" } adresine git. Kartların arasından **Pinoo ESP32**'ye tıkla.
+Pinoo Studio'yu aç (ya da [pinoocode.com](https://pinoocode.com){ target="_blank" } adresine git). Kartların arasından **Pinoo ESP32**'ye tıkla.
 
 ### Dikey Bloklar'ı aç
 
 Üstteki sekmelerden **Dikey Bloklar**'a, sonra sağdaki **Editörü Başlat** düğmesine tıkla.
 
-![Pinoo ESP32 sayfasında Dikey Bloklar sekmesi ve Editörü Başlat düğmesi](assets/pinoocode-dikey-bloklar.png){ .ekran loading=lazy }
+![Pinoo ESP32 sayfasında Dikey Bloklar sekmesi ve Editörü Başlat düğmesi](assets/studio-dikey-bloklar.png){ .ekran loading=lazy }
 
 </div>
 
@@ -59,7 +59,7 @@ Editörün üst çubuğunda **Canlı Mod** ve **Yükleme Modu** diye iki düğme
 
 Bu kılavuzda **Yükleme Modu** ile ilerleyeceğiz, çünkü yaptığın proje kartında kalıcı olur. Üst çubukta **Yükleme Modu**'na tıkla:
 
-![Yükleme Modu'nda Pinoo Studio editörü](assets/pinoocode-yukleme-modu.png){ .ekran loading=lazy }
+![Yükleme Modu'nda Pinoo Studio editörü](assets/studio-editor-program.png){ .ekran loading=lazy }
 
 Editörde üç bölüm var:
 
@@ -86,13 +86,15 @@ Kartını micro-USB kablosuyla bilgisayara tak. Kartın üzerindeki küçük kı
 
 ### Karta Bağlan
 
-Üst çubuktaki :material-link-variant: **Karta Bağlan** düğmesine tıkla. Açılan listeden kartının portunu seç (Windows'ta `COM3` gibi, macOS'ta `usbserial` ya da `SLAB` geçen bir ad) ve **Bağlan**'a bas.
+Üst çubuktaki :material-link-variant: **Karta Bağlan** düğmesine tıkla. Açılan pencerede kartın **Cihaz adı** altında görünür (Windows'ta `COM20` gibi bir ad). Yanındaki **Bağlan** düğmesine bas.
+
+"Bağlandı" yazısını görünce **Editöre Git**'e bas ve editöre dön.
 
 </div>
 
 !!! tip "Listede hiçbir şey yok mu?"
 
-    Bilgisayarın kartı tanımıyor olabilir. Kartın USB sürücüsünü kurman gerekir. Nasıl yapılacağını [5. adımdaki "Port menüsü boş" bölümünde](connect.md#portu-sec) bulabilirsin. Bir de kablonun **veri taşıyabilen** bir kablo olduğundan emin ol.
+    Önce pencerenin altındaki **Yenile** düğmesine bas. Hâlâ boşsa bilgisayarın kartı tanımıyor olabilir: kartın USB sürücüsünü (CP210x) kurman gerekir. Pinoo Studio'nun **Dikey Bloklar** sayfasında sürücüyü indirme bağlantısı var. Ayrıntılar [5. adımdaki "Port menüsü boş" bölümünde](connect.md#portu-sec). Bir de kablonun **veri taşıyabilen** bir kablo olduğundan emin ol.
 
 ## Blokları diz
 
@@ -100,18 +102,11 @@ Kartını micro-USB kablosuyla bilgisayara tak. Kartın üzerindeki küçük kı
 
 Programın bitince böyle görünecek:
 
-<div class="blok-program">
-<span class="blok blok-baslangic blok-satir">Pinoo Karta Yükle</span>
-<span class="blok blok-kontrol">sürekli tekrarla</span>
-<div class="blok-ic">
-<span class="blok blok-led blok-satir"><span class="deger koyu">Sol</span> Dahili RGB LED Rengi Ayarla · Renk <span class="deger">🔴 kırmızı</span></span>
-<span class="blok blok-led blok-satir"><span class="deger koyu">Sağ</span> Dahili RGB LED Rengi Ayarla · Renk <span class="deger">🔵 mavi</span></span>
-<span class="blok blok-kontrol blok-satir"><span class="deger">0.5</span> saniye bekle</span>
-<span class="blok blok-led blok-satir"><span class="deger koyu">Sol</span> Dahili RGB LED Rengi Ayarla · Renk <span class="deger">🔵 mavi</span></span>
-<span class="blok blok-led blok-satir"><span class="deger koyu">Sağ</span> Dahili RGB LED Rengi Ayarla · Renk <span class="deger">🔴 kırmızı</span></span>
-<span class="blok blok-kontrol blok-satir"><span class="deger">0.5</span> saniye bekle</span>
-</div>
-</div>
+![Pinoo Studio'da polis ışığı programı](assets/studio-polis-isigi-program.png){ .ekran loading=lazy }
+
+!!! warning "Renk vermek yetmez, ışığı yakmak gerekir"
+
+    **Dahili RGB LED Rengi Ayarla** bloğu ışığın rengini yalnız **hazırlar**. Işığın o renkte yanması için arkasından **RGB LED yak** bloğunu eklemelisin. Bu bloğu unutursan yükleme başarılı olur ama ışıklar hiç yanmaz.
 
 Adım adım kuralım:
 
@@ -123,31 +118,37 @@ Soldan **Genel Bloklar**'a tıkla. **Pinoo Karta Yükle** bloğunu sürükleyip 
 
 ### Sürekli tekrarla
 
-**Kontrol**'e tıkla. **sürekli tekrarla** bloğunu sürükle ve **Pinoo Karta Yükle**'nin altına yapıştır. Bloklar birbirine yaklaşınca "tık" diye birleşir.
+**Kontrol**'e tıkla. **sürekli tekrarla** bloğunu sürükle ve **Pinoo Karta Yükle**'nin altına yapıştır. Bloklar birbirine yaklaşınca kendiliğinden birleşir.
 
-### Işık blokları
+### Renk blokları
 
-**Led ve Buzzer**'a tıkla. **Dahili RGB LED Rengi Ayarla** bloğunu **sürekli tekrarla**'nın ağzının içine bırak. İçindeki listeden **Sol**'u, renk kutusundan **kırmızı**yı seç.
+**Led ve Buzzer**'a tıkla. **Dahili RGB LED Rengi Ayarla** bloğunu **sürekli tekrarla**'nın ağzının içine bırak. Listede **Sol** seçili, renk de **kırmızı** gelir; böyle kalsın.
 
-Aynı bloktan bir tane daha ekle. Bu sefer **Sağ** ve **mavi** seç.
+Aynı bloktan bir tane daha ekle ve birincinin altına yapıştır. Bu sefer listeden **Sağ**'ı seç. Rengi maviye çevirmek için renk kutusuna tıkla ve en üstteki **Renk** kaydırıcısını sağa, yaklaşık **65**'e kadar çek.
+
+### Işıkları yak
+
+**Led ve Buzzer**'dan **RGB LED yak** bloğunu iki renk bloğunun altına ekle. Hazırladığın renkleri ışıklara gönderen blok bu.
 
 ### Bekleme
 
-**Kontrol**'den **saniye bekle** bloğunu ekle ve içine `0.5` yaz.
+**Kontrol**'den **saniye bekle** bloğunu ekle ve içindeki `1`'i `0.5` yap.
 
 ### Yer değiştir
 
-Son üç bloğu bir kez daha ekle, ama renkleri ters seç: **Sol mavi**, **Sağ kırmızı**. Sonuna yine **0.5 saniye bekle** ekle.
+İlk renk bloğuna sağ tıkla ve **Kopyasını çıkart**'ı seç. Altındaki bütün bloklar da kopyalanır. Kopyayı bekleme bloğunun altına yapıştır. Kopyadaki renkleri ters çevir: **Sol mavi**, **Sağ kırmızı**.
 
 </div>
 
-!!! info "Bir bloğu kopyalamanın kısa yolu"
+!!! info "Renk kaydırıcısı"
 
-    Bir bloğa sağ tıklayıp **Çoğalt**'ı seçersen aynısından bir tane daha elde edersin. Sonra yalnız rengini değiştirirsin.
+    **Renk** kaydırıcısı 0'dan 100'e kadar gider: **0 kırmızı**, yaklaşık **17 sarı**, **33 yeşil**, **65 mavi**, **80 mor**. **Parlaklık** kaydırıcısını sola çekersen ışık söner gibi kararır.
 
 ## Karta yükle
 
-Üst çubuktaki :material-upload: **Kodu Yükle** düğmesine bas. Alttaki **Terminal**'de yüklemenin ilerlediğini görürsün. İlk yükleme biraz uzun sürebilir, bekle.
+Üst çubuktaki :material-upload: **Kodu Yükle** düğmesine bas. **Yüklüyor...** yazan bir pencere açılır. Pinoo Studio önce bloklarını koda çevirir, sonra karta gönderir. Bu 1-2 dakika sürebilir.
+
+**Yükleme Başarılı** yazısını görünce **Tamam**'a bas. İstersen alttaki **Terminal**'i açıp yüklemenin ayrıntılarını görebilirsin.
 
 ## Ne olmalı?
 
@@ -169,7 +170,7 @@ Tebrikler, ilk blok programını yaptın! :partying_face:
 
 ??? example "Deney 3: Kodun gizli yüzü"
 
-    Editörün üstündeki **C++** sekmesine tıkla. Blokların aslında bu yazıya dönüştüğünü göreceksin! Bu, Arduino IDE ile yazacağın kodun aynısı. Bloklardan sonra yazarak kodlamaya geçmek istersen [4. adımdan](install.md) devam edebilirsin.
+    Editörün üstündeki **C++** sekmesine tıkla. Blokların aslında bu yazıya dönüştüğünü göreceksin! **RGB LED yak** bloğunun koddaki karşılığı `show()` satırıdır. Bloklardan sonra yazarak kodlamaya geçmek istersen [4. adımdan](install.md) devam edebilirsin.
 
 ## Bir sorun mu çıktı?
 
@@ -181,8 +182,10 @@ Tebrikler, ilk blok programını yaptın! :partying_face:
 
     Kart kod alma moduna geçememiş olabilir. **Kodu Yükle**'ye tekrar bas, yükleme başlar başlamaz kartın üzerindeki **BOOT** düğmesine basılı tut, ilerleme başlayınca bırak.
 
-??? question "Yükleme bitti ama ışık yanmıyor"
+??? question "Yükleme Başarılı dedi ama ışık yanmıyor"
 
-    Kartın **EN** düğmesine bir kez bas. Kart yeniden başlar ve program çalışır. Bir de **Pinoo Karta Yükle** bloğunun en üstte olduğundan ve diğer blokların ona bağlı olduğundan emin ol. Ayrı duran bloklar karta gitmez.
+    En sık sebep: **RGB LED yak** bloğu eksik. Renk blokları ışığı yalnız hazırlar, yakmaz. Her renk çiftinin altında **RGB LED yak** olduğundan emin ol.
+
+    Bir de **Pinoo Karta Yükle** bloğunun en üstte olduğuna ve diğer blokların ona bağlı olduğuna bak. Ayrı duran bloklar karta gitmez. Hâlâ yanmıyorsa kartın **EN** düğmesine bir kez bas.
 
 [:material-arrow-right-circle: Sıradaki adım: 3. Bloklarla İlk Modül](blocks-module.md){ .md-button .md-button--primary }

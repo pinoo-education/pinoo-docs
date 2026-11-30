@@ -60,20 +60,7 @@ Bunu bir **eğer... ise... değilse** bloğuyla yaparız. Günlük hayatta da b�
 
 Programın bitince böyle görünecek:
 
-<div class="blok-program">
-<span class="blok blok-baslangic blok-satir">Pinoo Karta Yükle</span>
-<span class="blok blok-kontrol">sürekli tekrarla</span>
-<div class="blok-ic">
-<span class="blok blok-kontrol">eğer <span class="blok blok-operator"><span class="blok blok-sensor">Buton Kapı <span class="deger">2</span> Değeri Oku</span> = <span class="deger">1</span></span> ise</span>
-<div class="blok-ic">
-<span class="blok blok-led blok-satir">LED Kapı <span class="deger">1</span> Değeri <span class="deger">1</span> Ayarla</span>
-</div>
-<span class="blok blok-kontrol blok-satir">değilse</span>
-<div class="blok-ic">
-<span class="blok blok-led blok-satir">LED Kapı <span class="deger">1</span> Değeri <span class="deger">0</span> Ayarla</span>
-</div>
-</div>
-</div>
+![Pinoo Studio'da butonlu LED programı](assets/studio-butonlu-led-program.png){ .ekran loading=lazy }
 
 !!! info "1 ve 0 ne demek?"
 
@@ -97,19 +84,19 @@ Editörde **Yükleme Modu** seçili olsun. Önceki programı silmek için çalı
 
 **Operatörler**'den yeşil **=** bloğunu, **eğer**'in yanındaki altıgen boşluğa bırak.
 
-**Sensörler**'den **Buton Kapı Değeri Oku** bloğunu **=**'in sol kutusuna bırak, kapı numarasını **2** yap. **=**'in sağ kutusuna `1` yaz.
+**Sensörler**'den **Buton Kapı Değeri Oku** bloğunu **=**'in sol kutusuna bırak. Bloktaki listeden kapı numarasını **2** yap. **=**'in sağ kutusundaki `50`'yi sil ve `1` yaz.
 
 ### LED'i yak
 
-**Led ve Buzzer**'dan **LED Kapı Değeri Ayarla** bloğunu **eğer**'in ilk ağzına bırak. Kapıyı **1**, değeri **1** yap.
+**Led ve Buzzer**'dan **LED Kapı Değeri Ayarla** bloğunu **eğer**'in ilk ağzına bırak. Kapı **1** olarak gelir; **Değeri** listesinden **1**'i seç.
 
 ### LED'i söndür
 
-Aynı bloktan birini de **değilse**'nin ağzına bırak. Kapıyı **1**, değeri **0** yap.
+Aynı bloktan birini de **değilse**'nin ağzına bırak. Kapı **1**, değer **0** olarak kalsın.
 
 ### Yükle
 
-Kartın bağlı olduğundan emin ol ve **Kodu Yükle**'ye bas.
+Kartın bağlı olduğundan emin ol (**Karta Bağlan**) ve **Kodu Yükle**'ye bas. **Yükleme Başarılı** yazısını görünce **Tamam**'a bas.
 
 </div>
 
