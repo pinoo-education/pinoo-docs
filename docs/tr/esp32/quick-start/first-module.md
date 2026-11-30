@@ -2,7 +2,7 @@
 icon: material/puzzle
 ---
 
-# 5. İlk Modülünü Tak
+# 7. Metin Kodla Modül
 
 Kartının kendi ışıklarını yaktın. Şimdi karta **bir modül takacağız**. Önce bir LED'i yanıp söndüreceğiz, sonra bir butonla kontrol edeceğiz.
 
@@ -125,7 +125,7 @@ void loop() {
 
 ??? example "Meydan okuma 3: Renkli zil"
 
-    4. adımdaki renkli ışıkları da kullan: butona basınca kartın ışıkları **yeşil**, bırakınca **kırmızı** yansın. İki kodu birleştirmen gerekecek!
+    6. adımdaki renkli ışıkları da kullan: butona basınca kartın ışıkları **yeşil**, bırakınca **kırmızı** yansın. İki kodu birleştirmen gerekecek!
 
 ## Tebrikler! :trophy:
 

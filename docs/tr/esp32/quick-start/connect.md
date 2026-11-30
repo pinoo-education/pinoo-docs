@@ -2,7 +2,7 @@
 icon: material/usb
 ---
 
-# 3. Kartı Bilgisayara Bağla
+# 5. Kartı Bilgisayara Bağla
 
 Şimdi kartını kabloyla bilgisayara bağlayacağız ve Arduino IDE'ye "bu kartla çalışacağız" diyeceğiz.
 
@@ -69,4 +69,4 @@ Arduino IDE'nin üst çubuğu: (1) Doğrula, (2) Yükle, (3) Kart ve port, (4) S
 
         Kurduktan sonra bilgisayarı yeniden başlat.
 
-[:material-arrow-right-circle: Sıradaki adım: 4. İlk Kodunu Yükle](first-code.md){ .md-button .md-button--primary }
+[:material-arrow-right-circle: Sıradaki adım: 6. İlk Metin Kodun](first-code.md){ .md-button .md-button--primary }

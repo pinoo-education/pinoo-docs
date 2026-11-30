@@ -2,9 +2,9 @@
 icon: material/code-braces
 ---
 
-# 4. İlk Kodunu Yükle
+# 6. İlk Metin Kodun
 
-Sıra geldi en eğlenceli kısma! Kartının üzerindeki iki renkli ışığı **kırmızı, yeşil, mavi** sırasıyla yakan bir kod yazacağız.
+Bloklarla yaptığın gibi, kartının üzerindeki iki renkli ışığı yakacağız. Ama bu sefer kodu **yazarak**: ışıklar **kırmızı, yeşil, mavi** sırasıyla yanacak.
 
 ## Kod nasıl çalışır?
 
@@ -144,7 +144,7 @@ Kodu biraz değiştirip tekrar yükle. Ne olduğunu gör!
 
 ??? question "“Pinoo.h: No such file or directory” hatası"
 
-    Kart olarak **Pinoo ESP32** seçili değil ya da Pinoo paketi kurulmamış. [2. adıma](install.md) ve [3. adımdaki kart seçimine](connect.md) dön.
+    Kart olarak **Pinoo ESP32** seçili değil ya da Pinoo paketi kurulmamış. [4. adıma](install.md) ve [5. adımdaki kart seçimine](connect.md) dön.
 
 ??? question "Port bulunamadı (“No such file” ya da “port busy”)"
 
@@ -154,4 +154,4 @@ Kodu biraz değiştirip tekrar yükle. Ne olduğunu gör!
 
     Kartın **EN** düğmesine bir kez bas. Kart yeniden başlar ve kod çalışmaya başlar.
 
-[:material-arrow-right-circle: Sıradaki adım: 5. İlk Modülünü Tak](first-module.md){ .md-button .md-button--primary }
+[:material-arrow-right-circle: Sıradaki adım: 7. Metin Kodla Modül](first-module.md){ .md-button .md-button--primary }

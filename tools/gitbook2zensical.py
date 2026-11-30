@@ -59,10 +59,12 @@ HANDWRITTEN = [
     ("esp32", "quick-start", "Hızlı Başlangıç", [
         ("Başlarken", "index.md"),
         ("1. Kartını Tanı", "meet-the-board.md"),
-        ("2. Programları Kur", "install.md"),
-        ("3. Kartı Bilgisayara Bağla", "connect.md"),
-        ("4. İlk Kodunu Yükle", "first-code.md"),
-        ("5. İlk Modülünü Tak", "first-module.md"),
+        ("2. Bloklarla İlk Kod", "blocks.md"),
+        ("3. Bloklarla İlk Modül", "blocks-module.md"),
+        ("4. Arduino IDE'yi Kur", "install.md"),
+        ("5. Kartı Bilgisayara Bağla", "connect.md"),
+        ("6. İlk Metin Kodun", "first-code.md"),
+        ("7. Metin Kodla Modül", "first-module.md"),
     ]),
 ]
 

@@ -2,9 +2,15 @@
 icon: material/download
 ---
 
-# 2. Programları Kur
+# 4. Arduino IDE'yi Kur
 
-Kartına kod yazmak için bilgisayarına iki şey kuracağız:
+!!! abstract "Bir sonraki seviye: yazarak kodlama"
+
+    Bloklarla programlamayı öğrendin. Şimdi aynı şeyleri **yazarak** yapacağız. Bloklardaki **C++** sekmesinde gördüğün yazılar tam olarak bu. Yazarak kodlama ilk başta biraz daha zor gelir, ama bloklarda olmayan her şeyi yapabilmeni sağlar.
+
+    Bloklarla devam etmek istersen bu bölümü atlayabilirsin.
+
+Kartına yazarak kod göndermek için bilgisayarına iki şey kuracağız:
 
 1. **Arduino IDE**: Kodunu yazacağın program. Bir yazı defteri gibi düşün, ama kart için.
 2. **Pinoo ESP32 paketi**: Arduino IDE'ye Pinoo ESP32 kartını tanıtan ek parça.
@@ -92,4 +98,4 @@ Paketin yanında **INSTALLED** (**YÜKLENDİ**) yazısını görünce bu adım t
     * Arduino IDE'yi kapatıp yeniden aç, sonra Kart Yöneticisi'nde tekrar **Pinoo** ara.
     * İnternet bağlantını kontrol et.
 
-[:material-arrow-right-circle: Sıradaki adım: 3. Kartı Bilgisayara Bağla](connect.md){ .md-button .md-button--primary }
+[:material-arrow-right-circle: Sıradaki adım: 5. Kartı Bilgisayara Bağla](connect.md){ .md-button .md-button--primary }

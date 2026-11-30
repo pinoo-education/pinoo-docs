@@ -44,4 +44,4 @@ Her kapının üzerinde bir **numara** ve **renkler** var. Renkler o kapıya han
 
 Kapıların tam listesi için [Pinoo ESP32 Kart Şeması](../basics/board-map.md) sayfasına bakabilirsin. Şimdilik bilmen gereken bu kadar!
 
-[:material-arrow-right-circle: Sıradaki adım: 2. Programları Kur](install.md){ .md-button .md-button--primary }
+[:material-arrow-right-circle: Sıradaki adım: 2. Bloklarla İlk Kod](blocks.md){ .md-button .md-button--primary }
