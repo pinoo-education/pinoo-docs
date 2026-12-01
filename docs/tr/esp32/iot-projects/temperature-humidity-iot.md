@@ -16,7 +16,7 @@ Sıcaklık ve nem sensörleri, ortamın sıcaklık ve nem seviyelerini ölçen e
 
 **1. Adım: Modülü Bağlama**
 
-Sıcaklık ve nem sensörünü Pinoo ESP32'nin **Kapı 1**'e bağlayalım. (Kapı 1, 2, 3, 4, 6, 7 ya da 8 da olur; o zaman koddaki `DOOR1` ifadesini değiştir.)
+Sıcaklık ve nem sensörünü Pinoo ESP32'nin **Kapı 1**'e bağlayalım. Başka bir kapı da kullanabilirsin: Kapı 1, 2, 3, 4, 6, 7 ya da 8. O zaman koddaki `DOOR1` ifadesini de değiştir.
 
 !!! info "Pinoo SDK gerekli"
     Kod Pinoo SDK'yı kullanır. Kurulu değilse [Arduino IDE kurulumu](../quick-start/install.md) sayfasındaki adımları izle.
@@ -28,7 +28,7 @@ Aşağıdaki kodu Arduino IDE'ye yapıştıralım. En üstteki üç satıra Wi-F
 !!! warning "Yüklemeden önce: Huge APP"
     Wi-Fi ve iot.pinoo.io kütüphaneleri büyük olduğu için kod varsayılan alana zor sığar. Arduino IDE'de **Araçlar > Partition Scheme** menüsünden **Huge APP (3MB No OTA/1MB SPIFFS)** seçeneğini seç. Seçmezsen "Sketch too big" hatası alabilirsin.
 
-Kart ölçtüğü değeri 2 saniyede bir iot.pinoo.io'ya gönderir. Gönderilen veri adı (data key) `sicaklik` ve `nem`. Panoda bu adı kullanacağız.
+Kart ölçtüğü değeri 2 saniyede bir iot.pinoo.io'ya gönderir. Gönderilen veri adları (data key) `sicaklik` ve `nem`. Panoda bu adları kullanacağız.
 
 ```arduino
 #include <Pinoo.h>
@@ -111,11 +111,7 @@ void loop() {
 }
 ```
 
-Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve ölçülen değerleri görebilirsin.
-
-**3. Adım: Değeri Panoda Gösterme**
-
-Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve ölçülen değerleri görebilirsin.
+Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve gönderilen değerleri görebilirsin.
 
 **3. Adım: Değeri Panoda Gösterme**
 

@@ -4,7 +4,7 @@ icon: material/raspberry-pi
 
 # Qu'est-ce que Raspberry Pi OS ?
 
-[https://www.raspberrypi.com/app/uploads/2021/12/legacyscreenshot.png](https://www.raspberrypi.com/app/uploads/2021/12/legacyscreenshot.png)
+![](https://www.raspberrypi.com/app/uploads/2021/12/legacyscreenshot.png){ loading=lazy }
 
 ### Raspberry Pi OS en bref
 

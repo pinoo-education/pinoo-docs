@@ -14,7 +14,7 @@ Le capteur LDR (Light Dependent Resistor, ou photorésistance) est un composant 
 
 **Étape 1 : brancher le module**
 
-Branchons le capteur d'intensité lumineuse (LDR) sur le **port 5** de la Pinoo ESP32. (Le port 5, 8 ou 9 convient aussi ; dans ce cas, change `DOOR5` dans le code.)
+Branchons le capteur d'intensité lumineuse (LDR) sur le **port 5** de la Pinoo ESP32. Tu peux aussi utiliser un autre port : le port 5, 8 ou 9. Dans ce cas, change aussi `DOOR5` dans le code.
 
 !!! info "Le Pinoo SDK est nécessaire"
     Le code utilise le Pinoo SDK. S'il n'est pas installé, suis les étapes de la page [Installer l'Arduino IDE](../quick-start/install.md).
@@ -101,11 +101,7 @@ void loop() {
 }
 ```
 
-Si tu ouvres le **Moniteur série** (**Serial Monitor**) à **115200** bauds, tu peux voir les étapes de la connexion et les valeurs mesurées.
-
-**Étape 3 : afficher la valeur dans le tableau de bord**
-
-Si tu ouvres le Moniteur série à **115200** bauds, tu peux voir les étapes de la connexion et les valeurs mesurées.
+Si tu ouvres le **Moniteur série** (**Serial Monitor**) à **115200** bauds, tu peux voir les étapes de la connexion et les valeurs envoyées.
 
 **Étape 3 : afficher la valeur dans le tableau de bord**
 

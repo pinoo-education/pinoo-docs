@@ -6,7 +6,7 @@ icon: material/puzzle-outline
 
 ### What is Pinoo Studio, in short?
 
-[https://cdn.shopify.com/s/files/1/0425/3004/6117/files/pinoo_studio_1900_x_900_piksel_4.webp?v=1738896982](https://cdn.shopify.com/s/files/1/0425/3004/6117/files/pinoo_studio_1900_x_900_piksel_4.webp?v=1738896982)
+![](https://cdn.shopify.com/s/files/1/0425/3004/6117/files/pinoo_studio_1900_x_900_piksel_4.webp?v=1738896982){ loading=lazy }
 
 Pinoo Studio is the app you use to write code for Pinoo boards.
 

@@ -79,26 +79,16 @@ The dashboard is where you'll see the data your device sends.
 
 ***
 
-### 3. Downloading the Required Library and Setting Up Arduino IDE
+### 3. Required Libraries
 
 #### Library: WiFiManager
 
-[https://drive.google.com/file/d/1xC-OsbrNNksAdynaH2v_eg3mHDbrV-sh/view?usp=sharing](https://drive.google.com/file/d/1xC-OsbrNNksAdynaH2v_eg3mHDbrV-sh/view?usp=sharing)
-
 > WiFiManager lets you **easily set up the board's Wi-Fi with your phone**.
 
-1. Download the **WiFiManager-2.0.1.7.zip** file from the link above.
-2. Open Arduino IDE.
-3. From the menu, choose **Sketch → Include Library → Add .ZIP Library**.
-4. Select the .zip file you downloaded and add it.
+The **WiFiManager** and **ThingsBoard** libraries this code uses come with the **Pinoo ESP32 Boards** package. You don't need to download or install anything else. If the package isn't installed, follow the steps on the [Arduino IDE installation](../quick-start/install.md) page and select **Pinoo ESP32** as the board.
 
-Now Arduino IDE can use the WiFiManager library.
-
-## Installing the ESP32 Board Library
-
-```
-https://espressif.github.io/arduino-esp32/package_esp32_index.json
-```
+!!! warning "Don't install WiFiManager separately"
+    If you install a second WiFiManager from the Library Manager or from a .zip file, Arduino IDE can get confused between the two copies and the code may fail to compile.
 
 ***
 
@@ -282,7 +272,7 @@ Now we'll **introduce the device to the internet for the first time.**
 
 #### Steps:
 
-1. When the device starts, the text **"Configure WiFi"** will appear in the Serial Monitor.
+1. When the device starts, the text **"Starting Wi-Fi pairing..."** will appear in the Serial Monitor.
 2. Look at the Wi-Fi list on your phone.<br>
    ➤ You'll see a network that starts with **“Pinoo...”**.
 3. Connect to this network.

@@ -4,7 +4,7 @@ icon: material/raspberry-pi
 
 # Raspberry Pi Nedir?
 
-[https://cdn.shopify.com/s/files/1/0254/1191/1743/files/5047-5048_description-raspberry-pi-5-features.jpg?v=1695822743](https://cdn.shopify.com/s/files/1/0254/1191/1743/files/5047-5048_description-raspberry-pi-5-features.jpg?v=1695822743)
+![](https://cdn.shopify.com/s/files/1/0254/1191/1743/files/5047-5048_description-raspberry-pi-5-features.jpg?v=1695822743){ loading=lazy }
 
 ### Raspberry Pi kısaca nedir?
 
@@ -24,7 +24,7 @@ Ayrıca ekranlı, kameralı ya da internete bağlı sistemler kurabilirsin.
 
 ### Nasıl çalışır?
 
-[https://www.raspberrypi.com/app/uploads/2021/12/legacyscreenshot.png](https://www.raspberrypi.com/app/uploads/2021/12/legacyscreenshot.png)
+![](https://www.raspberrypi.com/app/uploads/2021/12/legacyscreenshot.png){ loading=lazy }
 
 Raspberry Pi'nin çalışması için bir işletim sistemi gerekir. Bu sistem çoğu zaman **Raspberry Pi OS** olur.
 

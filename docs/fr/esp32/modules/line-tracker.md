@@ -42,7 +42,7 @@ Ce module doit être branché sur un port de la Pinoo ESP32 qui a les bonnes car
 
 ```mermaid
 graph LR
-    PinooCard["Carte Pinoo ESP32"] -->|"Port analogique (5, 6, 7, 8, 9)"| RJ11_Kablo["Câble de connexion RJ11"]
+    PinooCard["Carte Pinoo ESP32"] -->|"Double port analogique (6, 7, 8)"| RJ11_Kablo["Câble de connexion RJ11"]
     RJ11_Kablo --> Modul["Capteur de suivi de ligne"]
 ```
 

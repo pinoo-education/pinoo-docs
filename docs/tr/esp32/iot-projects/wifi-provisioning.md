@@ -79,26 +79,16 @@ Gösterge paneli, cihazın gönderdiği verileri göreceğiniz yerdir.
 
 ***
 
-### 3. Gerekli Kütüphaneyi İndirme ve Arduino IDE Kurulumu
+### 3. Gerekli Kütüphaneler
 
 #### Kütüphane: WiFiManager
 
-[https://drive.google.com/file/d/1xC-OsbrNNksAdynaH2v_eg3mHDbrV-sh/view?usp=sharing](https://drive.google.com/file/d/1xC-OsbrNNksAdynaH2v_eg3mHDbrV-sh/view?usp=sharing)
-
 > WiFiManager, kartın WiFi yapılandırmasını **telefonla kolayca yapabilmenizi** sağlar.
 
-1. Aşağıdaki bağlantıdan **WiFiManager-2.0.1.7.zip** dosyasını indirin.
-2. Arduino IDE’yi açın.
-3. Menüden **Sketch (Eskiz) → Include Library → Add .ZIP Library** seçin.
-4. İndirdiğiniz .zip dosyasını seçin ve ekleyin.
+Bu kodun kullandığı **WiFiManager** ve **ThingsBoard** kütüphaneleri **Pinoo ESP32 Boards** paketiyle birlikte gelir. Ayrıca bir şey indirmen ya da kurman gerekmez. Paket kurulu değilse [Arduino IDE kurulumu](../quick-start/install.md) sayfasındaki adımları izle ve kart olarak **Pinoo ESP32**'yi seç.
 
-Artık Arduino IDE, WiFiManager kütüphanesini kullanabilir.
-
-## ESP32 Kart Kütüphanesi Kurulumu
-
-```
-https://espressif.github.io/arduino-esp32/package_esp32_index.json
-```
+!!! warning "WiFiManager'ı ayrıca kurma"
+    Kütüphane Yöneticisi'nden ya da bir .zip dosyasından ikinci bir WiFiManager kurarsan Arduino IDE iki kopya arasında karışabilir ve derleme hata verebilir.
 
 ***
 
@@ -282,14 +272,14 @@ Kart artık iot.pinoo.io ile iletişim kurmaya hazır!
 
 #### Aşamalar:
 
-1. Cihaz açıldığında **"WiFi yapılandır"** yazısı seri monitörde gözükecek.
+1. Cihaz açıldığında seri monitörde **"WiFi eşleme başlatılıyor..."** yazısı gözükecek.
 2. Telefonunuzdan WiFi listesine bakın.<br>
    ➤ **“Pinoo...”** ile başlayan bir ağ göreceksiniz.
 3. Bu ağa bağlanın.
 4. Telefon tarayıcınızda otomatik olarak bir arayüz açılacak.<br>
    (Açılmazsa 192.168.4.1 adresine girin.)
 ![](../assets/screenshot-2025-07-03-14-59-33-026-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
-WiFi Yapılandır butonuna basın. Pinoo WiFi ağlarını arıyacak. Kendi ağınızı seçin, şifrenizi girin ve Bağlan butonuna basın.
+WiFi Yapılandır butonuna basın. Pinoo WiFi ağlarını arayacak. Kendi ağınızı seçin, şifrenizi girin ve Bağlan butonuna basın.
 ![](../assets/screenshot-2025-07-03-14-59-55-920-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
 ***
 

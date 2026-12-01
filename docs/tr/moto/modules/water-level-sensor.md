@@ -63,7 +63,7 @@ void loop() {
   // Su seviyesi analog değerini oku / Read raw analog water level value
   int level = waterSensor.readValue();
 
-  // Değeri seri port ekrana yazdır / Print value to Serial monitor
+  // Değeri seri port ekranına yazdır / Print value to Serial monitor
   Serial.print("Su Seviyesi / Water Level: ");
   Serial.println(level);
 

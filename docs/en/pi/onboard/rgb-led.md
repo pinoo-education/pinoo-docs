@@ -4,8 +4,8 @@ icon: material/palette
 
 # What Is the Built-in RGB LED? How Do You Use It?
 
-###
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### What is the built-in RGB LED?
 
 The built-in RGB LED is a colored light that's already there on the board. You can use it without plugging in an extra module.

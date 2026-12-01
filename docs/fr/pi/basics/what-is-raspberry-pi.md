@@ -4,7 +4,7 @@ icon: material/raspberry-pi
 
 # Qu'est-ce que le Raspberry Pi ?
 
-[https://cdn.shopify.com/s/files/1/0254/1191/1743/files/5047-5048_description-raspberry-pi-5-features.jpg?v=1695822743](https://cdn.shopify.com/s/files/1/0254/1191/1743/files/5047-5048_description-raspberry-pi-5-features.jpg?v=1695822743)
+![](https://cdn.shopify.com/s/files/1/0254/1191/1743/files/5047-5048_description-raspberry-pi-5-features.jpg?v=1695822743){ loading=lazy }
 
 ### Le Raspberry Pi en bref
 
@@ -24,7 +24,7 @@ Tu peux aussi construire des systèmes avec un écran, une caméra ou une connex
 
 ### Comment ça marche ?
 
-[https://www.raspberrypi.com/app/uploads/2021/12/legacyscreenshot.png](https://www.raspberrypi.com/app/uploads/2021/12/legacyscreenshot.png)
+![](https://www.raspberrypi.com/app/uploads/2021/12/legacyscreenshot.png){ loading=lazy }
 
 Pour fonctionner, le Raspberry Pi a besoin d'un système d'exploitation. Le plus souvent, ce système est **Raspberry Pi OS**.
 

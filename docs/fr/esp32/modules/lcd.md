@@ -76,6 +76,8 @@ void setup() {
 void loop() {
   // On se place sur la deuxième ligne et on affiche un compteur de secondes
   lcd.setCursor(0, 1);
+  lcd.print("                ");  // Effacer la 2e ligne
+  lcd.setCursor(0, 1);
   lcd.print("Secondes: ");
   lcd.print(millis() / 1000);
   delay(500);

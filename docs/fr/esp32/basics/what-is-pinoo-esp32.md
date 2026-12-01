@@ -13,7 +13,7 @@ La **Pinoo ESP32** est une carte de développement qui permet de réaliser facil
 ### **Caractéristiques générales :**
 
 * **Microcontrôleur ESP32** (avec Wi-Fi + Bluetooth)
-* Programmation par USB (Arduino IDE, Pinoo IDE, etc.)
+* Programmation par USB (Arduino IDE, Pinoo Studio, etc.)
 * 10 ports de connexion (type RJ11)
 * Régulation 5V et gestion de l'alimentation intégrée
 * Prise en charge de l'I2C (pour l'écran LCD, etc.)
@@ -25,7 +25,7 @@ La **Pinoo ESP32** est une carte de développement qui permet de réaliser facil
 
 La carte a **10 ports**. Ils sont de différents types : numérique, analogique et I2C :
 
-* **Ports 1 à 4 :** numériques (modules comme la LED, le bouton ou le capteur de mouvement). Les modules à deux signaux, comme le capteur à ultrasons, se branchent sur les ports 3 et 4.
+* **Ports 1 à 4 :** numériques (modules comme la LED, le bouton ou le capteur de mouvement). Les modules à deux signaux, comme le capteur à ultrasons, se branchent sur le port 3, 4, 6, 7 ou 8.
 * **Ports 5 et 9 :** des ports qui peuvent seulement lire (modules comme le bouton, le capteur de lumière ou le potentiomètre).
 * **Ports 6 à 8 :** à la fois numériques et analogiques.
 * **Port 10 :** I2C (écran LCD).

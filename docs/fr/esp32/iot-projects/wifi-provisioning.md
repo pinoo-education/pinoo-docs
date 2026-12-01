@@ -79,26 +79,16 @@ Le tableau de bord, c'est l'endroit où tu vois les données envoyées par l'app
 
 ***
 
-### 3. Télécharger la bibliothèque nécessaire et préparer l'Arduino IDE
+### 3. Les bibliothèques nécessaires
 
 #### Bibliothèque : WiFiManager
 
-[https://drive.google.com/file/d/1xC-OsbrNNksAdynaH2v_eg3mHDbrV-sh/view?usp=sharing](https://drive.google.com/file/d/1xC-OsbrNNksAdynaH2v_eg3mHDbrV-sh/view?usp=sharing)
-
 > WiFiManager te permet de **configurer facilement le Wi-Fi de la carte avec ton téléphone**.
 
-1. Télécharge le fichier **WiFiManager-2.0.1.7.zip** depuis le lien ci-dessus.
-2. Ouvre l'Arduino IDE.
-3. Dans le menu, choisis **Croquis → Inclure une bibliothèque → Ajouter la bibliothèque .ZIP** (**Sketch → Include Library → Add .ZIP Library**).
-4. Choisis le fichier .zip que tu as téléchargé et ajoute-le.
+Les bibliothèques **WiFiManager** et **ThingsBoard** utilisées par ce code sont fournies avec le paquet **Pinoo ESP32 Boards**. Tu n'as rien d'autre à télécharger ni à installer. Si le paquet n'est pas installé, suis les étapes de la page [Installer l'Arduino IDE](../quick-start/install.md) et choisis **Pinoo ESP32** comme carte.
 
-Maintenant, l'Arduino IDE peut utiliser la bibliothèque WiFiManager.
-
-## Installer la bibliothèque des cartes ESP32
-
-```
-https://espressif.github.io/arduino-esp32/package_esp32_index.json
-```
+!!! warning "N'installe pas WiFiManager séparément"
+    Si tu installes un deuxième WiFiManager depuis le Gestionnaire de bibliothèques (**Library Manager**) ou depuis un fichier .zip, l'Arduino IDE peut confondre les deux copies et la compilation peut échouer.
 
 ***
 

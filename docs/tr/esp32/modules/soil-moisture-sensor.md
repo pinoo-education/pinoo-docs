@@ -2,7 +2,7 @@
 icon: material/sprout
 ---
 
-# Toprak & Nem Sensörü Nedir? Nasıl Kullanılır?
+# Toprak Nem Sensörü Nedir? Nasıl Kullanılır?
 
 Toprak Nem Sensörü (Soil Moisture Sensor), toprak içerisindeki su miktarını (nem seviyesini) ölçmek amacıyla kullanılan analog bir giriş sensörüdür. Sensörün iki probu toprakta bulunan suyun direncini ölçer. Akıllı sulama sistemlerinde, çiçek saksısı takip projelerinde ve tarım otomasyonlarında yaygın olarak tercih edilir.
 
@@ -10,7 +10,7 @@ Toprak Nem Sensörü (Soil Moisture Sensor), toprak içerisindeki su miktarını
 
     **Takılabileceği kapılar:** Kapı 5, 6, 7, 8, 9 (analog). Kapıların haritasını [Pinoo ESP32 Kart Şeması](../basics/board-map.md) sayfasında görebilirsin.
 
-![Toprak & Nem Sensörü, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-toprak-nem-sensoru.jpg)
+![Toprak Nem Sensörü, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-toprak-nem-sensoru.jpg)
 
 ***
 
@@ -31,7 +31,7 @@ Bu modül Pinoo ESP32 üzerinde uygun özelliklere sahip bir kapıya (door) bağ
 ```mermaid
 graph LR
     PinooCard["Pinoo ESP32 Kartı"] -->|"Analog kapı (5, 6, 7, 8, 9)"| RJ11_Kablo["RJ11 Bağlantı Kablosu"]
-    RJ11_Kablo --> Modul["Toprak & Nem Sensörü"]
+    RJ11_Kablo --> Modul["Toprak Nem Sensörü"]
 ```
 
 ***

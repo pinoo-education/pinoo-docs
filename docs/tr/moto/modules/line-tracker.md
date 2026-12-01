@@ -63,10 +63,10 @@ Aşağıdaki kod Kapı 3'e bağlı çizgi izleme sensörünün sol ve sağ değe
  * @file LineTracker.ino
  * @brief Bilingual (TR/EN) example for Pinoo Line Tracker module.
  * 
- * Bu örnek Door 3'a bağlı Çizgi İzleme Sensörü modülünün kullanımını gösterir.
+ * Bu örnek Door 3'e bağlı Çizgi İzleme Sensörü modülünün kullanımını gösterir.
  * Modül ANALOG çalışır: sol ve sağ sensör 0-1023 arası değer verir. Bu yüzden iki analog
  * girişi olan bir kapıya (Joystick'in bağlandığı kapı) takılır. Değerler zemine ve sensör
- * yüksekliğine göre değişir: önce Seri Monitör'den kendi zemindeki değerlere bak, sonra
+ * yüksekliğine göre değişir: önce Seri Monitör'den kendi zeminindeki değerlere bak, sonra
  * setThreshold() ile eşiği ayarla. Eşiğin üstündeki değer "çizgi var" sayılır.
  * 
  * This example demonstrates usage of the Line Tracker module connected to Door 3.
@@ -78,7 +78,7 @@ Aşağıdaki kod Kapı 3'e bağlı çizgi izleme sensörünün sol ve sağ değe
 
 #include <Pinoo.h>
 
-// Door 3'a bağlı Çizgi İzleme Sensörü / Line Tracker connected to Door 3 (two analog inputs)
+// Door 3'e bağlı Çizgi İzleme Sensörü / Line Tracker connected to Door 3 (two analog inputs)
 Pinoo_LineTracker tracker(DOOR3);
 
 void setup() {

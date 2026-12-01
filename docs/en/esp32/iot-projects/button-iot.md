@@ -14,7 +14,7 @@ A button is a simple switch used to start or stop the current in an electric cir
 
 **Step 1: Connecting the Module**
 
-Let's connect the button module to **Port 2** of the Pinoo ESP32. (Any port from 1 to 9 also works; then change `DOOR2` in the code.)
+Let's connect the button module to **Port 2** of the Pinoo ESP32. You can also use another port: any of Port 1-9. Then change `DOOR2` in the code too.
 
 !!! info "Pinoo SDK required"
     The code uses the Pinoo SDK. If it isn't installed, follow the steps on the [Arduino IDE installation](../quick-start/install.md) page.
@@ -42,7 +42,6 @@ const char* TOKEN      = "Device Token";   // the access token of your device on
 
 const char* SUNUCU = "iot.pinoo.io";
 const uint16_t PORT = 1883;
-const unsigned long GONDERME_ARALIGI = 2000;  // milliseconds
 
 Pinoo_Button buton(DOOR2);   // Button on Port 2
 
@@ -51,8 +50,6 @@ int oncekiDurum = -1;  // the last button state that was sent
 WiFiClient wifiIstemcisi;
 Arduino_MQTT_Client mqttIstemcisi(wifiIstemcisi);
 ThingsBoard tb(mqttIstemcisi);
-
-unsigned long sonGonderim = 0;
 
 void wifiyeBaglan() {
   Serial.print("Connecting to Wi-Fi");
@@ -104,11 +101,7 @@ void loop() {
 }
 ```
 
-If you open the Serial Monitor at **115200** baud, you can see the connection steps and the measured values.
-
-**Step 3: Showing the Value on the Dashboard**
-
-If you open the Serial Monitor at **115200** baud, you can see the connection steps and the measured values.
+If you open the Serial Monitor at **115200** baud, you can see the connection steps and the values being sent.
 
 **Step 3: Showing the Value on the Dashboard**
 

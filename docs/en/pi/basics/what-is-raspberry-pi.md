@@ -4,7 +4,7 @@ icon: material/raspberry-pi
 
 # What Is the Raspberry Pi?
 
-[https://cdn.shopify.com/s/files/1/0254/1191/1743/files/5047-5048_description-raspberry-pi-5-features.jpg?v=1695822743](https://cdn.shopify.com/s/files/1/0254/1191/1743/files/5047-5048_description-raspberry-pi-5-features.jpg?v=1695822743)
+![](https://cdn.shopify.com/s/files/1/0254/1191/1743/files/5047-5048_description-raspberry-pi-5-features.jpg?v=1695822743){ loading=lazy }
 
 ### What is the Raspberry Pi, in short?
 
@@ -24,7 +24,7 @@ You can also build systems with a screen, a camera or an internet connection.
 
 ### How does it work?
 
-[https://www.raspberrypi.com/app/uploads/2021/12/legacyscreenshot.png](https://www.raspberrypi.com/app/uploads/2021/12/legacyscreenshot.png)
+![](https://www.raspberrypi.com/app/uploads/2021/12/legacyscreenshot.png){ loading=lazy }
 
 The Raspberry Pi needs an operating system to work. Most of the time, this system is **Raspberry Pi OS**.
 

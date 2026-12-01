@@ -6,7 +6,7 @@ icon: material/puzzle-outline
 
 ### Pinoo Studio en bref
 
-[https://cdn.shopify.com/s/files/1/0425/3004/6117/files/pinoo_studio_1900_x_900_piksel_4.webp?v=1738896982](https://cdn.shopify.com/s/files/1/0425/3004/6117/files/pinoo_studio_1900_x_900_piksel_4.webp?v=1738896982)
+![](https://cdn.shopify.com/s/files/1/0425/3004/6117/files/pinoo_studio_1900_x_900_piksel_4.webp?v=1738896982){ loading=lazy }
 
 Pinoo Studio est l'application qui sert à écrire du code pour les cartes Pinoo.
 

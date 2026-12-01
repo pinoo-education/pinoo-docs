@@ -84,7 +84,7 @@
   "Sıcaklık-Nem Sensörü": ["Temperature-Humidity Sensor", "Capteur de température et d'humidité"],
   "Sıcaklığa Göre Otomasyon": ["Temperature-Based Automation", "Automatisation selon la température"],
   "Telefona Mesaj Gönder": ["Send a Notification to Your Phone", "Envoyer une notification au téléphone"],
-  "Toprak & Nem Sensörü": ["Soil Moisture Sensor", "Capteur d'humidité du sol"],
+  "Toprak Nem Sensörü": ["Soil Moisture Sensor", "Capteur d'humidité du sol"],
   "Toprak Nemi": ["Soil Moisture", "Humidité du sol"],
   "Ultrasonik Mesafe Sensörü": ["Ultrasonic Distance Sensor", "Capteur de distance à ultrasons"],
   "Veriyi iot.pinoo.io'da Göster": ["Show Data on iot.pinoo.io", "Afficher les données sur iot.pinoo.io"],

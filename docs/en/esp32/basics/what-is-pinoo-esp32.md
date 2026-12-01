@@ -13,7 +13,7 @@ icon: material/information-outline
 ### **Main Features:**
 
 * **ESP32 microcontroller** (with Wi-Fi + Bluetooth support)
-* Programming over USB (Arduino IDE, Pinoo IDE, etc.)
+* Programming over USB (Arduino IDE, Pinoo Studio, etc.)
 * 10 connection ports (RJ11 type)
 * 5V regulation and built-in power management
 * I2C support (for an LCD screen, etc.)
@@ -25,7 +25,7 @@ icon: material/information-outline
 
 The board has **10 ports**. The ports are of different types: digital, analog and I2C:
 
-* **Port 1 – 4:** Digital (modules such as an LED, a button or a motion sensor). Modules with two signals, such as the ultrasonic sensor, go into Port 3 and 4.
+* **Port 1 – 4:** Digital (modules such as an LED, a button or a motion sensor). Modules with two signals, such as the ultrasonic sensor, go into Port 3, 4, 6, 7 or 8.
 * **Port 5 and 9:** Ports that can only read (modules such as a button, a light sensor or a potentiometer).
 * **Port 6 – 8:** Both digital and analog.
 * **Port 10:** I2C (LCD screen).

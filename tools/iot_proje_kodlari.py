@@ -139,7 +139,7 @@ SAYFALAR = {
     anahtar=["sicaklik", "nem"],
   ),
   "distance-sensor-iot": dict(
-    modul="Ultrasonik mesafe sensörünü", kapi=3, kapilar="Kapı 3, 4 ya da 8",
+    modul="Ultrasonik mesafe sensörünü", kapi=3, kapilar="Kapı 3, 4, 6, 7 ya da 8",
     nesneler="Pinoo_DistanceSensor mesafeSensoru(DOOR3);   // Mesafe sensörü Kapı 3'te",
     baslat="  mesafeSensoru.begin();",
     aralik=1000,
@@ -156,7 +156,7 @@ SAYFALAR = {
     anahtar=["mesafe"],
   ),
   "button-iot": dict(
-    modul="Buton modülünü", kapi=2, kapilar="Kapı 1-9 arasındaki herhangi bir kapı",
+    modul="Buton modülünü", kapi=2, kapilar="Kapı 1-9 arasındaki herhangi biri",
     nesneler="Pinoo_Button buton(DOOR2);   // Buton Kapı 2'de\n\nint oncekiDurum = -1;  // butonun son gönderilen durumu",
     baslat="  buton.begin();",
     dongu="""\
@@ -182,16 +182,24 @@ HUGE_APP = """!!! warning "Yüklemeden önce: Huge APP"
 def kod(ad, s):
     aralik = s.get("aralik", 2000)
     dongu = s.get("dongu") or ARALIKLI.format(saniye=aralik // 1000, olcum=s["olcum"])
-    return (SABLON.replace("{aralik}", str(aralik)).replace("{nesneler}", s["nesneler"])
-            .replace("{baslat}", s["baslat"]).replace("{dongu}", dongu))
+    metin = (SABLON.replace("{aralik}", str(aralik)).replace("{nesneler}", s["nesneler"])
+             .replace("{baslat}", s["baslat"]).replace("{dongu}", dongu))
+    if s.get("dongu"):  # aralıklı göndermeyen kodda bu iki satır kullanılmaz
+        metin = metin.replace("const unsigned long GONDERME_ARALIGI = " + str(aralik) + ";  // milisaniye\n", "")
+        metin = metin.replace("unsigned long sonGonderim = 0;\n\n", "")
+    return metin
 
 
 def bolum(ad, s):
     anahtarlar = " ve ".join(f"`{a}`" for a in s["anahtar"])
+    if len(s["anahtar"]) > 1:
+        veri_adi = f"Gönderilen veri adları (data key) {anahtarlar}. Panoda bu adları kullanacağız."
+    else:
+        veri_adi = f"Gönderilen veri adı (data key) {anahtarlar}. Panoda bu adı kullanacağız."
     aciklama = s.get("aciklama") or f"Kart ölçtüğü değeri {s.get('aralik', 2000) // 1000} saniyede bir iot.pinoo.io'ya gönderir."
     return f"""**1. Adım: Modülü Bağlama**
 
-{s['modul']} Pinoo ESP32'nin **Kapı {s['kapi']}**'{ek(s['kapi'])} bağlayalım. ({s['kapilar']} da olur; o zaman koddaki `DOOR{s['kapi']}` ifadesini değiştir.)
+{s['modul']} Pinoo ESP32'nin **Kapı {s['kapi']}**'{ek(s['kapi'])} bağlayalım. Başka bir kapı da kullanabilirsin: {s['kapilar']}. O zaman koddaki `DOOR{s['kapi']}` ifadesini de değiştir.
 
 !!! info "Pinoo SDK gerekli"
     Kod Pinoo SDK'yı kullanır. Kurulu değilse [Arduino IDE kurulumu](../quick-start/install.md) sayfasındaki adımları izle.
@@ -202,12 +210,12 @@ Aşağıdaki kodu Arduino IDE'ye yapıştıralım. En üstteki üç satıra Wi-F
 
 {HUGE_APP}
 
-{aciklama} Gönderilen veri adı (data key) {anahtarlar}. Panoda bu adı kullanacağız.
+{aciklama} {veri_adi}
 
 ```arduino
 {kod(ad, s)}```
 
-Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve ölçülen değerleri görebilirsin.
+Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve gönderilen değerleri görebilirsin.
 
 **3. Adım: Değeri Panoda Gösterme**
 """
@@ -234,6 +242,13 @@ for ad, s in SAYFALAR.items():
     bloklar = list(re.finditer(r"^```arduino\n.*?^```\n", metin[bas.start():], re.M | re.S))
     ana = max(bloklar, key=lambda m: len(m.group(0)))
     bit = bas.start() + ana.end()
+    # önceki çalıştırmalardan kalan kuyruk (Seri Port paragrafı + 3. Adım satırı) tekrarlanmasın
+    kuyruk = re.compile(r"\nSeri Port Ekranı'nı \*\*115200\*\*[^\n]*\n\n\*\*3\. Adım: Değeri Panoda Gösterme\*\*\n")
+    while True:
+        m = kuyruk.match(metin, bit)
+        if not m:
+            break
+        bit = m.end()
     yeni = metin[:bas.start()] + bolum(ad, s) + metin[bit:]
     open(yol, "w", encoding="utf-8", newline="\n").write(yeni)
     print("güncellendi:", ad)

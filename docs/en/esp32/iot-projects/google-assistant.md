@@ -30,10 +30,10 @@ You can think of it like this:
 * An IFTTT account
 * An iot.pinoo.io account
 * A relay module and a Pinoo ESP32 board
+* An active internet connection
 
 !!! info "Prepare the board first"
     Your board must have the code from the [Let's Make Things Smart with Pinoo!](smart-objects.md) page uploaded. That code listens for the `roleKontrol` command, and this is exactly the command Google Assistant will send.
-* An active internet connection
 
 ***
 

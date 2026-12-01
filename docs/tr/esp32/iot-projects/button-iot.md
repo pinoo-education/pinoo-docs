@@ -14,7 +14,7 @@ Buton, bir elektrik devresinde akımı başlatmak veya durdurmak için kullanıl
 
 **1. Adım: Modülü Bağlama**
 
-Buton modülünü Pinoo ESP32'nin **Kapı 2**'ye bağlayalım. (Kapı 1-9 arasındaki herhangi bir kapı da olur; o zaman koddaki `DOOR2` ifadesini değiştir.)
+Buton modülünü Pinoo ESP32'nin **Kapı 2**'ye bağlayalım. Başka bir kapı da kullanabilirsin: Kapı 1-9 arasındaki herhangi biri. O zaman koddaki `DOOR2` ifadesini de değiştir.
 
 !!! info "Pinoo SDK gerekli"
     Kod Pinoo SDK'yı kullanır. Kurulu değilse [Arduino IDE kurulumu](../quick-start/install.md) sayfasındaki adımları izle.
@@ -42,7 +42,6 @@ const char* TOKEN      = "Cihaz Token";   // iot.pinoo.io'daki cihazının eriş
 
 const char* SUNUCU = "iot.pinoo.io";
 const uint16_t PORT = 1883;
-const unsigned long GONDERME_ARALIGI = 2000;  // milisaniye
 
 Pinoo_Button buton(DOOR2);   // Buton Kapı 2'de
 
@@ -51,8 +50,6 @@ int oncekiDurum = -1;  // butonun son gönderilen durumu
 WiFiClient wifiIstemcisi;
 Arduino_MQTT_Client mqttIstemcisi(wifiIstemcisi);
 ThingsBoard tb(mqttIstemcisi);
-
-unsigned long sonGonderim = 0;
 
 void wifiyeBaglan() {
   Serial.print("Wi-Fi'ye bağlanılıyor");
@@ -104,11 +101,7 @@ void loop() {
 }
 ```
 
-Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve ölçülen değerleri görebilirsin.
-
-**3. Adım: Değeri Panoda Gösterme**
-
-Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve ölçülen değerleri görebilirsin.
+Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve gönderilen değerleri görebilirsin.
 
 **3. Adım: Değeri Panoda Gösterme**
 

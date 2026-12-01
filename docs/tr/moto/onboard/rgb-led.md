@@ -84,7 +84,7 @@ void loop() {
   dahiliRgb.setColor(1, 255, 255, 0); // 1. LED Sarı / 1st LED Yellow
   delay(1000);
 
-  // 3. Adım: Tüm LED'leri aynı anda Mavi yap
+  // 3. Adım: Tüm LED'leri aynı anda Turkuaz yap
   // Step 3: Set all LEDs to Cyan simultaneously
   Serial.println("Turkuaz / Cyan (All)");
   dahiliRgb.setColorAll(0, 255, 255); // Tüm LED'ler Turkuaz / All LEDs Cyan

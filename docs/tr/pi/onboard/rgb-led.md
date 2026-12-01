@@ -4,8 +4,8 @@ icon: material/palette
 
 # Dahili RGB LED Nedir? Nasıl Kullanılır?
 
-###
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### Dahili RGB LED nedir?
 
 Dahili RGB LED, kartın üzerinde hazır bulunan renkli ışıktır. Ekstra modül takmadan kullanabilirsin.

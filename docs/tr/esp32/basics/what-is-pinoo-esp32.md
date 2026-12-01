@@ -13,7 +13,7 @@ icon: material/information-outline
 ### **Genel Özellikleri:**
 
 * **ESP32 Mikrodenetleyici** (Wi-Fi + Bluetooth desteği ile)
-* USB ile programlama (Arduino IDE, Pinoo IDE, vb.)
+* USB ile programlama (Arduino IDE, Pinoo Studio, vb.)
 * 10 adet bağlantı kapısı (RJ11 tipi)
 * 5V regülasyonu ve dahili güç yönetimi
 * I2C desteği (LCD ekran vb. için)
@@ -25,7 +25,7 @@ icon: material/information-outline
 
 Kartta **10 kapı** bulunur. Kapılar dijital, analog ve I2C olarak farklı türdedir:
 
-* **Kapı 1 – 4:** Dijital (LED, buton, hareket sensörü gibi modüller). Ultrasonik gibi iki sinyalli modüller Kapı 3 ve 4'e takılır.
+* **Kapı 1 – 4:** Dijital (LED, buton, hareket sensörü gibi modüller). Ultrasonik gibi iki sinyalli modüller Kapı 3, 4, 6, 7 ya da 8'e takılır.
 * **Kapı 5 ve 9:** Yalnızca okuma yapan kapılar (buton, ışık sensörü, potansiyometre gibi modüller).
 * **Kapı 6 – 8:** Hem dijital hem analog.
 * **Kapı 10:** I2C (LCD ekran).

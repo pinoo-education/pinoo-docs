@@ -16,7 +16,7 @@ Les capteurs de température et d'humidité sont des appareils électroniques qu
 
 **Étape 1 : brancher le module**
 
-Branchons le capteur de température et d'humidité sur le **port 1** de la Pinoo ESP32. (Le port 1, 2, 3, 4, 6, 7 ou 8 convient aussi ; dans ce cas, change `DOOR1` dans le code.)
+Branchons le capteur de température et d'humidité sur le **port 1** de la Pinoo ESP32. Tu peux aussi utiliser un autre port : le port 1, 2, 3, 4, 6, 7 ou 8. Dans ce cas, change aussi `DOOR1` dans le code.
 
 !!! info "Le Pinoo SDK est nécessaire"
     Le code utilise le Pinoo SDK. S'il n'est pas installé, suis les étapes de la page [Installation de l'Arduino IDE](../quick-start/install.md).
@@ -111,11 +111,7 @@ void loop() {
 }
 ```
 
-Si tu ouvres le Moniteur série (**Serial Monitor**) à **115200** bauds, tu peux voir les étapes de connexion et les valeurs mesurées.
-
-**Étape 3 : afficher la valeur dans le tableau de bord**
-
-Si tu ouvres le Moniteur série (**Serial Monitor**) à **115200** bauds, tu peux voir les étapes de connexion et les valeurs mesurées.
+Si tu ouvres le Moniteur série (**Serial Monitor**) à **115200** bauds, tu peux voir les étapes de connexion et les valeurs envoyées.
 
 **Étape 3 : afficher la valeur dans le tableau de bord**
 

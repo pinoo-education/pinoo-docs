@@ -2,7 +2,7 @@
 icon: material/sprout
 ---
 
-# Toprak & Nem Sensörü Nedir? Nasıl Kullanılır?
+# Toprak Nem Sensörü Nedir? Nasıl Kullanılır?
 
 ### Toprak nem sensörü nedir?
 

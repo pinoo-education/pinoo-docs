@@ -78,6 +78,8 @@ void loop() {
   // Ekrandaki belirli bir alanı temizleyip saniye sayacı yazdırıyoruz
   // Print running seconds counter on LCD screen
   lcd.setCursor(0, 1);
+  lcd.print("                ");  // 2. satırı temizle / clear row 2
+  lcd.setCursor(0, 1);
   lcd.print("Seconds: ");
   lcd.print(millis() / 1000);
   delay(500);

@@ -16,7 +16,7 @@ Su seviyesi sensörü, sıvının yüksekliğini ya da hacmini belirlemek için 
 
 **1. Adım: Modülü Bağlama**
 
-Su seviye sensörünü Pinoo ESP32'nin **Kapı 8**'e bağlayalım. (Kapı 5, 8 ya da 9 da olur; o zaman koddaki `DOOR8` ifadesini değiştir.)
+Su seviye sensörünü Pinoo ESP32'nin **Kapı 8**'e bağlayalım. Başka bir kapı da kullanabilirsin: Kapı 5, 8 ya da 9. O zaman koddaki `DOOR8` ifadesini de değiştir.
 
 !!! info "Pinoo SDK gerekli"
     Kod Pinoo SDK'yı kullanır. Kurulu değilse [Arduino IDE kurulumu](../quick-start/install.md) sayfasındaki adımları izle.
@@ -103,11 +103,7 @@ void loop() {
 }
 ```
 
-Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve ölçülen değerleri görebilirsin.
-
-**3. Adım: Değeri Panoda Gösterme**
-
-Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve ölçülen değerleri görebilirsin.
+Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımlarını ve gönderilen değerleri görebilirsin.
 
 **3. Adım: Değeri Panoda Gösterme**
 

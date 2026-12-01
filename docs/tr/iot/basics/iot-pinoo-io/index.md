@@ -13,8 +13,8 @@ icon: material/cloud
 Diyelim ki evde bir **Pinoo ESP32** kartın var.<br>
 Buna **ısı, nem, ışık ya da hareket sensörü** taktın.<br>
 Bu sensörler çalışıyor ama…<br>
-&#xNAN;**"Veriyi nasıl göreceksin?"**<br>
-&#xNAN;**"Bir olay olduğunda nasıl haberdar olacaksın?"**
+**"Veriyi nasıl göreceksin?"**<br>
+**"Bir olay olduğunda nasıl haberdar olacaksın?"**
 
 İşte burada devreye **iot.pinoo.io** giriyor!
 

@@ -30,10 +30,10 @@ Bunu şu şekilde düşünebilirsin:
 * IFTTT hesabı
 * iot.pinoo.io hesabı
 * Röle modülü ve Pinoo ESP32 kartı
+* Aktif internet bağlantısı
 
 !!! info "Önce kartı hazırla"
     Kartında [Eşyaları Pinoo ile Akıllı Hale Getirelim!](smart-objects.md) sayfasındaki kod yüklü olmalı. O kod `roleKontrol` komutunu dinler; Google Asistan da tam olarak bu komutu gönderecek.
-* Aktif internet bağlantısı
 
 ***
 

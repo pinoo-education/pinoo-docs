@@ -60,7 +60,7 @@ void loop() {
   int raw = ldr.readValue();
   int percent = ldr.getLightPercentage();
 
-  // Değerleri seri port ekrana yazdır / Print values to Serial monitor
+  // Değerleri seri port ekranına yazdır / Print values to Serial monitor
   Serial.print("Isik / Light: ");
   Serial.print(raw);
   Serial.print(" (");

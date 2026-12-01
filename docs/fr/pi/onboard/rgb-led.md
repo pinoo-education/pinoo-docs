@@ -4,8 +4,8 @@ icon: material/palette
 
 # Qu'est-ce que la LED RVB intégrée ? Comment l'utiliser ?
 
-###
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### Qu'est-ce que la LED RVB intégrée ?
 
 La LED RVB intégrée est une lumière de couleur déjà présente sur la carte. Tu peux l'utiliser sans brancher de module en plus.

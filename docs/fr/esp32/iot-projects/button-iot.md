@@ -14,7 +14,7 @@ Un bouton est un interrupteur simple qui sert à faire passer ou à arrêter le 
 
 **Étape 1 : brancher le module**
 
-Branchons le module bouton sur le **port 2** de la Pinoo ESP32. (N'importe quel port entre 1 et 9 convient aussi ; dans ce cas, change `DOOR2` dans le code.)
+Branchons le module bouton sur le **port 2** de la Pinoo ESP32. Tu peux aussi utiliser un autre port : n'importe lequel entre 1 et 9. Dans ce cas, change aussi `DOOR2` dans le code.
 
 !!! info "Le Pinoo SDK est nécessaire"
     Le code utilise le Pinoo SDK. S'il n'est pas installé, suis les étapes de la page [Installer l'Arduino IDE](../quick-start/install.md).
@@ -42,7 +42,6 @@ const char* TOKEN      = "Jeton de l'appareil";   // le jeton d'accès de ton ap
 
 const char* SUNUCU = "iot.pinoo.io";
 const uint16_t PORT = 1883;
-const unsigned long GONDERME_ARALIGI = 2000;  // millisecondes
 
 Pinoo_Button buton(DOOR2);   // Bouton sur le port 2
 
@@ -51,8 +50,6 @@ int oncekiDurum = -1;  // le dernier état envoyé du bouton
 WiFiClient wifiIstemcisi;
 Arduino_MQTT_Client mqttIstemcisi(wifiIstemcisi);
 ThingsBoard tb(mqttIstemcisi);
-
-unsigned long sonGonderim = 0;
 
 void wifiyeBaglan() {
   Serial.print("Connexion au Wi-Fi");
@@ -104,11 +101,7 @@ void loop() {
 }
 ```
 
-Si tu ouvres le **Moniteur série** (**Serial Monitor**) à **115200** bauds, tu peux voir les étapes de la connexion et les valeurs mesurées.
-
-**Étape 3 : afficher la valeur dans le tableau de bord**
-
-Si tu ouvres le Moniteur série à **115200** bauds, tu peux voir les étapes de la connexion et les valeurs mesurées.
+Si tu ouvres le **Moniteur série** (**Serial Monitor**) à **115200** bauds, tu peux voir les étapes de la connexion et les valeurs envoyées.
 
 **Étape 3 : afficher la valeur dans le tableau de bord**
 

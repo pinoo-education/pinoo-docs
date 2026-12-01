@@ -42,7 +42,7 @@ This module must be connected to a port on the Pinoo ESP32 that has the right fe
 
 ```mermaid
 graph LR
-    PinooCard["Pinoo ESP32 board"] -->|"Analog port (5, 6, 7, 8, 9)"| RJ11_Kablo["RJ11 connection cable"]
+    PinooCard["Pinoo ESP32 board"] -->|"Dual analog port (6, 7, 8)"| RJ11_Kablo["RJ11 connection cable"]
     RJ11_Kablo --> Modul["Line Tracking Sensor"]
 ```
 

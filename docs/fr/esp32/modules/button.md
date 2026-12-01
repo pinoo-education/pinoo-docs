@@ -30,7 +30,7 @@ Ce module doit être branché sur un port (door) de la Pinoo ESP32 qui a les bon
 
 ```mermaid
 graph LR
-    PinooCard["Carte Pinoo ESP32"] -->|"Port numérique (1-4 ou 6-8)"| RJ11_Kablo["Câble de connexion RJ11"]
+    PinooCard["Carte Pinoo ESP32"] -->|"Port numérique (1-9)"| RJ11_Kablo["Câble de connexion RJ11"]
     RJ11_Kablo --> Modul["Module bouton"]
 ```
 

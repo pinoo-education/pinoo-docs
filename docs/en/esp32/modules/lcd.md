@@ -78,6 +78,8 @@ void loop() {
   // Write a counter of the seconds that have passed
   // on the second row of the screen
   lcd.setCursor(0, 1);
+  lcd.print("                ");  // Clear row 2
+  lcd.setCursor(0, 1);
   lcd.print("Seconds: ");
   lcd.print(millis() / 1000);
   delay(500);

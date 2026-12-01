@@ -30,7 +30,7 @@ Bu modül Pinoo ESP32 üzerinde uygun özelliklere sahip bir kapıya (door) bağ
 
 ```mermaid
 graph LR
-    PinooCard["Pinoo ESP32 Kartı"] -->|"Analog kapı (5, 6, 7, 8, 9)"| RJ11_Kablo["RJ11 Bağlantı Kablosu"]
+    PinooCard["Pinoo ESP32 Kartı"] -->|"Çift analog kapı (6, 7, 8)"| RJ11_Kablo["RJ11 Bağlantı Kablosu"]
     RJ11_Kablo --> Modul["Joystick"]
 ```
 

@@ -14,7 +14,7 @@ Ultrasonic distance sensors are devices that measure the distance to an object u
 
 **Step 1: Connecting the Module**
 
-Let's connect the ultrasonic distance sensor to **Port 3** of the Pinoo ESP32. (Port 3, 4 or 8 also works; then change `DOOR3` in the code.)
+Let's connect the ultrasonic distance sensor to **Port 3** of the Pinoo ESP32. You can also use another port: Port 3, 4, 6, 7 or 8. Then change `DOOR3` in the code too.
 
 !!! info "Pinoo SDK required"
     The code uses the Pinoo SDK. If it isn't installed, follow the steps on the [Arduino IDE installation](../quick-start/install.md) page.
@@ -106,11 +106,7 @@ void loop() {
 }
 ```
 
-If you open the Serial Monitor at **115200** baud, you can see the connection steps and the measured values.
-
-**Step 3: Showing the Value on the Dashboard**
-
-If you open the Serial Monitor at **115200** baud, you can see the connection steps and the measured values.
+If you open the Serial Monitor at **115200** baud, you can see the connection steps and the values being sent.
 
 **Step 3: Showing the Value on the Dashboard**
 

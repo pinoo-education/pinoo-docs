@@ -63,7 +63,7 @@ void loop() {
   // Mesafeyi santimetre olarak ölç / Measure distance in cm
   float distance = distanceSensor.getDistance();
 
-  // Değeri seri port ekrana yazdır / Print value to Serial monitor
+  // Değeri seri port ekranına yazdır / Print value to Serial monitor
   Serial.print("Mesafe / Distance: ");
   if (distance >= 0) {
     Serial.print(distance);

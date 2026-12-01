@@ -30,10 +30,10 @@ Tu peux l'imaginer comme ceci :
 * Un compte IFTTT
 * Un compte iot.pinoo.io
 * Un module relais et une carte Pinoo ESP32
+* Une connexion Internet active
 
 !!! info "Prépare d'abord la carte"
     Le code de la page [Rendons les objets intelligents avec Pinoo !](smart-objects.md) doit être téléversé sur ta carte. Ce code écoute la commande `roleKontrol` ; c'est exactement cette commande que l'Assistant Google va envoyer.
-* Une connexion Internet active
 
 ***
 

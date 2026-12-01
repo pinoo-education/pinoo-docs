@@ -14,7 +14,7 @@ An LDR (Light Dependent Resistor) sensor is an electronic part whose resistance 
 
 **Step 1: Connecting the Module**
 
-Let's connect the light sensor (LDR) to **Port 5** of the Pinoo ESP32. (Port 5, 8 or 9 also works; then change `DOOR5` in the code.)
+Let's connect the light sensor (LDR) to **Port 5** of the Pinoo ESP32. You can also use another port: Port 5, 8 or 9. Then change `DOOR5` in the code too.
 
 !!! info "Pinoo SDK required"
     The code uses the Pinoo SDK. If it isn't installed, follow the steps on the [Arduino IDE installation](../quick-start/install.md) page.
@@ -101,11 +101,7 @@ void loop() {
 }
 ```
 
-If you open the Serial Monitor at **115200** baud, you can see the connection steps and the measured values.
-
-**Step 3: Showing the Value on the Dashboard**
-
-If you open the Serial Monitor at **115200** baud, you can see the connection steps and the measured values.
+If you open the Serial Monitor at **115200** baud, you can see the connection steps and the values being sent.
 
 **Step 3: Showing the Value on the Dashboard**
 

@@ -30,7 +30,7 @@ This module must be connected to a port (door) on the Pinoo ESP32 that has the r
 
 ```mermaid
 graph LR
-    PinooCard["Pinoo ESP32 Board"] -->|"Digital port (1-4 or 6-8)"| RJ11_Kablo["RJ11 Connection Cable"]
+    PinooCard["Pinoo ESP32 Board"] -->|"Digital port (1-9)"| RJ11_Kablo["RJ11 Connection Cable"]
     RJ11_Kablo --> Modul["Button Module"]
 ```
 

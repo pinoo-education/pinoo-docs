@@ -87,7 +87,7 @@ Hangi modül hangi kapıya takılır, [Kart Şeması](basics/board-map.md) sayfa
 | Hiçbir şey olmuyor                                              | Modül yanlış kapıya takılı ya da kodda başka bir kapı yazılı                 | Kabloyu ve koddaki `DOOR1`, `DOOR2`... ifadesini karşılaştır                                                      |
 | Sensör değeri hep sabit                                         | `begin()` çağrılmamış                                                        | Her modül için `setup()` içinde `begin()` yaz                                                                     |
 | LCD ekran boş                                                   | LCD Kapı 4'e takılı değil, `backlight()` çağrılmamış ya da I2C adresi farklı | `DOOR4` kullan, `lcd.backlight()` yaz, ekranın adresi `0x27` değilse `Pinoo_Lcd lcd(DOOR4, adres)` ile adresi yaz |
-| Seri monitörde anlamsız karakterler var                         | Baud hızı uyuşmıyor                                                          | Seri monitörün hızını koddaki `Serial.begin(...)` değeriyle aynı yap                                              |
+| Seri monitörde anlamsız karakterler var                         | Baud hızı uyuşmuyor                                                          | Seri monitörün hızını koddaki `Serial.begin(...)` değeriyle aynı yap                                              |
 | Ultrasonik takılıyken kartın üzerindeki LED hızlı yanıp sönüyor | Kapı 1'in pin2'si (D13) dahili LED ile aynı pin                              | Normal, ultrasonik TRIG sinyali bu pine gider                                                                     |
 
 ***

@@ -30,7 +30,7 @@ Bu modül Pinoo ESP32 üzerinde uygun özelliklere sahip bir kapıya (door) bağ
 
 ```mermaid
 graph LR
-    PinooCard["Pinoo ESP32 Kartı"] -->|"Dijital kapı (1-4 ya da 6-8)"| RJ11_Kablo["RJ11 Bağlantı Kablosu"]
+    PinooCard["Pinoo ESP32 Kartı"] -->|"Dijital kapı (1-9)"| RJ11_Kablo["RJ11 Bağlantı Kablosu"]
     RJ11_Kablo --> Modul["Hareket Sensörü"]
 ```
 
