@@ -4,6 +4,8 @@ icon: material/motion-sensor
 
 # What Is the Motion Sensor? How Do You Use It?
 
+![Motion Sensor, highlighted on the Pinoo module chart](../assets/modul-hareket-sensoru.jpg){ width="420" loading=lazy }
+
 ### What is the motion sensor?
 
 The motion sensor detects whether there is movement in a place. This module is often also called a **PIR sensor**.

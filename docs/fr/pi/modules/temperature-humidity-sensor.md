@@ -4,6 +4,8 @@ icon: material/thermometer
 
 # Qu'est-ce que le capteur de température et d'humidité ? Comment l'utiliser ?
 
+![Capteur de température et d'humidité, mis en évidence dans le tableau des modules Pinoo](../assets/modul-sicaklik-nem-sensoru.jpg){ width="420" loading=lazy }
+
 ### Qu'est-ce que le capteur de température et d'humidité ?
 
 Ce capteur mesure la température et l'humidité de l'air. Avec un seul module, tu obtiens deux informations différentes.

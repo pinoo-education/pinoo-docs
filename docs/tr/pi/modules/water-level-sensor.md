@@ -4,6 +4,8 @@ icon: material/water
 
 # Su Seviye Sensörü Nedir? Nasıl Kullanılır?
 
+![Su Seviye Sensörü, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-su-seviye-sensoru.jpg){ width="420" loading=lazy }
+
 ### Su seviye sensörü nedir?
 
 Su seviye sensörü, bir yerdeki su miktarını ya da yüksekliğini algılar.

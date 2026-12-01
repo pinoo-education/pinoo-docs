@@ -4,6 +4,8 @@ icon: material/volume-high
 
 # Buzzer Modülü Nedir? Nasıl Kullanılır?
 
+![Buzzer Modülü, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-buzzer-modulu.jpg){ width="420" loading=lazy }
+
 ### Buzzer modülü nedir?
 
 Buzzer modülü, ses çıkaran bir çıkış modülüdür. Projelerde kısa uyarı sesleri üretmek için kullanılır.

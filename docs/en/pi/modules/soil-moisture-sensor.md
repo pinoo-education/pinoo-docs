@@ -4,6 +4,8 @@ icon: material/sprout
 
 # What Is the Soil Moisture Sensor? How Do You Use It?
 
+![Soil Moisture Sensor, highlighted on the Pinoo module chart](../assets/modul-toprak-nem-sensoru.jpg){ width="420" loading=lazy }
+
 ### What is the soil moisture sensor?
 
 The soil moisture sensor measures whether the soil is wet or dry. It's very useful in plant and greenhouse projects.

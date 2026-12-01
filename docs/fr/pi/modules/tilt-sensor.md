@@ -4,6 +4,8 @@ icon: material/angle-acute
 
 # Qu'est-ce que le capteur d'inclinaison et de choc ? Comment l'utiliser ?
 
+![Capteur d'inclinaison et de choc, mis en évidence dans le tableau des modules Pinoo](../assets/modul-egim-darbe-sensoru.jpg){ width="420" loading=lazy }
+
 ### Qu'est-ce que le capteur d'inclinaison et de choc ?
 
 Ce capteur détecte quand il est penché, secoué ou cogné. Tu peux donc savoir si quelque chose a été secoué, s'est renversé ou s'est cogné.

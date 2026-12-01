@@ -4,6 +4,8 @@ icon: material/brightness-6
 
 # Işık Şiddeti Sensörü Nedir? Nasıl Kullanılır?
 
+![Işık Şiddeti Sensörü, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-isik-siddeti-sensoru.jpg){ width="420" loading=lazy }
+
 ### Işık şiddeti sensörü nedir?
 
 Bu sensör ortamın ne kadar aydınlık ya da karanlık olduğunu ölçer. LDR adıyla da bilinir.

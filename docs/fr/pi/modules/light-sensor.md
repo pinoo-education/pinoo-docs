@@ -4,6 +4,8 @@ icon: material/brightness-6
 
 # Qu'est-ce que le capteur de luminosité ? Comment l'utiliser ?
 
+![Capteur de lumière, mis en évidence dans le tableau des modules Pinoo](../assets/modul-isik-siddeti-sensoru.jpg){ width="420" loading=lazy }
+
 ### Qu'est-ce que le capteur de luminosité ?
 
 Ce capteur mesure à quel point l'endroit est clair ou sombre. On l'appelle aussi LDR.

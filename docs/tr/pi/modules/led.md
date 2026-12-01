@@ -4,6 +4,8 @@ icon: material/led-on
 
 # LED Modülü Nedir? Nasıl Kullanılır?
 
+![LED Modülü, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-led-modulu.jpg){ width="420" loading=lazy }
+
 ### LED modülü nedir?
 
 LED modülü, ışık veren basit bir çıkış modülüdür. Elektrik gelince yanar. Elektrik kesilince söner.

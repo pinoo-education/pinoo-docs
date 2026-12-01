@@ -4,6 +4,8 @@ icon: material/led-on
 
 # Qu'est-ce que le module LED ? Comment l'utiliser ?
 
+![Module LED, mis en évidence dans le tableau des modules Pinoo](../assets/modul-led-modulu.jpg){ width="420" loading=lazy }
+
 ### Qu'est-ce que le module LED ?
 
 Le module LED est un module de sortie simple qui fait de la lumière. Quand l'électricité arrive, il s'allume. Quand l'électricité est coupée, il s'éteint.

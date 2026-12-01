@@ -4,6 +4,8 @@ icon: material/angle-acute
 
 # What Is the Tilt & Shock Sensor? How Do You Use It?
 
+![Tilt & Vibration Sensor, highlighted on the Pinoo module chart](../assets/modul-egim-darbe-sensoru.jpg){ width="420" loading=lazy }
+
 ### What is the tilt and shock sensor?
 
 This sensor detects tilting, shaking or a bump. So you can find out if something was shaken, tipped over or hit.

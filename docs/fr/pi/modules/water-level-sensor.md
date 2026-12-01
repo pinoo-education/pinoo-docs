@@ -4,6 +4,8 @@ icon: material/water
 
 # Qu'est-ce que le capteur de niveau d'eau ? Comment l'utiliser ?
 
+![Capteur de niveau d'eau, mis en évidence dans le tableau des modules Pinoo](../assets/modul-su-seviye-sensoru.jpg){ width="420" loading=lazy }
+
 ### Qu'est-ce que le capteur de niveau d'eau ?
 
 Le capteur de niveau d'eau détecte la quantité ou la hauteur de l'eau à un endroit.

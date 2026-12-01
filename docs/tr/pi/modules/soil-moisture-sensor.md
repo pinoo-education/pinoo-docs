@@ -4,6 +4,8 @@ icon: material/sprout
 
 # Toprak Nem Sensörü Nedir? Nasıl Kullanılır?
 
+![Toprak Nem Sensörü, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-toprak-nem-sensoru.jpg){ width="420" loading=lazy }
+
 ### Toprak nem sensörü nedir?
 
 Toprak nem sensörü, toprağın ıslak mı kuru mu olduğunu ölçer. Bitki ve sera projelerinde çok işe yarar.

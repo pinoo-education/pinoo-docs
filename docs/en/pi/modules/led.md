@@ -4,6 +4,8 @@ icon: material/led-on
 
 # What Is the LED Module? How Do You Use It?
 
+![LED Module, highlighted on the Pinoo module chart](../assets/modul-led-modulu.jpg){ width="420" loading=lazy }
+
 ### What is the LED module?
 
 The LED module is a simple output module that gives light. It turns on when electricity comes in. It turns off when the electricity stops.

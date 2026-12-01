@@ -4,6 +4,8 @@ icon: material/knob
 
 # What Is the Potentiometer? How Do You Use It?
 
+![Potentiometer, highlighted on the Pinoo module chart](../assets/modul-potansiyometre.jpg){ width="420" loading=lazy }
+
 ### What is the potentiometer?
 
 The potentiometer is a knob whose value changes as you turn it.

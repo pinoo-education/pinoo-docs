@@ -4,6 +4,8 @@ icon: material/gamepad-variant
 
 # Qu'est-ce que le joystick ? Comment l'utiliser ?
 
+![Joystick, mis en évidence dans le tableau des modules Pinoo](../assets/modul-joystick.jpg){ width="420" loading=lazy }
+
 ### Qu'est-ce que le joystick ?
 
 Le joystick est un module d'entrée qui te permet de choisir une direction. Tu peux le pousser à droite, à gauche, vers le haut et vers le bas.

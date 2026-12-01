@@ -4,6 +4,8 @@ icon: material/gamepad-variant
 
 # Joystick Nedir? Nasıl Kullanılır?
 
+![Joystick, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-joystick.jpg){ width="420" loading=lazy }
+
 ### Joystick nedir?
 
 Joystick, yön kontrolü yapmanı sağlayan bir giriş modülüdür. Sağa, sola, yukarı ve aşağı hareket ettirebilirsin.

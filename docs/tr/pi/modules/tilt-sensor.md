@@ -4,6 +4,8 @@ icon: material/angle-acute
 
 # Eğim & Darbe Sensörü Nedir? Nasıl Kullanılır?
 
+![Eğim & Darbe Sensörü, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-egim-darbe-sensoru.jpg){ width="420" loading=lazy }
+
 ### Eğim ve darbe sensörü nedir?
 
 Bu sensör eğilmeyi, sarsıntıyı ya da darbeyi algılar. Yani bir şey sallandı mı, devrildi mi, çarptı mı anlayabilirsin.

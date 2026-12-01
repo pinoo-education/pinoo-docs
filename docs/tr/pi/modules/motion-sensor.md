@@ -4,6 +4,8 @@ icon: material/motion-sensor
 
 # Hareket Sensörü Nedir? Nasıl Kullanılır?
 
+![Hareket Sensörü, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-hareket-sensoru.jpg){ width="420" loading=lazy }
+
 ### Hareket sensörü nedir?
 
 Hareket sensörü, bir ortamda hareket olup olmadığını algılar. Bu modülün diğer adı çoğu zaman **PIR sensörü**dür.

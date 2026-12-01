@@ -4,6 +4,8 @@ icon: material/brightness-6
 
 # What Is the Light Intensity Sensor? How Do You Use It?
 
+![Light Sensor, highlighted on the Pinoo module chart](../assets/modul-isik-siddeti-sensoru.jpg){ width="420" loading=lazy }
+
 ### What is the light intensity sensor?
 
 This sensor measures how bright or dark the room is. It is also known as an LDR.

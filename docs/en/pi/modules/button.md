@@ -4,6 +4,8 @@ icon: material/gesture-tap-button
 
 # What Is the Button Module? How Do You Use It?
 
+![Button Module, highlighted in the Pinoo module chart](../assets/modul-buton-modulu.jpg){ width="420" loading=lazy }
+
 ### What is the button module?
 
 The button module is a simple input module that you control by hand. When you press it, it sends a command to the board.

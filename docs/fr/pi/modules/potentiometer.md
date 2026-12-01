@@ -4,6 +4,8 @@ icon: material/knob
 
 # Qu'est-ce que le potentiomètre ? Comment l'utiliser ?
 
+![Potentiomètre, mis en évidence dans le tableau des modules Pinoo](../assets/modul-potansiyometre.jpg){ width="420" loading=lazy }
+
 ### Qu'est-ce que le potentiomètre ?
 
 Le potentiomètre est un bouton de réglage dont la valeur change quand tu le tournes.

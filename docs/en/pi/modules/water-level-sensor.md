@@ -4,6 +4,8 @@ icon: material/water
 
 # What Is the Water Level Sensor? How Do You Use It?
 
+![Water Level Sensor, highlighted on the Pinoo module chart](../assets/modul-su-seviye-sensoru.jpg){ width="420" loading=lazy }
+
 ### What is the water level sensor?
 
 The water level sensor detects the amount or height of water somewhere.

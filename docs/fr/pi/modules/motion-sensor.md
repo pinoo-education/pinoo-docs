@@ -4,6 +4,8 @@ icon: material/motion-sensor
 
 # Qu'est-ce que le capteur de mouvement ? Comment l'utiliser ?
 
+![Capteur de mouvement, mis en évidence dans le tableau des modules Pinoo](../assets/modul-hareket-sensoru.jpg){ width="420" loading=lazy }
+
 ### Qu'est-ce que le capteur de mouvement ?
 
 Le capteur de mouvement détecte s'il y a du mouvement dans un endroit. On appelle souvent ce module **capteur PIR**.

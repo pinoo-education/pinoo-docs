@@ -4,6 +4,8 @@ icon: material/monitor
 
 # LCD Ekran Nedir? Nasıl Kullanılır?
 
+![LCD Ekran, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-lcd-ekran.jpg){ width="420" loading=lazy }
+
 ### LCD ekran nedir?
 
 LCD ekran, yazı ve basit bilgileri göstermek için kullanılan ekrandır.

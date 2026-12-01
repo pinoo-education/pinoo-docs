@@ -4,6 +4,8 @@ icon: material/thermometer
 
 # What Is the Temperature-Humidity Sensor? How Do You Use It?
 
+![Temperature-Humidity Sensor, highlighted on the Pinoo module chart](../assets/modul-sicaklik-nem-sensoru.jpg){ width="420" loading=lazy }
+
 ### What is the temperature-humidity sensor?
 
 This sensor measures the temperature and humidity of the air. You get two different pieces of information from one module.

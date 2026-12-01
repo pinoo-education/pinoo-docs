@@ -4,6 +4,8 @@ icon: material/monitor
 
 # Qu'est-ce que l'écran LCD ? Comment l'utiliser ?
 
+![Écran LCD, mis en évidence dans le tableau des modules Pinoo](../assets/modul-lcd-ekran.jpg){ width="420" loading=lazy }
+
 ### Qu'est-ce que l'écran LCD ?
 
 L'écran LCD sert à afficher du texte et des informations simples.

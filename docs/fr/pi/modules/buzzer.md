@@ -4,6 +4,8 @@ icon: material/volume-high
 
 # Qu'est-ce que le module buzzer ? Comment l'utiliser ?
 
+![Le module buzzer, mis en avant dans le tableau des modules Pinoo](../assets/modul-buzzer-modulu.jpg){ width="420" loading=lazy }
+
 ### Qu'est-ce que le module buzzer ?
 
 Le module buzzer est un module de sortie qui fait du son. Dans les projets, on l'utilise pour produire de courts sons d'alerte.

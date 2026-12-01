@@ -4,6 +4,8 @@ icon: material/ruler
 
 # What Is the Ultrasonic Distance Sensor? How Do You Use It?
 
+![Ultrasonic Distance Sensor, highlighted on the Pinoo module chart](../assets/modul-ultrasonik-mesafe-sensoru.jpg){ width="420" loading=lazy }
+
 ### What is the ultrasonic distance sensor?
 
 This sensor measures how far away an object is. It does this with sound waves.

@@ -4,6 +4,8 @@ icon: material/ruler
 
 # Ultrasonik Mesafe Sensörü Nedir? Nasıl Kullanılır?
 
+![Ultrasonik Mesafe Sensörü, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-ultrasonik-mesafe-sensoru.jpg){ width="420" loading=lazy }
+
 ### Ultrasonik mesafe sensörü nedir?
 
 Bu sensör bir nesnenin ne kadar uzakta olduğunu ölçer. Bunu ses dalgalarıyla yapar.

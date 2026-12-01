@@ -4,6 +4,8 @@ icon: material/ruler
 
 # Qu'est-ce que le capteur de distance à ultrasons ? Comment l'utiliser ?
 
+![Capteur de distance à ultrasons, mis en évidence dans le tableau des modules Pinoo](../assets/modul-ultrasonik-mesafe-sensoru.jpg){ width="420" loading=lazy }
+
 ### Qu'est-ce que le capteur de distance à ultrasons ?
 
 Ce capteur mesure à quelle distance se trouve un objet. Il le fait avec des ondes sonores.

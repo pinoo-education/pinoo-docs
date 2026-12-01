@@ -4,6 +4,8 @@ icon: material/monitor
 
 # What Is the LCD Screen? How Do You Use It?
 
+![LCD Screen, highlighted on the Pinoo module chart](../assets/modul-lcd-ekran.jpg){ width="420" loading=lazy }
+
 ### What is the LCD screen?
 
 The LCD screen is a screen used to show text and simple information.

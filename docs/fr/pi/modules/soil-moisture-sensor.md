@@ -4,6 +4,8 @@ icon: material/sprout
 
 # Qu'est-ce que le capteur d'humidité du sol ? Comment l'utiliser ?
 
+![Capteur d'humidité du sol, mis en évidence dans le tableau des modules Pinoo](../assets/modul-toprak-nem-sensoru.jpg){ width="420" loading=lazy }
+
 ### Qu'est-ce que le capteur d'humidité du sol ?
 
 Le capteur d'humidité du sol mesure si la terre est mouillée ou sèche. Il est très utile dans les projets de plantes et de serre.

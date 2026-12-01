@@ -4,6 +4,8 @@ icon: material/gesture-tap-button
 
 # Buton Modülü Nedir? Nasıl Kullanılır?
 
+![Buton Modülü, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-buton-modulu.jpg){ width="420" loading=lazy }
+
 ### Buton modülü nedir?
 
 Buton modülü, elle kontrol edilen basit bir giriş modülüdür. Basıldığında karta komut gönderir.

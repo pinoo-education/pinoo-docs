@@ -4,6 +4,8 @@ icon: material/knob
 
 # Potansiyometre Nedir? Nasıl Kullanılır?
 
+![Potansiyometre, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-potansiyometre.jpg){ width="420" loading=lazy }
+
 ### Potansiyometre nedir?
 
 Potansiyometre, çevrildikçe değeri değişen ayar düğmesidir.

@@ -4,6 +4,8 @@ icon: material/thermometer
 
 # Sıcaklık-Nem Sensörü Nedir? Nasıl Kullanılır?
 
+![Sıcaklık-Nem Sensörü, Pinoo modül tablosunda öne çıkarılmış](../assets/modul-sicaklik-nem-sensoru.jpg){ width="420" loading=lazy }
+
 ### Sıcaklık-nem sensörü nedir?
 
 Bu sensör havanın sıcaklığını ve nemini ölçer. Tek modülle iki farklı bilgi alırsın.

@@ -4,6 +4,8 @@ icon: material/gesture-tap-button
 
 # Qu'est-ce que le module bouton ? Comment l'utiliser ?
 
+![Le module bouton, mis en avant dans le tableau des modules Pinoo](../assets/modul-buton-modulu.jpg){ width="420" loading=lazy }
+
 ### Qu'est-ce que le module bouton ?
 
 Le module bouton est un module d'entrée simple que tu commandes avec la main. Quand tu appuies dessus, il envoie un ordre à la carte.
