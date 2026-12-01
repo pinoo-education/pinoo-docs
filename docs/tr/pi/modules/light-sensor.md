@@ -21,7 +21,7 @@ Bu sensör ortamın ne kadar aydınlık ya da karanlık olduğunu ölçer. LDR a
 
 ### Nereye takılır?
 
-Işık şiddeti sensörü, Pinoo Pi üzerindeki **1 ve 2 numaralı kırmızı kapılara** takılır.
+Işık şiddeti sensörü, Pinoo Pi üzerindeki **1 ve 2 numaralı kırmızı kapılara** takılır. Bu sayfadaki kod sensörün **Kapı 2**'ye takıldığını varsayar; Kapı 1'e takarsan koddaki `PORT_2A` yerine `PORT_1A` yaz. Örnekteki LCD ekran **Kapı 8**'e takılır.
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi Kartı
@@ -38,9 +38,11 @@ LiquidCrystal_I2C lcd_I2C(0x27, 16, 2);
 float ldr;
 
 void setup() {
+	Wire.setSDA(PORT_8B);  // LCD Kapı 8'de: I2C hattını Kapı 8'e yönlendir
+	Wire.setSCL(PORT_8A);
 	lcd_I2C.init(); 
 	lcd_I2C.backlight(); 
-	pinMode(26, INPUT);
+	pinMode(PORT_2A, INPUT);
 	
 	
 	lcd_I2C.clear(); 
@@ -49,7 +51,7 @@ void setup() {
 void loop() {
 	
 	
-	ldr = analogRead(26);
+	ldr = analogRead(PORT_2A);
 	lcd_I2C.setCursor(0, 0); 
 	lcd_I2C.print((String("LDR: ") + String(ldr))); 
 	delay(0.3 * 1000);

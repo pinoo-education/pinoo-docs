@@ -24,7 +24,7 @@ Autrement dit, avec un ordre faible venant de la carte, tu peux contrôler un au
 
 ### Où le brancher ?
 
-Le module relais se branche sur les **ports violet-vert** de la Pinoo Pi.
+Le module relais se branche sur les **ports violet-vert** de la Pinoo Pi. Le code de cette page suppose que le relais est branché sur le **port 3**.
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Carte Pinoo Pi
@@ -43,13 +43,13 @@ Tu peux contrôler l'appareil branché en allumant et en éteignant la sortie du
 //Pinoo Studio
 
 void setup() {
-	pinMode(3, OUTPUT);
+	pinMode(PORT_3, OUTPUT);
 }
 
 void loop() {
-	digitalWrite(3, 1);
+	digitalWrite(PORT_3, 1);
 	delay(1 * 1000);
-	digitalWrite(3, 0);
+	digitalWrite(PORT_3, 0);
 	delay(1 * 1000);
 	
 	_loop(); 

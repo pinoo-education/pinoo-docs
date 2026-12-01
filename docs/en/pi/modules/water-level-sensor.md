@@ -23,7 +23,7 @@ It helps you find out things like whether there is water in a container, and whe
 
 ### Where does it plug in?
 
-The water level sensor plugs into the **red ports 1 and 2** on the Pinoo Pi.
+The water level sensor plugs into the **red ports 1 and 2** on the Pinoo Pi. The code on this page assumes the sensor is plugged into **Port 2**; if you plug it into Port 1, write `PORT_1A` instead of `PORT_2A` in the code. The LCD screen in the example plugs into **Port 8**.
 ![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi board
@@ -40,9 +40,11 @@ LiquidCrystal_I2C lcd_I2C(0x27, 16, 2);
 float suseviye;
 
 void setup() {
+	Wire.setSDA(PORT_8B);  // LCD is on Port 8: route the I2C bus to Port 8
+	Wire.setSCL(PORT_8A);
 	lcd_I2C.init(); 
 	lcd_I2C.backlight(); 
-	pinMode(26, INPUT);
+	pinMode(PORT_2A, INPUT);
 	
 	
 	lcd_I2C.clear(); 
@@ -51,7 +53,7 @@ void setup() {
 void loop() {
 	
 	
-	suseviye = analogRead(26);
+	suseviye = analogRead(PORT_2A);
 	lcd_I2C.setCursor(0, 0); 
 	lcd_I2C.print((String("Water: ") + String(suseviye))); 
 	delay(0.3 * 1000);

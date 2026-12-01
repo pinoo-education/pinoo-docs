@@ -21,7 +21,7 @@ Le module buzzer est un module de sortie qui fait du son. Dans les projets, on l
 
 ### Où le brancher ?
 
-Le module buzzer se branche sur les **ports violets 3 à 8** de la Pinoo Pi.
+Le module buzzer se branche sur les **ports violets 3 à 8** de la Pinoo Pi. Le code de cette page suppose que le buzzer est branché sur le **port 3** ; si tu utilises un autre port, change `PORT_3` dans le code (par exemple `PORT_5`).
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Carte Pinoo Pi
@@ -32,13 +32,13 @@ Carte Pinoo Pi
 //Pinoo Studio
 
 void setup() {
-	pinMode(3, OUTPUT);
+	pinMode(PORT_3, OUTPUT);
 }
 
 void loop() {
-	digitalWrite(3, 1);
+	digitalWrite(PORT_3, 1);
 	delay(1 * 1000);
-	digitalWrite(3, 0);
+	digitalWrite(PORT_3, 0);
 	delay(1 * 1000);
 	
 	_loop(); 

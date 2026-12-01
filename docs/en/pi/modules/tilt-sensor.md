@@ -22,7 +22,7 @@ This sensor detects tilting, shaking or a bump. So you can find out if something
 
 ### Where does it plug in?
 
-The tilt and shock sensor plugs into the **purple ports 3 to 8** on the Pinoo Pi.
+The tilt and shock sensor plugs into the **purple ports 3 to 8** on the Pinoo Pi. The code on this page assumes the sensor is plugged into **Port 3**. Plug an **LED module into Port 4** to light up when the sensor tilts.
 ![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi board
@@ -33,15 +33,15 @@ Pinoo Pi board
 //Pinoo Studio
 
 void setup() {
-	pinMode(3, INPUT);
-	pinMode(4, OUTPUT);
+	pinMode(PORT_3, INPUT);
+	pinMode(PORT_4, OUTPUT);
 }
 
 void loop() {
-	if((digitalRead(3) == 1)) {
-		digitalWrite(4, 1);
+	if((digitalRead(PORT_3) == 1)) {
+		digitalWrite(PORT_4, 1);
 	} else {
-		digitalWrite(4, 0);
+		digitalWrite(PORT_4, 0);
 	}
 	
 	_loop(); 

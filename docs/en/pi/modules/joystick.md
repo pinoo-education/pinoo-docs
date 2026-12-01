@@ -24,7 +24,7 @@ Most joysticks also have a push button in the middle.
 
 ### Where does it plug in?
 
-The joystick plugs into the **red-yellow ports 1 and 2** on the Pinoo Pi.
+The joystick plugs into the **red-yellow ports 1 and 2** on the Pinoo Pi. The code on this page assumes the joystick is plugged into **Port 1**; if you plug it into Port 2, write `PORT_2A` and `PORT_2B` instead of `PORT_1A` and `PORT_1B` in the code. The LCD screen in the example plugs into **Port 8**.
 ![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi board
@@ -46,11 +46,13 @@ float x;
 float y;
 
 void setup() {
+	Wire.setSDA(PORT_8B);  // LCD is on Port 8: route the I2C bus to Port 8
+	Wire.setSCL(PORT_8A);
 	lcd_I2C.init(); 
 	lcd_I2C.backlight(); 
-	pinMode(0 + 0, INPUT); 
+	pinMode(PORT_1A, INPUT); 
 	analogReadResolution(10); 
-	pinMode(0 + 1, INPUT); 
+	pinMode(PORT_1B, INPUT); 
 	
 	
 	lcd_I2C.clear(); 
@@ -59,8 +61,8 @@ void setup() {
 void loop() {
 	
 	
-	x = analogRead(0 + 0);
-	y = analogRead(0 + 1);
+	x = analogRead(PORT_1A);
+	y = analogRead(PORT_1B);
 	lcd_I2C.setCursor(0, 0); 
 	lcd_I2C.print((String("x:") + String(x))); 
 	lcd_I2C.setCursor(0, 1); 

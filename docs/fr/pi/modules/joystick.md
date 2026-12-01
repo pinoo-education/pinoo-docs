@@ -24,7 +24,7 @@ La plupart des joysticks ont aussi, au milieu, un bouton sur lequel tu peux appu
 
 ### Où le brancher ?
 
-Le joystick se branche sur les **ports rouge-jaune 1 et 2** de la Pinoo Pi.
+Le joystick se branche sur les **ports rouge-jaune 1 et 2** de la Pinoo Pi. Le code de cette page suppose que le joystick est branché sur le **port 1** ; si tu le branches sur le port 2, écris `PORT_2A` et `PORT_2B` à la place de `PORT_1A` et `PORT_1B` dans le code. L'écran LCD de l'exemple se branche sur le **port 8**.
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Carte Pinoo Pi
@@ -46,11 +46,13 @@ float x;
 float y;
 
 void setup() {
+	Wire.setSDA(PORT_8B);  // LCD sur le port 8 : redirige la ligne I2C vers le port 8
+	Wire.setSCL(PORT_8A);
 	lcd_I2C.init(); 
 	lcd_I2C.backlight(); 
-	pinMode(0 + 0, INPUT); 
+	pinMode(PORT_1A, INPUT); 
 	analogReadResolution(10); 
-	pinMode(0 + 1, INPUT); 
+	pinMode(PORT_1B, INPUT); 
 	
 	
 	lcd_I2C.clear(); 
@@ -59,8 +61,8 @@ void setup() {
 void loop() {
 	
 	
-	x = analogRead(0 + 0);
-	y = analogRead(0 + 1);
+	x = analogRead(PORT_1A);
+	y = analogRead(PORT_1B);
 	lcd_I2C.setCursor(0, 0); 
 	lcd_I2C.print((String("x:") + String(x))); 
 	lcd_I2C.setCursor(0, 1); 

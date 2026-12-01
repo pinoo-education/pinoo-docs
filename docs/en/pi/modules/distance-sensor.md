@@ -22,7 +22,7 @@ This sensor measures how far away an object is. It does this with sound waves.
 
 ### Where does it plug in?
 
-The ultrasonic distance sensor plugs into the **purple-green ports 3 and 8** on the Pinoo Pi.
+The ultrasonic distance sensor plugs into the **purple-green ports 3 and 8** on the Pinoo Pi. The code on this page assumes the sensor is plugged into **Port 8** (the port with two signal pins). The measured distance appears in the **Serial Monitor**.
 ![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi board
@@ -32,47 +32,37 @@ Pinoo Pi board
 ```cpp
 //Pinoo Studio
 
-#include <LiquidCrystal_I2C.h> 
-
-LiquidCrystal_I2C lcd_I2C(0x27, 16, 2); 
- float getDistance(int trig, int echo) 
- {  
-     digitalWrite(trig, LOW);  
-     delayMicroseconds(2); 
-     digitalWrite(trig, HIGH); 
-     delayMicroseconds(10); 
-     digitalWrite(trig, LOW); 
-     return pulseIn(echo, HIGH, 30000) / 58.0; 
-  } 
+ float getDistance(int trig, int echo)
+ {
+     digitalWrite(trig, LOW);
+     delayMicroseconds(2);
+     digitalWrite(trig, HIGH);
+     delayMicroseconds(10);
+     digitalWrite(trig, LOW);
+     return pulseIn(echo, HIGH, 30000) / 58.0;
+  }
 
 float mesafe;
 
 void setup() {
-	lcd_I2C.init(); 
-	lcd_I2C.backlight(); 
-	pinMode(1, OUTPUT); 
-	pinMode(0, INPUT); 
-	
-	
-	lcd_I2C.clear(); 
+	Serial.begin(115200);
+	pinMode(PORT_8A, OUTPUT);  // trig: Port 8
+	pinMode(PORT_8B, INPUT);   // echo: Port 8
 }
 
 void loop() {
-	
-	
-	mesafe = getDistance(1, 0);
-	lcd_I2C.setCursor(0, 0); 
-	lcd_I2C.print((String("Distance: ") + String(mesafe))); 
+	mesafe = getDistance(PORT_8A, PORT_8B);
+	Serial.println((String("Distance: ") + String(mesafe)));
 	delay(0.3 * 1000);
-	
-	_loop(); 
+
+	_loop();
 	 delay(20);
 }
 
-void _delay(float seconds){  
-   long endTime = millis() + seconds * 1000;  
-   while(millis() < endTime)_loop();  
-} 
-void _loop(){ 
-} 
+void _delay(float seconds){
+   long endTime = millis() + seconds * 1000;
+   while(millis() < endTime)_loop();
+}
+void _loop(){
+}
 ```

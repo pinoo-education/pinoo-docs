@@ -22,7 +22,7 @@ Ce capteur détecte quand il est penché, secoué ou cogné. Tu peux donc savoir
 
 ### Où le brancher ?
 
-Le capteur d'inclinaison et de choc se branche sur les **ports violets 3 à 8** de la Pinoo Pi.
+Le capteur d'inclinaison et de choc se branche sur les **ports violets 3 à 8** de la Pinoo Pi. Le code de cette page suppose que le capteur est branché sur le **port 3**. Branche un **module LED sur le port 4** : il s'allumera quand le capteur s'incline.
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Carte Pinoo Pi
@@ -33,15 +33,15 @@ Carte Pinoo Pi
 //Pinoo Studio
 
 void setup() {
-	pinMode(3, INPUT);
-	pinMode(4, OUTPUT);
+	pinMode(PORT_3, INPUT);
+	pinMode(PORT_4, OUTPUT);
 }
 
 void loop() {
-	if((digitalRead(3) == 1)) {
-		digitalWrite(4, 1);
+	if((digitalRead(PORT_3) == 1)) {
+		digitalWrite(PORT_4, 1);
 	} else {
-		digitalWrite(4, 0);
+		digitalWrite(PORT_4, 0);
 	}
 	
 	_loop(); 

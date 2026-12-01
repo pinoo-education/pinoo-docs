@@ -39,6 +39,8 @@ Pinoo Pi board
 LiquidCrystal_I2C lcd_I2C(0x27, 16, 2); 
 
 void setup() {
+	Wire.setSDA(PORT_8B);  // LCD is on Port 8: route the I2C bus to Port 8
+	Wire.setSCL(PORT_8A);
 	lcd_I2C.init(); 
 	lcd_I2C.backlight(); 
 	

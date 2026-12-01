@@ -21,7 +21,7 @@ Buzzer modülü, ses çıkaran bir çıkış modülüdür. Projelerde kısa uyar
 
 ### Nereye takılır?
 
-Buzzer modülü, Pinoo Pi üzerindeki **3-8 arasındaki mor kapılara** takılır.
+Buzzer modülü, Pinoo Pi üzerindeki **3-8 arasındaki mor kapılara** takılır. Bu sayfadaki kod buzzer'ın **Kapı 3**'e takıldığını varsayar; başka bir kapı kullanırsan koddaki `PORT_3`'ü değiştir (örneğin `PORT_5`).
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi Kartı
@@ -32,13 +32,13 @@ Pinoo Pi Kartı
 //Pinoo Studio
 
 void setup() {
-	pinMode(3, OUTPUT);
+	pinMode(PORT_3, OUTPUT);
 }
 
 void loop() {
-	digitalWrite(3, 1);
+	digitalWrite(PORT_3, 1);
 	delay(1 * 1000);
-	digitalWrite(3, 0);
+	digitalWrite(PORT_3, 0);
 	delay(1 * 1000);
 	
 	_loop(); 

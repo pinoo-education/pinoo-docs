@@ -24,7 +24,7 @@ Yani karttan gelen zayıf komutla dışarıdaki başka bir sistemi kontrol edebi
 
 ### Nereye takılır?
 
-Röle modülü, Pinoo Pi üzerindeki **mor-yeşil kapılara** takılır.
+Röle modülü, Pinoo Pi üzerindeki **mor-yeşil kapılara** takılır. Bu sayfadaki kod rölenin **Kapı 3**'e takıldığını varsayar.
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi Kartı
@@ -43,13 +43,13 @@ Röle çıkışını açıp kapatarak bağlı cihazı kontrol edebilirsin.
 //Pinoo Studio
 
 void setup() {
-	pinMode(3, OUTPUT);
+	pinMode(PORT_3, OUTPUT);
 }
 
 void loop() {
-	digitalWrite(3, 1);
+	digitalWrite(PORT_3, 1);
 	delay(1 * 1000);
-	digitalWrite(3, 0);
+	digitalWrite(PORT_3, 0);
 	delay(1 * 1000);
 	
 	_loop(); 

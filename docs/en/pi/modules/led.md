@@ -21,7 +21,7 @@ The LED module is a simple output module that gives light. It turns on when elec
 
 ### Where does it plug in?
 
-The LED module plugs into the **purple ports 3 to 8** on the Pinoo Pi.
+The LED module plugs into the **purple ports 3 to 8** on the Pinoo Pi. The code on this page assumes the LED is plugged into **Port 3**; if you use another port, change `PORT_3` in the code (for example to `PORT_5`).
 ![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi board
@@ -36,13 +36,13 @@ Pinoo Pi board
 //Pinoo Studio
 
 void setup() {
-	pinMode(3, OUTPUT);
+	pinMode(PORT_3, OUTPUT);
 }
 
 void loop() {
-	digitalWrite(3, 1);
+	digitalWrite(PORT_3, 1);
 	delay(1 * 1000);
-	digitalWrite(3, 0);
+	digitalWrite(PORT_3, 0);
 	delay(1 * 1000);
 	
 	_loop(); 

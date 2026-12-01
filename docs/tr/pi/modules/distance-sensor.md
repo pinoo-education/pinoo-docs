@@ -22,7 +22,7 @@ Bu sensör bir nesnenin ne kadar uzakta olduğunu ölçer. Bunu ses dalgalarıyl
 
 ### Nereye takılır?
 
-Ultrasonik mesafe sensörü, Pinoo Pi üzerindeki **3 ve 8 numaralı mor-yeşil kapılara** takılır.
+Ultrasonik mesafe sensörü, Pinoo Pi üzerindeki **3 ve 8 numaralı mor-yeşil kapılara** takılır. Bu sayfadaki kod sensörün **Kapı 8**'e takıldığını varsayar (iki sinyal pini olan kapı). Ölçülen mesafe **Seri Monitör**'de görünür.
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi Kartı
@@ -32,48 +32,38 @@ Pinoo Pi Kartı
 ```cpp
 //Pinoo Studio
 
-#include <LiquidCrystal_I2C.h> 
-
-LiquidCrystal_I2C lcd_I2C(0x27, 16, 2); 
- float getDistance(int trig, int echo) 
- {  
-     digitalWrite(trig, LOW);  
-     delayMicroseconds(2); 
-     digitalWrite(trig, HIGH); 
-     delayMicroseconds(10); 
-     digitalWrite(trig, LOW); 
-     return pulseIn(echo, HIGH, 30000) / 58.0; 
-  } 
+ float getDistance(int trig, int echo)
+ {
+     digitalWrite(trig, LOW);
+     delayMicroseconds(2);
+     digitalWrite(trig, HIGH);
+     delayMicroseconds(10);
+     digitalWrite(trig, LOW);
+     return pulseIn(echo, HIGH, 30000) / 58.0;
+  }
 
 float mesafe;
 
 void setup() {
-	lcd_I2C.init(); 
-	lcd_I2C.backlight(); 
-	pinMode(1, OUTPUT); 
-	pinMode(0, INPUT); 
-	
-	
-	lcd_I2C.clear(); 
+	Serial.begin(115200);
+	pinMode(PORT_8A, OUTPUT);  // trig: Kapı 8
+	pinMode(PORT_8B, INPUT);   // echo: Kapı 8
 }
 
 void loop() {
-	
-	
-	mesafe = getDistance(1, 0);
-	lcd_I2C.setCursor(0, 0); 
-	lcd_I2C.print((String("Mesafe: ") + String(mesafe))); 
+	mesafe = getDistance(PORT_8A, PORT_8B);
+	Serial.println((String("Mesafe: ") + String(mesafe)));
 	delay(0.3 * 1000);
-	
-	_loop(); 
+
+	_loop();
 	 delay(20);
 }
 
-void _delay(float seconds){  
-   long endTime = millis() + seconds * 1000;  
-   while(millis() < endTime)_loop();  
-} 
-void _loop(){ 
-} 
+void _delay(float seconds){
+   long endTime = millis() + seconds * 1000;
+   while(millis() < endTime)_loop();
+}
+void _loop(){
+}
 ```
 

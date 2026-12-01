@@ -39,6 +39,8 @@ Pinoo Pi Kartı
 LiquidCrystal_I2C lcd_I2C(0x27, 16, 2); 
 
 void setup() {
+	Wire.setSDA(PORT_8B);  // LCD Kapı 8'de: I2C hattını Kapı 8'e yönlendir
+	Wire.setSCL(PORT_8A);
 	lcd_I2C.init(); 
 	lcd_I2C.backlight(); 
 	
