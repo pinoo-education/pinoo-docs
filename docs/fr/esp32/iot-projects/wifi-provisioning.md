@@ -80,211 +80,289 @@ Le tableau de bord, c'est l'endroit où tu vois les données envoyées par l'app
 
 ***
 
-### 3. Les bibliothèques nécessaires
+### 3. Ouvre l'exemple de code
 
-#### Bibliothèque : WiFiManager
+Dans ce projet, **on n'écrit ni le nom du Wi-Fi, ni le mot de passe, ni le jeton dans le code**. La carte les apprend depuis ton téléphone au premier démarrage. C'est la bibliothèque **SmartProv** qui s'en charge ; les bibliothèques SmartProv et iot.pinoo.io (ThingsBoard) sont fournies avec le paquet **Pinoo ESP32 Boards**, tu n'as rien d'autre à installer.
 
-> WiFiManager te permet de **configurer facilement le Wi-Fi de la carte avec ton téléphone**.
+1. Dans l'Arduino IDE, choisis **Pinoo ESP32** comme carte.
+2. Ouvre l'exemple **Fichier > Exemples > Pinoo Modules > Pinoo_ESP32 > IoT_Provisioning** (**File > Examples > Pinoo Modules > Pinoo_ESP32 > IoT_Provisioning**).
+3. Dans le menu **Outils > Partition Scheme** (**Tools > Partition Scheme**), choisis l'option **Huge APP (3MB No OTA/1MB SPIFFS)**.
 
-Les bibliothèques **WiFiManager** et **ThingsBoard** utilisées par ce code sont fournies avec le paquet **Pinoo ESP32 Boards**. Tu n'as rien d'autre à télécharger ni à installer. Si le paquet n'est pas installé, suis les étapes de la page [Installer l'Arduino IDE](../quick-start/install.md) et choisis **Pinoo ESP32** comme carte.
+Pour que tu t'y retrouves facilement, l'exemple est découpé en **trois parties**. Dans l'Arduino IDE, tu les vois comme des onglets séparés en haut de la fenêtre :
 
-!!! warning "N'installe pas WiFiManager séparément"
-    Si tu installes un deuxième WiFiManager depuis le Gestionnaire de bibliothèques (**Library Manager**) ou depuis un fichier .zip, l'Arduino IDE peut confondre les deux copies et la compilation peut échouer.
+| Partie | Que fait-elle ? |
+| --- | --- |
+| `IoT_Provisioning.ino` | Le fichier principal. Il appelle les autres parties dans l'ordre. |
+| `WifiKurulum` | Configure le Wi-Fi et le jeton depuis le téléphone (SmartProv). |
+| `IotBaglanti` | Se connecte à iot.pinoo.io, envoie les données et reçoit les commandes du tableau de bord. |
+| `Proje` | Les modules et ce qu'ils font. **Pour ton propre projet, il suffit de modifier ce fichier.** |
+
+Branchements : le **capteur de lumière** se branche sur le **port 5** et le **module LED** sur le **port 1**. La carte envoie l'intensité lumineuse sous le nom `isikSiddeti` ; un bouton du tableau de bord allume et éteint la LED avec la commande `ledKontrol`.
+
+??? tip "Si l'exemple n'est pas dans le menu"
+    L'exemple est fourni avec la nouvelle version du paquet Pinoo ESP32 Boards. Si tu ne le vois pas dans le menu, mets le paquet à jour depuis le Gestionnaire de carte. Sinon, ouvre un nouveau croquis, crée les fichiers ci-dessous avec les mêmes noms grâce à **Nouvel onglet** (**New Tab**) dans le menu **⋮** en haut à droite, puis colle le code dedans.
+
+=== "IoT_Provisioning.ino"
+
+    ```arduino title="IoT_Provisioning.ino"
+    /**
+     * @file IoT_Provisioning.ino
+     * @brief Pinoo ESP32 — configure le Wi-Fi depuis ton téléphone et connecte-toi à iot.pinoo.io.
+     *
+     * On N'ÉCRIT PAS le nom du Wi-Fi, le mot de passe ni le jeton dans le code. Au premier démarrage,
+     * la carte ouvre un réseau Wi-Fi nommé "Pinoo_XXXX". Quand tu te connectes à ce réseau avec ton
+     * téléphone, une page s'ouvre : tu y choisis ton Wi-Fi, tu tapes ton mot de passe et la clé
+     * d'accès (jeton) de ton appareil sur iot.pinoo.io. La carte les garde en mémoire et se connecte
+     * toute seule aux démarrages suivants.
+     *
+     * Cet exemple est découpé en trois parties (les onglets en haut de l'Arduino IDE) :
+     *   - WifiKurulum : configuration du Wi-Fi et du jeton (SmartProv)
+     *   - IotBaglanti : connexion à iot.pinoo.io, envoi des données, réception des commandes
+     *   - Proje       : les modules et ce qu'ils font (modifie cette partie pour ton propre projet)
+     *
+     * Branchements :
+     *   - Capteur de lumière (LDR) → Port 5  (envoyé à iot.pinoo.io sous le nom "isikSiddeti")
+     *   - Module LED               → Port 1  (s'allume/s'éteint avec la commande "ledKontrol" d'iot.pinoo.io)
+     *
+     * La USER LED de la carte indique l'état de la configuration : clignotement rapide = mode
+     * configuration, lent = connexion en cours, allumée en continu = connectée. Pour effacer le
+     * Wi-Fi enregistré, maintiens le bouton BOOT appuyé 3 secondes pendant que la carte est connectée.
+     *
+     * Nécessaire : Outils > Partition Scheme > "Huge APP (3MB No OTA/1MB SPIFFS)".
+     *
+     * EN: Set up Wi-Fi from your phone (SmartProv captive portal) and connect to iot.pinoo.io.
+     *     No credentials in the code. Split into WifiKurulum / IotBaglanti / Proje tabs.
+     */
+
+    #include <Pinoo.h>
+    #include "WifiKurulum.h"
+    #include "IotBaglanti.h"
+    #include "Proje.h"
+
+    void setup() {
+      Serial.begin(115200);
+      projeBaslat();       // prépare les modules
+      wifiKurulumBaslat(); // lance la configuration Wi-Fi (ouvre le réseau "Pinoo_XXXX" si besoin)
+    }
+
+    void loop() {
+      wifiKurulumGuncelle();  // page de configuration et connexion Wi-Fi
+
+      if (!wifiBagliMi()) {
+        return;  // sans Wi-Fi, on n'essaie pas de se connecter à iot.pinoo.io
+      }
+
+      if (iotBaglan(iotToken())) {  // se (re)connecte à iot.pinoo.io si besoin
+        iotGuncelle();              // traite les commandes reçues
+        projeCalistir();            // mesure et envoie
+      }
+    }
+    ```
+
+=== "WifiKurulum.h"
+
+    ```cpp title="WifiKurulum.h"
+    // Configuration du Wi-Fi et du jeton (SmartProv). / Wi-Fi and token setup (SmartProv).
+    #pragma once
+    #include <Arduino.h>
+
+    void   wifiKurulumBaslat();    // à appeler une fois dans setup()
+    void   wifiKurulumGuncelle();  // à appeler à chaque passage dans loop()
+    bool   wifiBagliMi();          // connectée au Wi-Fi ?
+    String iotToken();             // le jeton iot.pinoo.io saisi sur la page de configuration
+    ```
+
+=== "WifiKurulum.cpp"
+
+    ```cpp title="WifiKurulum.cpp"
+    // Configuration du Wi-Fi et du jeton (SmartProv). / Wi-Fi and token setup (SmartProv).
+    //
+    // S'il n'y a pas de Wi-Fi enregistré, la carte ouvre un réseau nommé "Pinoo_XXXX". Quand tu t'y connectes
+    // avec ton téléphone, la page de configuration s'ouvre (sinon, va sur 192.168.4.1 dans le navigateur).
+    // Le Wi-Fi et le jeton y sont saisis, puis gardés en mémoire dans la carte.
+
+    #define SP_AP_PREFIX "Pinoo"  // nom du réseau de configuration : Pinoo_XXXX
+    #include <SmartProv.h>
+    #include "WifiKurulum.h"
+
+    // Sur la Pinoo ESP32, la LED d'état est la USER LED (GPIO 13) et le bouton de réinitialisation est BOOT (GPIO 0).
+    // La broche LED par défaut de SmartProv (GPIO 2) n'est pas utilisée, car sur cette carte elle est reliée au Moteur 1.
+    static const uint8_t DURUM_LED = 13;
+    static const uint8_t SIFIRLAMA_DUGMESI = 0;
+
+    static SmartProv kurulum;
+
+    void wifiKurulumBaslat() {
+      // Ajoute une case pour le jeton iot.pinoo.io sur la page de configuration
+      kurulum.addField("iot_token", "Clé d'accès de l'appareil iot.pinoo.io (jeton)", "Colle le jeton ici");
+      kurulum.begin(SIFIRLAMA_DUGMESI, DURUM_LED);
+      kurulum.onConnected([]() {
+        Serial.print("Connectée au Wi-Fi. IP : ");
+        Serial.println(kurulum.getIP());
+      });
+    }
+
+    void wifiKurulumGuncelle() {
+      kurulum.update();
+    }
+
+    bool wifiBagliMi() {
+      return kurulum.isConnected();
+    }
+
+    String iotToken() {
+      return kurulum.getField("iot_token");
+    }
+    ```
+
+=== "IotBaglanti.h"
+
+    ```cpp title="IotBaglanti.h"
+    // Connexion à iot.pinoo.io (ThingsBoard). / Connection to iot.pinoo.io (ThingsBoard).
+    #pragma once
+    #include <Arduino.h>
+
+    bool iotBaglan(const String& token);           // se connecte si besoin ; renvoie true si connectée
+    void iotGuncelle();                            // à appeler dans loop() : traite les commandes reçues
+    void iotGonder(const char* ad, float deger);   // envoie une valeur à iot.pinoo.io
+    ```
+
+=== "IotBaglanti.cpp"
+
+    ```cpp title="IotBaglanti.cpp"
+    // Connexion à iot.pinoo.io (ThingsBoard). / Connection to iot.pinoo.io (ThingsBoard).
+
+    #include <WiFi.h>
+    #include <Arduino_MQTT_Client.h>
+    #include <ThingsBoard.h>
+    #include "IotBaglanti.h"
+    #include "Proje.h"
+
+    static const char* SUNUCU = "iot.pinoo.io";
+    static const uint16_t PORT = 1883;
+
+    static WiFiClient wifiIstemcisi;
+    static Arduino_MQTT_Client mqttIstemcisi(wifiIstemcisi);
+    static ThingsBoard tb(mqttIstemcisi);
+
+    static unsigned long sonDeneme = 0;
+
+    // Commandes venant du tableau de bord d'iot.pinoo.io. Les noms des commandes sont définis dans Proje.h.
+    static RPC_Response ledKomutu(const RPC_Data& veri) {
+      bool ac = veri.as<bool>();
+      ledKomutuGeldi(ac);  // ce qu'il faut faire est dans Proje.cpp
+      return RPC_Response("ledStatus", ac);
+    }
+
+    static const std::array<RPC_Callback, 1U> komutlar = {
+      RPC_Callback{ "ledKontrol", ledKomutu }
+    };
+
+    bool iotBaglan(const String& token) {
+      if (tb.connected()) {
+        return true;
+      }
+      if (token.length() == 0) {
+        return false;  // aucun jeton saisi sur la page de configuration
+      }
+      if (millis() - sonDeneme < 3000) {
+        return false;  // attendre un peu après un essai raté
+      }
+      sonDeneme = millis();
+
+      Serial.println("Connexion à iot.pinoo.io...");
+      if (!tb.connect(SUNUCU, token.c_str(), PORT)) {
+        Serial.println("Connexion impossible. Vérifie le jeton (tu peux refaire la configuration en maintenant BOOT 3 s).");
+        return false;
+      }
+      tb.RPC_Subscribe(komutlar.cbegin(), komutlar.cend());
+      Serial.println("Connectée à iot.pinoo.io !");
+      return true;
+    }
+
+    void iotGuncelle() {
+      tb.loop();
+    }
+
+    void iotGonder(const char* ad, float deger) {
+      tb.sendTelemetryData(ad, deger);
+    }
+    ```
+
+=== "Proje.h"
+
+    ```cpp title="Proje.h"
+    // Le projet lui-même : les modules et ce qu'ils font. / The project itself: modules and what they do.
+    #pragma once
+    #include <Arduino.h>
+
+    void projeBaslat();               // dans setup() : prépare les modules
+    void projeCalistir();             // dans loop() : mesure et envoie
+    void ledKomutuGeldi(bool ac);     // appelée quand la commande "ledKontrol" arrive d'iot.pinoo.io
+    ```
+
+=== "Proje.cpp"
+
+    ```cpp title="Proje.cpp"
+    // Le projet lui-même : les modules et ce qu'ils font. / The project itself: modules and what they do.
+    // Pour ton propre projet, il suffit de modifier ce fichier.
+
+    #include <Pinoo.h>
+    #include "Proje.h"
+    #include "IotBaglanti.h"
+
+    Pinoo_Ldr isikSensoru(DOOR5);  // Capteur de lumière sur le port 5 (avec le Wi-Fi allumé, utilise DOOR5, 8 ou 9)
+    Pinoo_Led led(DOOR1);          // LED sur le port 1
+
+    static unsigned long sonGonderim = 0;
+
+    void projeBaslat() {
+      isikSensoru.begin();
+      led.begin();
+    }
+
+    void projeCalistir() {
+      // envoie l'intensité lumineuse toutes les 2 secondes
+      if (millis() - sonGonderim < 2000) {
+        return;
+      }
+      sonGonderim = millis();
+
+      int isikSiddeti = isikSensoru.getLightPercentage();  // 0-100
+      iotGonder("isikSiddeti", isikSiddeti);
+      Serial.print("Intensité lumineuse : %");
+      Serial.println(isikSiddeti);
+    }
+
+    void ledKomutuGeldi(bool ac) {
+      if (ac) led.turnOn(); else led.turnOff();
+      Serial.println(ac ? "LED allumée" : "LED éteinte");
+    }
+    ```
 
 ***
 
-```cpp
-#include <WiFi.h>
-#include <WiFiManager.h>
-#include <EEPROM.h>
-#include <Arduino_MQTT_Client.h>
-#include <ThingsBoard.h>
+### 4. Téléverse le code sur la carte
 
-// Réglages Wi-Fi et ThingsBoard
-constexpr char TOKEN[] = "token";
-constexpr char THINGSBOARD_SERVER[] = "iot.pinoo.io";
-constexpr uint16_t THINGSBOARD_PORT = 1883U;
-constexpr uint32_t MAX_MESSAGE_SIZE = 1024U;
-constexpr uint32_t SERIAL_DEBUG_BAUD = 115200U;
-
-// Broches du matériel
-#define ROLE_PIN 16
-#define MOTION_PIN 17
-#define LDR_PIN 36
-
-int ldrValue = 0;
-int ldrPercentage = 0;
-
-// Objets de connexion
-WiFiClient wifiClient;
-Arduino_MQTT_Client mqttClient(wifiClient);
-ThingsBoardSized<32> tb(mqttClient, MAX_MESSAGE_SIZE);
-
-// Prototypes des fonctions
-void setupWiFi();
-bool reconnect();
-RPC_Response roleKontrol(const RPC_Data &data);
-void sendMotionToThingsBoard(bool hareketVar);
-void isikSiddetiKontrol();
-void sendDataToThingsBoard(float isikSiddeti);
-
-// Définitions RPC
-const std::array<RPC_Callback, 12U> callbacks = {
-  RPC_Callback{ "roleKontrol", roleKontrol }
-};
-
-// Suivi du mouvement
-bool previousMotionState = false;
-
-void setup() {
-  Serial.begin(SERIAL_DEBUG_BAUD);
-  pinMode(ROLE_PIN, OUTPUT);
-  pinMode(MOTION_PIN, INPUT);
-
-  setupWiFi();
-
-  analogReadResolution(10);
-
-  // Connexion MQTT à ThingsBoard (avec nouvelles tentatives)
-  int retry = 0;
-  while (!tb.connect(THINGSBOARD_SERVER, TOKEN, THINGSBOARD_PORT) && retry < 5) {
-    Serial.println("Connexion à ThingsBoard impossible. Nouvel essai...");
-    delay(2000);
-    retry++;
-  }
-  if (retry == 5) {
-    Serial.println("Échec de la connexion. Redémarrage de l'ESP...");
-    delay(2000);
-    ESP.restart();
-  }
-
-  // Abonnement RPC
-  if (!tb.RPC_Subscribe(callbacks.cbegin(), callbacks.cend())) {
-    Serial.println("Échec de l'abonnement RPC. Redémarrage de l'ESP...");
-    delay(2000);
-    ESP.restart();
-  }
-
-  Serial.println("Système prêt.");
-}
-
-void loop() {
-  if (!reconnect()) {
-    return;
-  }
-
-  // Contrôle du mouvement
-  bool currentMotionState = digitalRead(MOTION_PIN);
-  if (currentMotionState != previousMotionState) {
-    previousMotionState = currentMotionState;
-    sendMotionToThingsBoard(currentMotionState);
-  }
-
-  isikSiddetiKontrol();
-  sendDataToThingsBoard(ldrValue);
-
-  tb.loop();
-  delay(100);
-}
-
-void setupWiFi() {
-  Serial.println("Démarrage de l'association Wi-Fi...");
-  WiFiManager wifiManager;
-  wifiManager.setTimeout(180); // 3 minutes
-
-  // À laisser en commentaire, sauf pour la première installation
-  // wifiManager.resetSettings();
-
-  if (!wifiManager.autoConnect("Pinoo-ESP32")) {
-    Serial.println("Échec de la connexion Wi-Fi ! Redémarrage de l'ESP...");
-    delay(3000);
-    ESP.restart();
-  }
-
-  Serial.println("Connexion Wi-Fi réussie.");
-  Serial.print("Adresse IP : ");
-  Serial.println(WiFi.localIP());
-}
-
-bool reconnect() {
-  if (WiFi.status() != WL_CONNECTED) {
-    setupWiFi();
-  }
-  return WiFi.status() == WL_CONNECTED;
-}
-
-void isikSiddetiKontrol() {
-  ldrValue = analogRead(LDR_PIN);
-  ldrPercentage = map(ldrValue, 0, 1023, 0, 100);
-  Serial.print("Niveau de lumière : ");
-  Serial.println(ldrValue);
-}
-
-void sendDataToThingsBoard(float isikSiddeti) {
-  String jsonData = "{\"isikSiddeti\":" + String(isikSiddeti) + "}";
-  tb.sendTelemetryJson(jsonData.c_str());
-  Serial.println("Donnée de lumière envoyée");
-}
-
-void sendMotionToThingsBoard(bool hareketVar) {
-  String jsonData = "{\"hareketVar\":";
-  jsonData += hareketVar ? "true" : "false";
-  jsonData += "}";
-  tb.sendTelemetryJson(jsonData.c_str());
-  Serial.print("État du mouvement envoyé : ");
-  Serial.println(hareketVar ? "Oui" : "Non");
-}
-
-RPC_Response roleKontrol(const RPC_Data &data) {
-  int dataInt = data;
-  digitalWrite(ROLE_PIN, dataInt == 1 ? HIGH : LOW);
-  return RPC_Response("status", dataInt);
-}
-
-```
-
-### 4. Colle l'exemple de code dans l'Arduino IDE
-
-1. Prends l'exemple de code Arduino ci-dessus.
-2. Colle-le dans l'Arduino IDE.
-3. Dans le code, trouve cette ligne :
-
-```cpp
-constexpr char TOKEN[] = "token"; // jeton d'accès ThingsBoard
-```
-
-4. Remplace la partie `"token"` par le jeton d'accès que tu as copié sur l'écran de l'appareil dans iot.pinoo.io.
-
-La carte est maintenant prête à communiquer avec iot.pinoo.io !
+Branche la carte à l'ordinateur, choisis le bon port et appuie sur le bouton **Téléverser** (**Upload**). Une fois le téléversement terminé, si tu ouvres le **Moniteur série** (**Serial Monitor**) à **115200** bauds, tu peux voir ce que fait la carte.
 
 ***
 
-### 5. Branche la carte à l'ordinateur et téléverse le code
+### 5. Connecter la carte au Wi-Fi (c'est l'heure du provisioning !)
 
-* Dans l'Arduino IDE, choisis le bon port
-* Appuie sur le bouton **Téléverser** (**Upload**)
-* Quand le code est bien téléversé, la carte passe en mode attente
+Maintenant, nous allons **présenter la carte à Internet pour la première fois.**
 
-***
+1. Au démarrage, la carte ne trouve pas de Wi-Fi enregistré et passe en **mode configuration**. La **USER LED** de la carte clignote rapidement.
+2. Regarde la liste des réseaux Wi-Fi de ton téléphone. Tu verras un réseau qui commence par **« Pinoo_ »** (par exemple `Pinoo_3A7F`). Connecte-toi à ce réseau.
+3. La page de configuration s'ouvre toute seule sur le téléphone. Si elle ne s'ouvre pas, va à l'adresse **192.168.4.1** dans le navigateur.
+4. Choisis dans la liste le réseau Wi-Fi de ta maison ou de ton école et tape son mot de passe.
+5. Dans la case **Clé d'accès de l'appareil iot.pinoo.io (jeton)**, colle la clé d'accès que tu as copiée à l'étape 1.
+6. Enregistre. La carte se connecte au Wi-Fi ; la USER LED clignote d'abord lentement, puis reste allumée une fois la connexion établie.
 
-### 6. Connecter l'appareil au Wi-Fi (c'est l'heure du provisioning !)
+Désormais, la carte se souvient de ces informations à chaque démarrage et se connecte toute seule. Quand tu vois le texte `Connectée à iot.pinoo.io !` dans le Moniteur série, tu commences à voir l'intensité lumineuse sur le tableau de bord d'iot.pinoo.io.
 
-Maintenant, nous allons **présenter l'appareil à Internet pour la première fois.**
-
-#### Les étapes :
-
-1. Quand l'appareil s'allume, le texte **« Démarrage de l'association Wi-Fi... »** apparaît dans le Moniteur série (**Serial Monitor**).
-2. Regarde la liste des réseaux Wi-Fi sur ton téléphone.<br>
-   ➤ Tu verras un réseau qui commence par **« Pinoo... »**.
-3. Connecte-toi à ce réseau.
-4. Une page s'ouvrira automatiquement dans le navigateur de ton téléphone.<br>
-   (Si elle ne s'ouvre pas, va à l'adresse 192.168.4.1.)
-
-![](../assets/screenshot-2025-07-03-14-59-33-026-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
-
-Appuie sur le bouton **Configure WiFi**. Pinoo va chercher les réseaux Wi-Fi. Choisis ton réseau, entre ton mot de passe et appuie sur le bouton de connexion.
-
-![](../assets/screenshot-2025-07-03-14-59-55-920-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
+!!! tip "Changer le Wi-Fi ou le jeton"
+    Pendant que la carte est connectée au Wi-Fi, maintiens le bouton **BOOT** appuyé **3 secondes**. Les informations enregistrées sont effacées et la carte repasse en mode configuration.
 
 ***
 
