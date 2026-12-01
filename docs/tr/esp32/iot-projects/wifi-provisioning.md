@@ -36,7 +36,7 @@ ve **iot.pinoo.io ile tanıştıracağız.**
 
 ## Hedefimiz Nedir?
 
-Bu dökümanda:
+Bu dokümanda:
 
 Pinoo ESP32 kartımızı **internete bağlayacağız**,<br>
 iot.pinoo.io üzerinde bir **cihaz ve gösterge paneli oluşturacağız**,<br>

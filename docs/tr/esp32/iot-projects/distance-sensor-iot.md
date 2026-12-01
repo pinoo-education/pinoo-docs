@@ -4,7 +4,7 @@ icon: material/cloud-upload
 
 # Mesafeyi iot.pinoo.io'da Gösterelim
 
-Bu dökümanda Pinoo kartımıza bağlı olan mesafe sensöründen gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
+Bu dokümanda Pinoo kartımıza bağlı olan mesafe sensöründen gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
 
 ## Ultrasonik Mesafe Sensörü Nedir?
 

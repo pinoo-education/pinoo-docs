@@ -15,7 +15,7 @@ Bu modülleri kullanarak, daha önce edindiğimiz bilgileri karma bir projede bi
 
 Bu modüllerin bir araya gelerek oluşturduğu sistem, evdeki çeşitli cihazların ve ışıkların kontrolünü kolaylaştırır, enerji tasarrufu sağlar ve yaşam alanını daha güvenli hale getirir.
 
-Öncelikle kartımıza LED (1. kapı), LDR (5. kapı), Röle (3. kapı), Tilt Sensör (2. kapı) mödüllerini belirtilen kapılara bağlayalım.
+Öncelikle kartımıza LED (1. kapı), LDR (5. kapı), Röle (3. kapı), Tilt Sensör (2. kapı) modüllerini belirtilen kapılara bağlayalım.
 
 iot.pinoo.io üzerinde bir gösterge paneli oluşturalım.
 
@@ -172,9 +172,9 @@ Kodu yükledikten sonra ev otomasyonunu test edebilir;
 
 - :material-arrow-right-circle: [Pinoo'dan Telefona Mesaj Gönderelim!](phone-notifications.md)
 
-dökümanındaki adımları takip ederek hareket algılandığında telefonunuza bildirim gönderebilir,
+dokümanındaki adımları takip ederek hareket algılandığında telefonunuza bildirim gönderebilir,
 
 - :material-arrow-right-circle: ['Hey Google, Lambayı Aç' Diyelim! Google Asistan ile Pinoo'yu Kontrol Etmek](google-assistant.md)
 
-dökümanındaki adımları takip ederek Pinoo kartınızı Google Asistan ile kontrol edebilirsiniz.
+dokümanındaki adımları takip ederek Pinoo kartınızı Google Asistan ile kontrol edebilirsiniz.
 

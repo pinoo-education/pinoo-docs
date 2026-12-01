@@ -4,13 +4,13 @@ icon: material/cloud-upload
 
 # Işık Seviyesini iot.pinoo.io'da Gösterelim
 
-Bu dökümanda Pinoo kartımıza bağlı olan LDR ışık şiddeti sensöründen gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
+Bu dokümanda Pinoo kartımıza bağlı olan LDR ışık şiddeti sensöründen gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
 
 
 
 ## LDR Sensörü Nedir?
 
-LDR (Light Dependent Resistor) sensörü, ışık şiddetine bağlı olarak direnci değişen bir elektronik bileşendir. Üzerine düşen ışık miktarı arttığında direnci azalır, azaldığında ise arttır. Bu özellik, LDR sensörlerini çevresel ışık seviyelerini algılamak için ideal hale getirir. LDR sensörleri, otomatik aydınlatma sistemleri, akıllı cihazlar ve çeşitli ölçüm uygulamalarında sıkça kullanılmaktadır.
+LDR (Light Dependent Resistor) sensörü, ışık şiddetine bağlı olarak direnci değişen bir elektronik bileşendir. Üzerine düşen ışık miktarı arttığında direnci azalır, azaldığında ise artar. Bu özellik, LDR sensörlerini çevresel ışık seviyelerini algılamak için ideal hale getirir. LDR sensörleri, otomatik aydınlatma sistemleri, akıllı cihazlar ve çeşitli ölçüm uygulamalarında sıkça kullanılmaktadır.
 
 **1. Adım: Modülü Bağlama**
 

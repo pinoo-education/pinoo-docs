@@ -4,7 +4,7 @@ icon: material/cloud-upload
 
 # Su Seviyesini iot.pinoo.io'da Gösterelim
 
-Bu dökümanda Pinoo kartımıza bağlı olan su seviye sensöründen gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
+Bu dokümanda Pinoo kartımıza bağlı olan su seviye sensöründen gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
 
 
 

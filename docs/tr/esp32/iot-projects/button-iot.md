@@ -4,7 +4,7 @@ icon: material/cloud-upload
 
 # Butonla iot.pinoo.io'ya Veri Gönderelim
 
-Bu dökümanda Pinoo kartımıza bağlı olan butondan gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
+Bu dokümanda Pinoo kartımıza bağlı olan butondan gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
 
 
 

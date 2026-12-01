@@ -4,7 +4,7 @@ icon: material/flower
 
 # Pinoo ile Bitkimizi Yönetelim!
 
-Bu döküman, bir bitkiyi Pinoo kartı ve çeşitli sensörler kullanarak nasıl kontrol edeceğinizi anlatmaktadır. Hedefimiz, IoT platformu aracılığıyla bitki bakımını ve izlemeyi kolaylaştırmaktır.
+Bu doküman, bir bitkiyi Pinoo kartı ve çeşitli sensörler kullanarak nasıl kontrol edeceğinizi anlatmaktadır. Hedefimiz, IoT platformu aracılığıyla bitki bakımını ve izlemeyi kolaylaştırmaktır.
 
 #### Kullanılan Modüllerin İşlevleri
 

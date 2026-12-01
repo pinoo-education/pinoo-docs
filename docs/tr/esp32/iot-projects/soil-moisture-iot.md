@@ -4,7 +4,7 @@ icon: material/cloud-upload
 
 # Toprak Nemini iot.pinoo.io'da Gösterelim
 
-Bu dökümanda Pinoo kartımıza bağlı olan toprak nem sensöründen gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
+Bu dokümanda Pinoo kartımıza bağlı olan toprak nem sensöründen gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
 
 
 

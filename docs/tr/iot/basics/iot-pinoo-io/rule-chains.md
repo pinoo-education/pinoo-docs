@@ -28,5 +28,5 @@ Oluşturulan rule chain'i düzenlemek için nesnenin üstüne tıklayın.
 
 ![](../../assets/image-97.png){ loading=lazy }
 
-İlerleyen dökümanlarda Rule chain objelerinin ne işe yaradığına değineceğiz. Böylece rule chain nesnesini oluşturmuş olduk.
+İlerleyen dokümanlarda Rule chain objelerinin ne işe yaradığına değineceğiz. Böylece rule chain nesnesini oluşturmuş olduk.
 

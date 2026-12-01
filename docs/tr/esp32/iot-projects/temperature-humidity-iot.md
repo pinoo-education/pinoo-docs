@@ -4,7 +4,7 @@ icon: material/cloud-upload
 
 # Sıcaklık ve Nemi iot.pinoo.io'da Gösterelim
 
-Bu dökümanda Pinoo kartımıza bağlı olan sıcaklık ve nem sensöründen gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
+Bu dokümanda Pinoo kartımıza bağlı olan sıcaklık ve nem sensöründen gelen veriyi iot.pinoo.io üzerinde göstereceğiz.
 
 
 

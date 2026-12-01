@@ -12,7 +12,7 @@ Alarm, bir cihaz, varlık veya sistemde meydana gelen anormal durumları ya da b
 
 - :material-arrow-right-circle: [Rule Chain Nedir? Nasıl Oluşturulur?](rule-chains.md)
 
-Rule Chain oluşturma dökümanımızda rule chain oluşturmaya değinmiştik. Öncelikle bir rule chain oluşturmuş olmanız gerekmektedir.
+Rule Chain oluşturma dokümanımızda rule chain oluşturmaya değinmiştik. Öncelikle bir rule chain oluşturmuş olmanız gerekmektedir.
 
 Rule chain oluşturduktan sonra,
 
@@ -24,9 +24,9 @@ Rule chain nesnemize girelim.
 
 Resimdeki gibi bir ekran karşımıza çıkacak.
 
-Biz bu örnekte [SMS Gönderme](../../../esp32/iot-projects/phone-notifications.md) dökümanımızda kullandığımız kodu kullanacağız.
+Biz bu örnekte [SMS Gönderme](../../../esp32/iot-projects/phone-notifications.md) dokümanımızda kullandığımız kodu kullanacağız.
 
-Ayrıntılı bilgiye ilgili dökümandan ulaşabilirsiniz.
+Ayrıntılı bilgiye ilgili dokümandan ulaşabilirsiniz.
 
 ![](../../assets/image-100.png){ loading=lazy }
 
@@ -34,7 +34,7 @@ Biz resimdeki gibi Script nesnesini doldurduk.
 
 Burada **return** ifadesi kodun yanıt olarak vereceği bilgiyi temsil ederken,
 
-**msg** nesnesi bağlı cihazlarımızdaki değişkenlere (örnek dökümanlarımızda isikSiddeti, hareketVar değişkenlerini kullandık) erişebilmemizi sağlamaktadır.
+**msg** nesnesi bağlı cihazlarımızdaki değişkenlere (örnek dokümanlarımızda isikSiddeti, hareketVar değişkenlerini kullandık) erişebilmemizi sağlamaktadır.
 
 _**msg.hareketVar**_ ile hareketin algılanması durumunda saklanan değere erişmekte olup, **== true** ifadesi ile gelen yanıtın olumlu bir yanıt yani hareketin gerçekten algılandığını tespit ediyoruz.
 
