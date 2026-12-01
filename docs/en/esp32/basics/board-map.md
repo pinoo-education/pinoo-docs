@@ -79,6 +79,9 @@ If you set up a module on a port of the wrong type, the Pinoo SDK gives you an e
 | RGB LED (2, NeoPixel) | D13 | `PINOO_INTERNAL_RGB` (LED 0 is RGB1, LED 1 is RGB2) |
 | Infrared (IR) receiver | D12 | `PINOO_INTERNAL_IR` |
 
+!!! warning "The user LED and the RGB LEDs share a pin"
+    The user LED and the two RGB LEDs (marked RGB D13.1 and D13.2 on the board) are all connected to pin D13. Don't use `Pinoo_Led(PINOO_INTERNAL_LED)` and `Pinoo_RgbLed` in the same program: switching the LED on and off corrupts the data going to the RGB LEDs. If you use the RGB LEDs, use only `Pinoo_RgbLed`.
+
 The Pinoo ESP32 **has no built-in buzzer, built-in button or built-in light sensor.** For sound, you can plug a Buzzer module into a port.
 
 ***

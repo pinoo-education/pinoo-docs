@@ -70,9 +70,9 @@ Cihaz başarıyla oluşturulduğunda cihaz listesinde gözükecek. Şimdi şu bi
 * Röle, LED gibi bileşenleri kontrol edebilirsin
 * IFTTT, Google Asistan gibi hizmetlerle bağlantı kurabilirsin.
 
-Oluşturmuş olduğunuz cihazın iot.pinoo.io ile iletişim kurabilmesi için;
+Oluşturmuş olduğun cihazın iot.pinoo.io ile iletişim kurabilmesi için;
 
-- :material-arrow-right-circle: [pinooyu-internete-baglayalim-provisioning-wi-fi-baglantisi-nedir.md](../../../esp32/iot-projects/wifi-provisioning.md)
+- :material-arrow-right-circle: [Pinoo'yu İnternete Bağlayalım: Wi-Fi Bağlantısı (Provisioning)](../../../esp32/iot-projects/wifi-provisioning.md)
 
-dokümanını incelemeniz önemle rica olunur.
+dokümanını mutlaka incele.
 

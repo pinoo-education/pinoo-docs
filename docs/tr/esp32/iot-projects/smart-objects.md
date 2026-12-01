@@ -4,7 +4,7 @@ icon: material/home-automation
 
 # Eşyaları Pinoo ile Akıllı Hale Getirelim!
 
-Pinoo ile eşyaları akıllı hale getirmek oldukça basittir. ESP32 tabanlı bu platform, sensörler ve modüller aracılığıyla günlük cihazlarınızı programlanabilir hale getirmenizi sağlar. Peki nasıl?
+Pinoo ile eşyaları akıllı hale getirmek oldukça basittir. ESP32 tabanlı bu platform, sensörler ve modüller aracılığıyla günlük cihazlarını programlanabilir hale getirmeni sağlar. Peki nasıl?
 
 ## Röle Nedir? Ne İşe Yarar?
 
@@ -87,14 +87,14 @@ Röle devre dışıysa → **lamba kapanır**
 
 ### iot.pinoo.io Üzerinde Gösterge Paneli Oluşturma
 
-1. **iot.pinoo.io** adresine gidin ve giriş yapın.
-2. **Cihazlar** sekmesinden bir cihaz oluşturun (Örn: Röle Kartı).
-3. **Gösterge Paneli** sekmesine gidin → yeni bir panel oluşturun.
-4. Panelin içine bir **Switch** bileşeni ekleyin.
+1. **iot.pinoo.io** adresine git ve giriş yap.
+2. **Cihazlar** sekmesinden bir cihaz oluştur (Örn: Röle Kartı).
+3. **Gösterge Paneli** sekmesine git → yeni bir panel oluştur.
+4. Panelin içine bir **Switch** bileşeni ekle.
 
 !!! info "Bilgi"
 
-    Gösterge paneli oluşturmak için [Gösterge Paneli Oluşturma](../../iot/basics/iot-pinoo-io/dashboards.md) rehberine gözatın.
+    Gösterge paneli oluşturmak için [Gösterge Paneli Oluşturma](../../iot/basics/iot-pinoo-io/dashboards.md) rehberine gözat.
 
 ![](../assets/image-91.png){ loading=lazy }
 
@@ -103,7 +103,7 @@ Röle devre dışıysa → **lamba kapanır**
 * **Initial state**: `Turn on`, `Turn off`
 * **Method name**: `roleKontrol`
 * **Cihaz**: Röle Kartı (oluşturduğun cihaz)
-* **Kaydet** butonuna basın
+* **Kaydet** butonuna bas
 
 ***
 
@@ -191,9 +191,9 @@ void loop() {
 
 ***
 
-### SSID, Şifre ve Token Bilgilerini Girin
+### SSID, Şifre ve Token Bilgilerini Gir
 
-Kodun başındaki şu alanları kendi bilgilerinize göre değiştirin:
+Kodun başındaki şu alanları kendi bilgilerine göre değiştir:
 
 ```arduino
 const char* WIFI_ADI   = "evinizin_wifi_adi";
@@ -201,20 +201,20 @@ const char* WIFI_SIFRE = "wifi_şifreniz";
 const char* TOKEN      = "iot.pinoo.io'dan aldığınız erişim şifresi";
 ```
 
-Token'ı iot.pinoo.io'da cihazınızın üzerine tıklayıp **“Erişim şifresini kopyala”** diyerek alabilirsiniz.
+Token'ı iot.pinoo.io'da cihazının üzerine tıklayıp **“Erişim şifresini kopyala”** diyerek alabilirsin.
 
 !!! info "Pinoo SDK gerekli"
     Kod Pinoo SDK'yı kullanır. Kurulu değilse [Arduino IDE kurulumu](../quick-start/install.md) sayfasındaki adımları izle. Arduino IDE'de kart olarak **Pinoo ESP32** seçili olmalı.
 
 ***
 
-### Son Adım: Kodu Yükleyin ve Test Edin
+### Son Adım: Kodu Yükle ve Test Et
 
-1. Arduino IDE'den doğru portu seçin.
-2. **Yükle (Upload)** butonuna basın.
-3. Kart açıldığında seri monitörden bağlantının kurulduğunu göreceksiniz.
-4. iot.pinoo.io gösterge paneline gidin.
-5. **Switch butonunu açıp kapatın.**
+1. Arduino IDE'den doğru portu seç.
+2. **Yükle (Upload)** butonuna bas.
+3. Kart açıldığında seri monitörden bağlantının kurulduğunu göreceksin.
+4. iot.pinoo.io gösterge paneline git.
+5. **Switch butonunu açıp kapat.**
 6. Rölenin “tık” sesi geliyorsa ve bağlı cihaz açılıp kapanıyorsa: HER ŞEY TAMAM!
 
 ***

@@ -45,7 +45,7 @@ Genel kurulum sırası şöyledir:
 
 !!! info "Bilgi"
 
-    Pinoo Pi'yi kullanabilmek için [Pinoo OS](pinoo-os.md) kullanmanız gereklidir.
+    Pinoo Pi'yi kullanabilmek için [Pinoo OS](pinoo-os.md) kullanman gereklidir.
 
 ### Ne zaman Raspberry Pi OS, ne zaman Pinoo OS?
 

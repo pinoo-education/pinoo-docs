@@ -8,8 +8,8 @@ icon: material/view-dashboard
 
 ### Gösterge Paneli Nedir?
 
-Gösterge paneli, **Pinoo kartınızdan gelen sensör verilerini görselleştirmek**,<br>
-veya **kartınıza komut göndermek için** oluşturduğunuz özel bir sayfadır.
+Gösterge paneli, **Pinoo kartından gelen sensör verilerini görselleştirmek**,<br>
+veya **kartına komut göndermek için** oluşturduğun özel bir sayfadır.
 
 Mesela;
 
@@ -24,15 +24,15 @@ Mesela;
 
 #### iot.pinoo.io adresine giriş yap
 
-Tarayıcınızdan [https://iot.pinoo.io](https://iot.pinoo.io) adresine gidin ve hesabınıza giriş yapın.
+Tarayıcından [https://iot.pinoo.io](https://iot.pinoo.io) adresine git ve hesabına giriş yap.
 
-> Giriş yaparken kullandığınız e-posta ve şifreyle devam edin. Henüz hesabınız yoksa ücretsiz hesap oluşturabilirsiniz.
+> Giriş yaparken kullandığın e-posta ve şifreyle devam et. Henüz hesabın yoksa ücretsiz hesap oluşturabilirsin.
 
 ***
 
-Açılan sayfada **“Gösterge Paneli”** sekmesine geçin.
+Açılan sayfada **“Gösterge Paneli”** sekmesine geç.
 
-Artı simgesine basın ve Gösterge paneli oluştur butonuna basın. Gösterge panelinize bir isim verin ve ekle tuşuna basın.
+Artı simgesine bas ve Gösterge paneli oluştur butonuna bas. Gösterge paneline bir isim ver ve ekle tuşuna bas.
 
 ![](../../assets/image-79.png){ loading=lazy }
 
@@ -40,8 +40,8 @@ Artı simgesine basın ve Gösterge paneli oluştur butonuna basın. Gösterge p
 
 ***
 
-Sağ üstteki **“Edit” (Düzenle)** butonuna tıklayın<br>
-Artık gösterge panelinizi düzenleyebilir, yeni bileşenler (widget’lar) ekleyebilirsiniz.
+Sağ üstteki **“Edit” (Düzenle)** butonuna tıkla<br>
+Artık gösterge panelini düzenleyebilir, yeni bileşenler (widget’lar) ekleyebilirsin.
 
 ***
 

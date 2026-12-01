@@ -8,13 +8,13 @@ icon: material/tools
 
 #### Arduino IDE Kurulumu
 
-Arduino geliştirme ortamı için aşağıdaki adımları izleyerek Arduino IDE'yi kurabilirsiniz:
+Arduino geliştirme ortamı için aşağıdaki adımları izleyerek Arduino IDE'yi kurabilirsin:
 
-1. **Web Sitesine Gidin**: [Arduino İndirme Sayfası](https://www.arduino.cc/en/software) adresine gidin.
-2. **Sürümü Seçin**: İşletim sisteminize uygun (Windows, Mac OS X, Linux) sürümü indirin.
-3. **İndir**: İndirme linkine tıklayarak kurulum dosyasını bilgisayarınıza indirin.
-4. **Yükleyin**: İnen dosyayı açın ve kurulum talimatlarını izleyerek Arduino IDE’yi yükleyin.
-5. **Ayarlar**: Kurulum tamamlandıktan sonra Arduino IDE’yi açarak Arduino kartınız için gerekli ayarları yapın.
+1. **Web Sitesine Git**: [Arduino İndirme Sayfası](https://www.arduino.cc/en/software) adresine git.
+2. **Sürümü Seç**: İşletim sistemine uygun (Windows, Mac OS X, Linux) sürümü indir.
+3. **İndir**: İndirme linkine tıklayarak kurulum dosyasını bilgisayarına indir.
+4. **Yükle**: İnen dosyayı aç ve kurulum talimatlarını izleyerek Arduino IDE’yi yükle.
+5. **Ayarlar**: Kurulum tamamlandıktan sonra Arduino IDE’yi açarak Arduino kartın için gerekli ayarları yap.
 
 !!! tip "Yeni başlıyorsan"
 

@@ -12,7 +12,7 @@ Alarm, bir cihaz, varlık veya sistemde meydana gelen anormal durumları ya da b
 
 - :material-arrow-right-circle: [Rule Chain Nedir? Nasıl Oluşturulur?](rule-chains.md)
 
-Rule Chain oluşturma dokümanımızda rule chain oluşturmaya değinmiştik. Öncelikle bir rule chain oluşturmuş olmanız gerekmektedir.
+Rule Chain oluşturma dokümanımızda rule chain oluşturmaya değinmiştik. Öncelikle bir rule chain oluşturmuş olman gerekmektedir.
 
 Rule chain oluşturduktan sonra,
 
@@ -26,7 +26,7 @@ Resimdeki gibi bir ekran karşımıza çıkacak.
 
 Biz bu örnekte [SMS Gönderme](../../../esp32/iot-projects/phone-notifications.md) dokümanımızda kullandığımız kodu kullanacağız.
 
-Ayrıntılı bilgiye ilgili dokümandan ulaşabilirsiniz.
+Ayrıntılı bilgiye ilgili dokümandan ulaşabilirsin.
 
 ![](../../assets/image-100.png){ loading=lazy }
 
@@ -76,13 +76,13 @@ Eklediğimiz alarm nesnesini aşağıda gösterildiği gibi script nesnemize ba�
 
 ![](../../assets/20250713-1402-14-9823945-ezgif-com-video-to-gif-converter.gif){ loading=lazy }
 
-Rule chain'i kaydetmek için sağ alttaki tik işaretine basın.
+Rule chain'i kaydetmek için sağ alttaki tik işaretine bas.
 
 Böylece alarmı oluşturacak sistemi kurmuş olduk.
 
-Alarm oluşması durumunda Alarms sayfasından alarmlarınızı görüntüleyebilirsiniz.
+Alarm oluşması durumunda Alarms sayfasından alarmlarını görüntüleyebilirsin.
 
 ![](../../assets/image-107.png){ loading=lazy }
 
-Ayrıca oluşan alarmlar size bildirim olarak da düşmektedir.
+Ayrıca oluşan alarmlar sana bildirim olarak da düşmektedir.
 

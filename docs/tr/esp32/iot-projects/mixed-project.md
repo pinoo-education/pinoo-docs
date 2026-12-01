@@ -172,9 +172,9 @@ Kodu yükledikten sonra ev otomasyonunu test edebilir;
 
 - :material-arrow-right-circle: [Pinoo'dan Telefona Mesaj Gönderelim!](phone-notifications.md)
 
-dokümanındaki adımları takip ederek hareket algılandığında telefonunuza bildirim gönderebilir,
+dokümanındaki adımları takip ederek hareket algılandığında telefonuna bildirim gönderebilir,
 
 - :material-arrow-right-circle: ['Hey Google, Lambayı Aç' Diyelim! Google Asistan ile Pinoo'yu Kontrol Etmek](google-assistant.md)
 
-dokümanındaki adımları takip ederek Pinoo kartınızı Google Asistan ile kontrol edebilirsiniz.
+dokümanındaki adımları takip ederek Pinoo kartını Google Asistan ile kontrol edebilirsin.
 

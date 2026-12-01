@@ -4,15 +4,15 @@ icon: material/flower
 
 # Pinoo ile Bitkimizi Yönetelim!
 
-Bu doküman, bir bitkiyi Pinoo kartı ve çeşitli sensörler kullanarak nasıl kontrol edeceğinizi anlatmaktadır. Hedefimiz, IoT platformu aracılığıyla bitki bakımını ve izlemeyi kolaylaştırmaktır.
+Bu doküman, bir bitkiyi Pinoo kartı ve çeşitli sensörler kullanarak nasıl kontrol edeceğini anlatmaktadır. Hedefimiz, IoT platformu aracılığıyla bitki bakımını ve izlemeyi kolaylaştırmaktır.
 
 #### Kullanılan Modüllerin İşlevleri
 
 * **LDR (5. kapı):** Işık seviyesini ölçmek için kullanılır. Bitkinin ihtiyaç duyduğu ışığı sağlayıp sağlamadığını kontrol edebiliriz.
 * **Röle (3. kapı):** Elektrik devresini açıp kapatmaya yarar. Otomatik sulama sistemlerinde su pompasını kontrol etmek için kullanılabilir.
-* **DHT11 Sıcaklık Nem Sensörü (2. kapı):** Ortam sıcaklığı ve nemini ölçer. Bu sayede bitkinin ideal büyüme koşullarını sağlamak için gerekli ayarlamaları yapabilirsiniz.
+* **DHT11 Sıcaklık Nem Sensörü (2. kapı):** Ortam sıcaklığı ve nemini ölçer. Bu sayede bitkinin ideal büyüme koşullarını sağlamak için gerekli ayarlamaları yapabilirsin.
 
-Yukarıdaki modülleri kullanarak bitkinin temel gereksinimlerini izleyip kontrol edebilirsiniz.
+Yukarıdaki modülleri kullanarak bitkinin temel gereksinimlerini izleyip kontrol edebilirsin.
 
 iot.pinoo.io'da aşağıdaki gibi bir gösterge paneli oluşturalım.
 
@@ -154,5 +154,5 @@ void loop() {
 
 Kodumuzu yükleyelim.
 
-Kodunuz yüklendiğinde grafiklerden sıcaklık, nem ve ışık şiddeti verilerini okuyabilecek, butonu kullanarak röleyi çalıştırabileceksiniz.
+Kodun yüklendiğinde grafiklerden sıcaklık, nem ve ışık şiddeti verilerini okuyabilecek, butonu kullanarak röleyi çalıştırabileceksin.
 

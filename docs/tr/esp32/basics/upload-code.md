@@ -6,7 +6,7 @@ icon: material/upload
 
 ### Arduino IDE ile Kod Yükleme
 
-Arduino IDE, Arduino kartlarına kolayca kod yüklemenizi sağlayan bir geliştirme ortamıdır. Aşağıdaki adımları izleyerek kod yükleyebilirsiniz:
+Arduino IDE, Arduino kartlarına kolayca kod yüklemeni sağlayan bir geliştirme ortamıdır. Aşağıdaki adımları izleyerek kod yükleyebilirsin:
 
 !!! tip "Yeni başlıyorsan"
 

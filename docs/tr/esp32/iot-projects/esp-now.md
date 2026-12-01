@@ -51,7 +51,7 @@ Bu projede iki adet **Pinoo ESP32** kartı kullanacağız. Amaç, bir karttaki b
 
 ### 1. Adım: Alıcı Kartın Kodu
 
-İlk olarak alıcı karta aşağıdaki kodu yükleyin ve **Seri Monitör** üzerinden kartın MAC adresini (örneğin `C8:F0:9E:9E:0B:D0`) kopyalayın.
+İlk olarak alıcı karta aşağıdaki kodu yükle ve **Seri Monitör** üzerinden kartın MAC adresini (örneğin `C8:F0:9E:9E:0B:D0`) kopyala.
 
 ```cpp
 #include <esp_now.h>
@@ -103,7 +103,7 @@ void loop() {
 
 ### 2. Adım: Verici Kartın Kodu
 
-Aşağıdaki kodda, biraz önce kopyaladığınız **alıcı kartın MAC adresini** aşağıdaki satıra kendi kartınıza uygun şekilde yazın:
+Aşağıdaki kodda, biraz önce kopyaladığın **alıcı kartın MAC adresini** aşağıdaki satıra kendi kartına uygun şekilde yaz:
 
 ```cpp
 uint8_t receiverMac[] = {0xC8, 0xF0, 0x9E, 0x9E, 0x0B, 0xD0}; // Kendi alıcı MAC adresiniz

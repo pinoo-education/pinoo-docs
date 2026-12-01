@@ -79,6 +79,9 @@ Si tu déclares un module sur un port du mauvais type, le Pinoo SDK t'affiche un
 | LED RVB (2, NeoPixel) | D13 | `PINOO_INTERNAL_RGB` (LED 0 = RGB1, LED 1 = RGB2) |
 | Récepteur infrarouge (IR) | D12 | `PINOO_INTERNAL_IR` |
 
+!!! warning "La LED utilisateur et les LED RVB partagent une broche"
+    La LED utilisateur et les deux LED RVB (marquées RGB D13.1 et D13.2 sur la carte) sont toutes reliées à la broche D13. N'utilise pas `Pinoo_Led(PINOO_INTERNAL_LED)` et `Pinoo_RgbLed` dans le même programme : allumer et éteindre la LED perturbe les données envoyées aux LED RVB. Si tu utilises les LED RVB, utilise seulement `Pinoo_RgbLed`.
+
 La Pinoo ESP32 **n'a pas de buzzer intégré, ni de bouton intégré, ni de capteur de lumière intégré.** Pour le son, tu peux brancher un module buzzer sur un port.
 
 ***

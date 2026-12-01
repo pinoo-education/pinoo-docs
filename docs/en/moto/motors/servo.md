@@ -98,7 +98,7 @@ The servo arm moves to 0°, 90° and 180°, one second apart, and the loop repea
 
 | Symptom                                                  | Possible cause                                       | Fix                                                    |
 | -------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------ |
-| The servo shakes / not enough power                      | The servo is powered from USB                        | Connect external power (VM1/VM2)                       |
+| The servo shakes / not enough power                      | The servo is powered from USB                        | Connect external power to VM2 (servos are powered from VM2)                       |
 | The servo doesn't turn at all                            | The cable is the wrong way round or on the wrong channel | Check the channel number and the cable direction   |
 | Compile error E14                                        | `Pinoo_Servo(DOOR1)` was written                     | Use a channel number, like `Pinoo_Servo(8)`            |
 | I used the same channel for a servo and a DC/stepper motor | Channel conflict                                   | See the [Motor Channel Map](channel-map.md)            |

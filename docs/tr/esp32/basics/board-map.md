@@ -79,6 +79,9 @@ Bir modülü yanlış türde bir kapıya tanımlarsan kod derlenirken Pinoo SDK 
 | RGB LED (2 adet, NeoPixel) | D13 | `PINOO_INTERNAL_RGB` (0. LED RGB1, 1. LED RGB2) |
 | Kızılötesi (IR) alıcı | D12 | `PINOO_INTERNAL_IR` |
 
+!!! warning "Kullanıcı LED'i ve RGB LED'ler aynı pini paylaşır"
+    Kullanıcı LED'i ile iki RGB LED (kartta RGB D13.1 ve D13.2 yazar) aynı D13 pinine bağlıdır. Aynı programda `Pinoo_Led(PINOO_INTERNAL_LED)` ile `Pinoo_RgbLed` kullanma: LED'i açıp kapatmak RGB LED'lere giden veriyi bozar. RGB LED'leri kullanıyorsan yalnız `Pinoo_RgbLed` kullan.
+
 Pinoo ESP32'de **dahili buzzer, dahili buton ve dahili ışık sensörü yoktur.** Ses için kapıya Buzzer modülü takabilirsin.
 
 ***

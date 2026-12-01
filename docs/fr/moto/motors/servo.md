@@ -98,7 +98,7 @@ Le bras du servomoteur va aux positions 0°, 90° et 180°, à 1 seconde d'inter
 
 | Symptôme                                                                       | Cause possible                                      | Solution                                                       |
 | ------------------------------------------------------------------------------ | --------------------------------------------------- | -------------------------------------------------------------- |
-| Le servomoteur tremble / pas assez d'électricité                               | Le servomoteur est alimenté par l'USB               | Branche l'alimentation externe (VM1/VM2)                       |
+| Le servomoteur tremble / pas assez d'électricité                               | Le servomoteur est alimenté par l'USB               | Branche l'alimentation externe sur VM2 (les servos sont alimentés par VM2)                       |
 | Le servomoteur ne tourne pas du tout                                           | Le câble est à l'envers ou sur le mauvais canal     | Vérifie le numéro de canal et le sens du câble                 |
 | Erreur de compilation E14                                                      | Tu as écrit `Pinoo_Servo(DOOR1)`                    | Utilise un numéro de canal, par exemple `Pinoo_Servo(8)`       |
 | J'ai utilisé le même canal pour un servomoteur et un moteur DC / pas à pas     | Conflit de canaux                                   | Regarde le [Plan des canaux moteur](channel-map.md)            |

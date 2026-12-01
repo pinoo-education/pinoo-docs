@@ -37,11 +37,11 @@ sequenceDiagram
 
 ## 2. Pinoo Moto Arduino Kodu (İstemci & RPC Yöneticisi)
 
-Tüm robotik zeka ve eyleyici kontrolü Pinoo Moto'nun içerisindedir. ESP-01 sadece köprü görevi gördüğünden, yeni bir motor veya sensör eklediğinizde yalnızca Pinoo Moto kodunu güncellemeniz yeterlidir!
+Tüm robotik zeka ve eyleyici kontrolü Pinoo Moto'nun içerisindedir. ESP-01 sadece köprü görevi gördüğünden, yeni bir motor veya sensör eklediğinde yalnızca Pinoo Moto kodunu güncellemen yeterlidir!
 
 !!! danger "Önemli"
 
-    **ÖNEMLİ HATIRLATMA:** Kodu Pinoo Moto kartına USB ile yüklerken **ESP-01 modülünü soketinden geçici olarak çıkarın.** Yükleme tamamlandıktan sonra ESP-01'i tekrar yerine takın.
+    **ÖNEMLİ HATIRLATMA:** Kodu Pinoo Moto kartına USB ile yüklerken **ESP-01 modülünü soketinden geçici olarak çıkar.** Yükleme tamamlandıktan sonra ESP-01'i tekrar yerine tak.
 
 Kod, SDK içindeki `examples/Pinoo_Moto/ThingsBoard_ESP01/PinooMoto_ThingsBoard_Client` örneğiyle birebir aynıdır (Pinoo SDK 1.0.5 ve üzeri). Arduino IDE'de **Dosya > Örnekler > Pinoo > Pinoo\_Moto > ThingsBoard\_ESP01** altından da açabilirsin.
 
@@ -368,11 +368,11 @@ void loop() {
 
 Pinoo Moto'dan gelen verileri canlı olarak izleyebilmek için kontrol paneli (Dashboard) oluşturalım:
 
-1. [iot.pinoo.io](https://iot.pinoo.io) adresinde hesabınıza giriş yapın.
-2. Sol menüden **Gösterge Panelleri (Dashboards)** sekmesine tıklayın.
-3. Sağ üstteki **+** simgesine tıklayıp **Yeni Gösterge Paneli Oluştur**'u seçin.
-4. Başlık kısmına `Pinoo Moto Kontrol Paneli` yazıp **Ekle** butonuna basın.
-5. Oluşturduğunuz paneli açın ve sağ alttaki turuncu renkli **Kalem (Düzenle)** simgesine tıklayın.
+1. [iot.pinoo.io](https://iot.pinoo.io) adresinde hesabına giriş yap.
+2. Sol menüden **Gösterge Panelleri (Dashboards)** sekmesine tıkla.
+3. Sağ üstteki **+** simgesine tıklayıp **Yeni Gösterge Paneli Oluştur**'u seç.
+4. Başlık kısmına `Pinoo Moto Kontrol Paneli` yazıp **Ekle** butonuna bas.
+5. Oluşturduğun paneli aç ve sağ alttaki turuncu renkli **Kalem (Düzenle)** simgesine tıkla.
 
 ***
 
@@ -384,42 +384,42 @@ Pinoo Moto'dan gelen verileri canlı olarak izleyebilmek için kontrol paneli (D
 
 ### Widget 1: Hız Kadranı / Gauge (Anlık Işık Seviyesi)
 
-1. **Yeni Widget Ekle** butonuna tıklayın.
-2. **Koleksiyon Seç:** `Analog gauges` veya `Digital gauges` seçeneğini seçin.
-3. Beğendiğiniz bir kadran modelini tıklayın.
-4. **Veri Kaynağı:** Cihaz -> Cihazınızı seçin -> İstemci/Telemetri Anahtarı: `light`. Birim: `%` (Min: 0, Maks: 100).
-5. **Ekle** butonuna basın.
+1. **Yeni Widget Ekle** butonuna tıkla.
+2. **Koleksiyon Seç:** `Analog gauges` veya `Digital gauges` seçeneğini seç.
+3. Beğendiğin bir kadran modelini tıkla.
+4. **Veri Kaynağı:** Cihaz -> Cihazını seç -> İstemci/Telemetri Anahtarı: `light`. Birim: `%` (Min: 0, Maks: 100).
+5. **Ekle** butonuna bas.
 
 ### Widget 2: Zaman Serisi Çizgi Grafiği (Işık Değişimi Geçmişi)
 
-1. **Yeni Widget Ekle** butonuna tıklayın.
-2. **Koleksiyon Seç:** `Timeseries` -> **Timeseries Line Chart** modelini seçin.
-3. Veri kaynağı olarak cihazınızı ve `light` anahtarını bağlayın.
-4. Son dakikalardaki değişim grafiğini canlı izleyin.
+1. **Yeni Widget Ekle** butonuna tıkla.
+2. **Koleksiyon Seç:** `Timeseries` -> **Timeseries Line Chart** modelini seç.
+3. Veri kaynağı olarak cihazını ve `light` anahtarını bağla.
+4. Son dakikalardaki değişim grafiğini canlı izle.
 
 ### Widget 3: Uzaktan Buzzer Açma/Kapama (Switch Control)
 
-1. **Yeni Widget Ekle** butonuna tıklayın.
-2. **Koleksiyon Seç:** `Control widgets` -> **Switch Control** (Açma/Kapama Anahtarı) seçin.
-3. **Hedef Cihaz:** Pinoo Moto cihazınızı seçin.
+1. **Yeni Widget Ekle** butonuna tıkla.
+2. **Koleksiyon Seç:** `Control widgets` -> **Switch Control** (Açma/Kapama Anahtarı) seç.
+3. **Hedef Cihaz:** Pinoo Moto cihazını seç.
 4. **RPC Ayarları:**
    * **Set value method:** `setBuzzer`
    * **Get value method:** `getBuzzer` (boş bırakma, yoksa widget zaman aşımı gösterir)
-5. **Ekle** butonuna basın.
+5. **Ekle** butonuna bas.
 
 ### Widget 4: Uzaktan Motor Hız Kaydırıcısı (Knob / Slider)
 
-1. **Yeni Widget Ekle** butonuna tıklayın.
-2. **Koleksiyon Seç:** `Control widgets` -> **Knob Control** veya **Slider** seçin.
+1. **Yeni Widget Ekle** butonuna tıkla.
+2. **Koleksiyon Seç:** `Control widgets` -> **Knob Control** veya **Slider** seç.
 3. **RPC Ayarları:**
    * **Set value method:** `setMotor`
    * **Get value method:** `getMotor`
    * **Minimum:** `-255` (Geri tam hız) | **Maksimum:** `255` (İleri tam hız)
-4. Kaydedin. Artık ekrandan motor hızını canlı ayarlayabilirsiniz!
+4. Kaydet. Artık ekrandan motor hızını canlı ayarlayabilirsin!
 
 ### Widget 5 (isteğe bağlı): RPC Debug Terminal
 
-Komutları widget kurmadan denemek için **Control widgets** altından **RPC debug terminal** ekleyebilirsiniz. Hedef cihaz olarak Pinoo Moto'yu seçin ve şu biçimde komut yazın: `<method> <params>`. Örnekler:
+Komutları widget kurmadan denemek için **Control widgets** altından **RPC debug terminal** ekleyebilirsin. Hedef cihaz olarak Pinoo Moto'yu seç ve şu biçimde komut yaz: `<method> <params>`. Örnekler:
 
 ```
 setMotor 120
@@ -427,18 +427,18 @@ getMotor
 resetWifi
 ```
 
-`setMotor params 120` gibi yazarsanız `params` metni parametre olarak gider. Yalnızca method ve değeri yazın.
+`setMotor params 120` gibi yazarsan `params` metni parametre olarak gider. Yalnızca method ve değeri yaz.
 
 ***
 
 ## 5. Canlı Test ve Doğrulama
 
-1. Pinoo Moto kartınıza enerji verin.
-2. ESP-01 modülü birkaç saniye içerisinde Wi-Fi ağınıza ve **iot.pinoo.io** sunucusuna bağlanır (Bağlantı kurulduğunda Pinoo Moto'daki RGB LED kısa bir an yeşil yanıp söner).
-3. Bilgisayar veya telefonunuzdan **Pinoo Moto Kontrol Paneli**'ni açın.
-4. **Işık Seviyesi:** LDR üzerine gölge yaptığınızda kadrandaki ve grafikteki değerin düştüğünü görün.
-5. **Buzzer:** Anahtarı açtığınızda dahili buzzer'ın çaldığını test edin.
-6. **Motor:** Kaydırıcıyı hareket ettirdiğinizde Motor 1 kanalına bağlı DC motorun hızlandığını ve yön değiştirdiğini gözlemleyin.
+1. Pinoo Moto kartına enerji ver.
+2. ESP-01 modülü birkaç saniye içerisinde Wi-Fi ağına ve **iot.pinoo.io** sunucusuna bağlanır (Bağlantı kurulduğunda Pinoo Moto'daki RGB LED kısa bir an yeşil yanıp söner).
+3. Bilgisayar veya telefonundan **Pinoo Moto Kontrol Paneli**'ni aç.
+4. **Işık Seviyesi:** LDR üzerine gölge yaptığında kadrandaki ve grafikteki değerin düştüğünü gör.
+5. **Buzzer:** Anahtarı açtığında dahili buzzer'ın çaldığını test et.
+6. **Motor:** Kaydırıcıyı hareket ettirdiğinde Motor 1 kanalına bağlı DC motorun hızlandığını ve yön değiştirdiğini gözlemle.
 
 ***
 
@@ -446,9 +446,9 @@ resetWifi
 
 | Sorun                                                     | Olası Neden                                                         | Çözüm                                                                                                                      |
 | --------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **Pinoo Moto'ya kod yüklenirken hata veriyor (`stk500`)** | ESP-01 sokette takılıdır.                                           | ESP-01'i soketten çıkarıp kodu yükleyin, ardından geri takın.                                                              |
-| **Pinoo Moto RGB LED turuncu yanıyor**                    | ESP-01 kurulum (AP) modundadır.                                     | Telefonunuzdan `Pinoo_Moto_IoT_XXXX` Wi-Fi ağına bağlanıp Wi-Fi ve Token bilgilerini kaydedin.                             |
-| **iot.pinoo.io üzerinde veri güncellenmiyor**             | Token yanlıştır veya internet bağlantısı kopmuştur.                 | Cihaz token'ını doğrulamak için GPIO0'ı 3 sn basılı tutup veya Seri porttan `SYS:RESET_WIFI` yollayıp portalı tekrar açın. |
-| **ESP-01 Wi-Fi'a bağlanamıyor**                           | 5 GHz ağa bağlanılmaya çalışılıyordur.                              | ESP-01 yalnızca **2.4 GHz** Wi-Fi ağlarını destekler. Modemin 2.4 GHz yayınına bağlanın.                                   |
-| **Telemetri gitmiyor ama Wi-Fi bağlı**                    | Seri port baud hızı uyuşmuyordur.                                   | Her iki kodda da `Serial.begin(9600)` hızının kullanıldığından emin olun.                                                  |
-| **Widget "İstek zaman aşımına uğradı" diyor**             | Widget'ın hedef cihazı yanlıştır ya da **Get value method** boştur. | Widget'ta **Hedef cihaz** olarak Pinoo Moto'yu seçin, **Get value method** alanına `getBuzzer` / `getMotor` yazın.         |
+| **Pinoo Moto'ya kod yüklenirken hata veriyor (`stk500`)** | ESP-01 sokette takılıdır.                                           | ESP-01'i soketten çıkarıp kodu yükle, ardından geri tak.                                                              |
+| **Pinoo Moto RGB LED turuncu yanıyor**                    | ESP-01 kurulum (AP) modundadır.                                     | Telefonundan `Pinoo_Moto_IoT_XXXX` Wi-Fi ağına bağlanıp Wi-Fi ve Token bilgilerini kaydet.                             |
+| **iot.pinoo.io üzerinde veri güncellenmiyor**             | Token yanlıştır veya internet bağlantısı kopmuştur.                 | Cihaz token'ını doğrulamak için GPIO0'ı 3 sn basılı tutup veya Seri porttan `SYS:RESET_WIFI` yollayıp portalı tekrar aç. |
+| **ESP-01 Wi-Fi'a bağlanamıyor**                           | 5 GHz ağa bağlanılmaya çalışılıyordur.                              | ESP-01 yalnızca **2.4 GHz** Wi-Fi ağlarını destekler. Modemin 2.4 GHz yayınına bağlan.                                   |
+| **Telemetri gitmiyor ama Wi-Fi bağlı**                    | Seri port baud hızı uyuşmuyordur.                                   | Her iki kodda da `Serial.begin(9600)` hızının kullanıldığından emin ol.                                                  |
+| **Widget "İstek zaman aşımına uğradı" diyor**             | Widget'ın hedef cihazı yanlıştır ya da **Get value method** boştur. | Widget'ta **Hedef cihaz** olarak Pinoo Moto'yu seç, **Get value method** alanına `getBuzzer` / `getMotor` yaz.         |

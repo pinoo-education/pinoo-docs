@@ -145,20 +145,20 @@ void loop() {
 
 ### iot.pinoo.io Üzerinde Otomasyon Zinciri Kurma
 
-1. iot.pinoo.io'da **Rule Chains** (Kural Zincirleri) sekmesine girin.
-2. Sağ üstteki **+** düğmesinden **Import rule chain** seçeneğini açın.
+1. iot.pinoo.io'da **Rule Chains** (Kural Zincirleri) sekmesine gir.
+2. Sağ üstteki **+** düğmesinden **Import rule chain** seçeneğini aç.
 
     ![](../assets/image.png){ loading=lazy }
 
-3. Kural zinciri dosyasını [bu bağlantıdan](https://drive.google.com/file/d/1OKPF8rEis2X1jbxAbGlE8KG50An15FdP/view?usp=sharing) indirin.
-4. İndirdiğiniz dosyayı açılan pencereye sürükleyip bırakın ve **Import**'a basın.
+3. Kural zinciri dosyasını [bu bağlantıdan](https://drive.google.com/file/d/1OKPF8rEis2X1jbxAbGlE8KG50An15FdP/view?usp=sharing) indir.
+4. İndirdiğin dosyayı açılan pencereye sürükleyip bırak ve **Import**'a bas.
 
     ![](../assets/image-1.png){ width="461" loading=lazy }
 
-5. Otomasyon zinciriniz ekranda görünecek. İsterseniz kendinize göre düzenleyebilirsiniz (örneğin 30 derece sınırını değiştirmek gibi).
-6. Sağ alttaki tik işaretine basarak kaydedin.
+5. Otomasyon zincirin ekranda görünecek. İstersen kendine göre düzenleyebilirsin (örneğin 30 derece sınırını değiştirmek gibi).
+6. Sağ alttaki tik işaretine basarak kaydet.
 
-Son olarak, **Root Rule Chain** üzerinden otomasyon zincirinizi bağlayın ve tekrar kaydedin.
+Son olarak, **Root Rule Chain** üzerinden otomasyon zincirini bağla ve tekrar kaydet.
 
 ***
 

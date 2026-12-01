@@ -113,9 +113,9 @@ Seri Port Ekranı'nı **115200** baud hızında açarsan bağlantı adımların�
 
 ![](../assets/image-54.png){ loading=lazy }
 
-Gelen ekranda oluşturduğunuz cihazı seçin ve “Data key” kısmını “isikSiddeti” olarak değiştirip ekleye basın. Dilerseniz özelleştirme yapabilirsiniz.
+Gelen ekranda oluşturduğun cihazı seç ve “Data key” kısmını “isikSiddeti” olarak değiştirip ekleye bas. Dilersen özelleştirme yapabilirsin.
 
 ![](../assets/image-55.png){ loading=lazy }
 
-Kaydet’e bastığımızda değerleri canlı olarak görüyorsanız işlem tamamdır.
+Kaydet’e bastığımızda değerleri canlı olarak görüyorsan işlem tamamdır.
 

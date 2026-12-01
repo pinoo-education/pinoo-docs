@@ -131,13 +131,13 @@ Authorization: Bearer BURAYA_KOPYALADIĞIN_TOKEN
    → Ardından **Continue**<br>
    → Son olarak **Finish**
 
-🎉 İlk applet’iniz tamamlandı!
+🎉 İlk applet’in tamamlandı!
 
 ***
 
 ### 4. Röleyi Kapatmak İçin İkinci Applet
 
-Yukarıdaki adımları **aynen tekrar edin**, yalnızca şu farkla:
+Yukarıdaki adımları **aynen tekrar et**, yalnızca şu farkla:
 
 #### Scene Name:
 
@@ -160,11 +160,11 @@ Bu komutla röleyi **kapatmış** olursun.
 
 ### 5. Google Home Uygulamasıyla Eşleştir
 
-1. **Google Home** uygulamasını telefonunuza indirin
-2. Google hesabınızla giriş yapın
-3. Ayarlarda **IFTTT bağlama seçeneğini** bulun (Aygıtlar kısmında)
-4. IFTTT hesabınızı Google hesabınıza bağlayın
-5. Sesli komutları test edin
+1. **Google Home** uygulamasını telefonuna indir
+2. Google hesabınla giriş yap
+3. Ayarlarda **IFTTT bağlama seçeneğini** bul (Aygıtlar kısmında)
+4. IFTTT hesabını Google hesabına bağla
+5. Sesli komutları test et
 
 ***
 

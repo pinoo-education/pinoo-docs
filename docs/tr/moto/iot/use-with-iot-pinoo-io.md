@@ -10,7 +10,7 @@ Pinoo Moto'ya kablosuz internet yeteneği kazandırmak için kart üzerindeki ö
 
 Bu yeni mimaride:
 
-* **ESP-01 (Şeffaf Köprü):** Kodun içerisine hiçbir Wi-Fi adı, şifresi veya sunucu token'ı yazılmaz. **SmartProv** kütüphanesi sayesinde modül ilk açılışta bir Wi-Fi erişim noktası (Captive Portal) açar. Telefonunuzdan bağlanıp ev/okul Wi-Fi bilgilerinizi ve `iot.pinoo.io` token'ınızı web arayüzünden kaydedersiniz. ESP-01 sadece **"Al - Ver - Gönder"** görevi görür; Pinoo Moto'dan gelen veriyi doğrudan buluta basar, buluttan gelen uzaktan kontrol (RPC) emirlerini doğrudan Pinoo Moto'ya aktarır.
+* **ESP-01 (Şeffaf Köprü):** Kodun içerisine hiçbir Wi-Fi adı, şifresi veya sunucu token'ı yazılmaz. **SmartProv** kütüphanesi sayesinde modül ilk açılışta bir Wi-Fi erişim noktası (Captive Portal) açar. Telefonundan bağlanıp ev/okul Wi-Fi bilgilerini ve `iot.pinoo.io` token'ını web arayüzünden kaydedersin. ESP-01 sadece **"Al - Ver - Gönder"** görevi görür; Pinoo Moto'dan gelen veriyi doğrudan buluta basar, buluttan gelen uzaktan kontrol (RPC) emirlerini doğrudan Pinoo Moto'ya aktarır.
 * **Pinoo Moto (Beyin & Mantık):** Tüm sensör okuma, motor sürme, eyleyici çalıştırma ve RPC fonksiyon tanımlamaları Pinoo Moto tarafında yapılır.
 
 ***
@@ -60,8 +60,8 @@ ESP-01 modülü üzerinde doğrudan bir USB girişi bulunmaz. Bu nedenle firmwar
 
 Piyasada yaygın bulunan CH340 çipli ESP-01 USB adaptörleri en pratik çözümdür:
 
-1. **Programlama Modu Anahtarı Varsa:** Üzerindeki minik sürgülü anahtarı `PROG` moduna getirin, ESP-01'i takın ve bilgisayarın USB portuna bağlayın.
-2. **Anahtar Yoksa:** ESP-01'in `GPIO0` bacağı ile `GND` bacağı arasına geçici olarak bir jumper veya butonla köprü atın. USB'ye taktığınız anda modül programlama modunda açılacaktır.
+1. **Programlama Modu Anahtarı Varsa:** Üzerindeki minik sürgülü anahtarı `PROG` moduna getir, ESP-01'i tak ve bilgisayarın USB portuna bağla.
+2. **Anahtar Yoksa:** ESP-01'in `GPIO0` bacağı ile `GND` bacağı arasına geçici olarak bir jumper veya butonla köprü at. USB'ye taktığın anda modül programlama modunda açılacaktır.
 
 ### Yöntem 2: USB-TTL (FTDI / CP2102) Çevirici ile
 
@@ -111,7 +111,7 @@ Aynı Kart Yöneticisi'nde `Pinoo ESP8266 Boards` ara ve **Kur**'a bas. SmartPro
 
 Kod, SDK içindeki `examples/Pinoo_Moto/ThingsBoard_ESP01/ESP01_ThingsBoard_Firmware` örneğiyle birebir aynıdır. Arduino IDE'de **Dosya > Örnekler > Pinoo > Pinoo\_Moto > ThingsBoard\_ESP01** altından da açabilirsin.
 
-Aşağıdaki yazılımı ESP-01 modülünüze yükleyin. Kod içerisine **hiçbir Wi-Fi şifresi veya token yazmanıza gerek yoktur!**
+Aşağıdaki yazılımı ESP-01 modülüne yükle. Kod içerisine **hiçbir Wi-Fi şifresi veya token yazmana gerek yoktur!**
 
 ```cpp
 /**
@@ -380,16 +380,16 @@ void loop() {
 
 Firmware yüklendikten sonra cihaz ilk kez çalıştırıldığında kayıtlı bir ağ bulamayacağı için kurulum moduna geçer:
 
-1. Telefon veya bilgisayarınızın Wi-Fi ayarlarını açın.
-2. Listede görünen **`Pinoo_Moto_IoT_XXXX`** ağına bağlanın.
-3. Bağlandığınız anda tarayıcınızda otomatik olarak **SmartProv Kurulum Sayfası** açılacaktır (Açılmazsa tarayıcıdan `192.168.4.1` adresine gidin).
-4. **Wi-Fi Seçimi:** Çevredeki ağlar taranır; ev veya okul ağınızı seçip şifresini girin.
+1. Telefon veya bilgisayarının Wi-Fi ayarlarını aç.
+2. Listede görünen **`Pinoo_Moto_IoT_XXXX`** ağına bağlan.
+3. Bağlandığın anda tarayıcında otomatik olarak **SmartProv Kurulum Sayfası** açılacaktır (Açılmazsa tarayıcıdan `192.168.4.1` adresine git).
+4. **Wi-Fi Seçimi:** Çevredeki ağlar taranır; ev veya okul ağını seçip şifresini gir.
 5. **ThingsBoard Bilgileri:**
-   * **ThingsBoard Cihaz Token:** [iot.pinoo.io](https://iot.pinoo.io) üzerinden aldığınız cihaz erişim belirtecini (Access Token) yapıştırın.
+   * **ThingsBoard Cihaz Token:** [iot.pinoo.io](https://iot.pinoo.io) üzerinden aldığın cihaz erişim belirtecini (Access Token) yapıştır.
    * **ThingsBoard Sunucu Adresi:** Varsayılan olarak `iot.pinoo.io` kalabilir.
    * **ThingsBoard Port:** Standart olarak `1883` kalabilir.
-6. **Kaydet (Save)** butonuna basın.
-7. Modül bilgileri kalıcı hafızaya yazar, yeniden başlar ve doğrudan Wi-Fi ağınıza ve ThingsBoard sunucusuna bağlanır!
+6. **Kaydet (Save)** butonuna bas.
+7. Modül bilgileri kalıcı hafızaya yazar, yeniden başlar ve doğrudan Wi-Fi ağına ve ThingsBoard sunucusuna bağlanır!
 
 !!! warning "Dikkat"
 
@@ -413,6 +413,6 @@ Firmware yüklendikten sonra cihaz ilk kez çalıştırıldığında kayıtlı b
 
     **SERİ PORT ÇAKIŞMASI KURALI:** Pinoo Moto kartının mikrodenetleyicisi (ATmega328P), üzerindeki Type-C USB portu ve ESP-01 soketiyle **aynı D0 (RX) ve D1 (TX) pinlerini** paylaşır.
 
-    * **Pinoo Moto'ya USB kablosuyla bilgisayardan kod yüklerken ESP-01 modülünü soketten GEÇİCİ OLARAK ÇIKARIN.**
-    * Yükleme tamamlandıktan sonra USB kablosu takılı kalsa bile ESP-01'i soketine tekrar takabilirsiniz.
-    * Aksi halde bilgisayarınız karta bağlanamaz ve `avrdude: stk500_recv(): programmer is not responding` hatası alırsınız!
+    * **Pinoo Moto'ya USB kablosuyla bilgisayardan kod yüklerken ESP-01 modülünü soketten GEÇİCİ OLARAK ÇIKAR.**
+    * Yükleme tamamlandıktan sonra USB kablosu takılı kalsa bile ESP-01'i soketine tekrar takabilirsin.
+    * Aksi halde bilgisayarın karta bağlanamaz ve `avrdude: stk500_recv(): programmer is not responding` hatası alırsın!

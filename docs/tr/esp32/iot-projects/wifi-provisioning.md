@@ -46,18 +46,18 @@ ve her şey hazır olduğunda, kartımızla **veri göndermeye başlayacağız.*
 
 ### 1. iot.pinoo.io Üzerinden Cihaz Oluşturma
 
-1. iot.pinoo.io adresine gidin.
-2. Giriş yaptıktan sonra **“Cihazlar”** sekmesine tıklayın.
-3. **Yeni cihaz ekle** butonuna basın.
-4. Cihazınıza bir ad verin. (Örn: “Salon Kartı”)
+1. iot.pinoo.io adresine git.
+2. Giriş yaptıktan sonra **“Cihazlar”** sekmesine tıkla.
+3. **Yeni cihaz ekle** butonuna bas.
+4. Cihazına bir ad ver. (Örn: “Salon Kartı”)
 5. Kaydettikten sonra cihaz listesinde gözükecek.
 
 !!! info "Bilgi"
 
-    Ayrıntılı cihaz oluşturma rehberi için [Cihaz Oluşturma](../../iot/basics/iot-pinoo-io/devices.md) rehberine bakın.
+    Ayrıntılı cihaz oluşturma rehberi için [Cihaz Oluşturma](../../iot/basics/iot-pinoo-io/devices.md) rehberine bak.
 
-Cihazın üzerine tıklayın, açılan sayfada:<br>
-**“Erişim şifresini kopyala”** butonuna basın.<br>
+Cihazın üzerine tıkla, açılan sayfada:<br>
+**“Erişim şifresini kopyala”** butonuna bas.<br>
 (Bu bizim kartın bulutla konuşabilmesi için ihtiyacı olan "şifre"dir.)
 
 ![](../assets/image-56.png){ loading=lazy }
@@ -66,16 +66,16 @@ Cihazın üzerine tıklayın, açılan sayfada:<br>
 
 ### 2. Gösterge Paneli Oluşturma
 
-Gösterge paneli, cihazın gönderdiği verileri göreceğiniz yerdir.
+Gösterge paneli, cihazın gönderdiği verileri göreceğin yerdir.
 
-1. iot.pinoo.io’da **“Gösterge Paneli”** sekmesine gidin.
-2. Yeni bir panel oluşturun (örneğin: “Ev Takibi”).
-3. Panelin içine **gösterge, grafik, gösterim kutusu** gibi bileşenler ekleyebilirsiniz.
-4. Her bileşeni, cihazınızdaki belirli sensör verilerine bağlayabilirsiniz.
+1. iot.pinoo.io’da **“Gösterge Paneli”** sekmesine git.
+2. Yeni bir panel oluştur (örneğin: “Ev Takibi”).
+3. Panelin içine **gösterge, grafik, gösterim kutusu** gibi bileşenler ekleyebilirsin.
+4. Her bileşeni, cihazındaki belirli sensör verilerine bağlayabilirsin.
 
 !!! info "Bilgi"
 
-    Ayrıntılı gösterge paneli oluşturma rehberi için [Gösterge Paneli Oluşturma](../../iot/basics/iot-pinoo-io/dashboards.md) rehberine bakın.
+    Ayrıntılı gösterge paneli oluşturma rehberi için [Gösterge Paneli Oluşturma](../../iot/basics/iot-pinoo-io/dashboards.md) rehberine bak.
 
 ***
 
@@ -83,7 +83,7 @@ Gösterge paneli, cihazın gönderdiği verileri göreceğiniz yerdir.
 
 #### Kütüphane: WiFiManager
 
-> WiFiManager, kartın WiFi yapılandırmasını **telefonla kolayca yapabilmenizi** sağlar.
+> WiFiManager, kartın WiFi yapılandırmasını **telefonla kolayca yapabilmeni** sağlar.
 
 Bu kodun kullandığı **WiFiManager** ve **ThingsBoard** kütüphaneleri **Pinoo ESP32 Boards** paketiyle birlikte gelir. Ayrıca bir şey indirmen ya da kurman gerekmez. Paket kurulu değilse [Arduino IDE kurulumu](../quick-start/install.md) sayfasındaki adımları izle ve kart olarak **Pinoo ESP32**'yi seç.
 
@@ -242,26 +242,26 @@ RPC_Response roleKontrol(const RPC_Data &data) {
 
 ```
 
-### 4. Örnek Kodu Arduino’ya Yapıştırın
+### 4. Örnek Kodu Arduino’ya Yapıştır
 
-1. Yukarıdaki örnek Arduino kodunu alın.
-2. Arduino IDE’ye yapıştırın.
-3. Kodun içinde şu satırı bulun:
+1. Yukarıdaki örnek Arduino kodunu al.
+2. Arduino IDE’ye yapıştır.
+3. Kodun içinde şu satırı bul:
 
 ```cpp
 constexpr char TOKEN[] = "token"; // ThingsBoard erişim anahtarı
 ```
 
-4. Buradaki `"token"` yazan kısmı, iot.pinoo.io’da cihaz ekranından kopyaladığınız erişim anahtarıyla değiştirin.
+4. Buradaki `"token"` yazan kısmı, iot.pinoo.io’da cihaz ekranından kopyaladığın erişim anahtarıyla değiştir.
 
 Kart artık iot.pinoo.io ile iletişim kurmaya hazır!
 
 ***
 
-### 5. Kartı Bilgisayara Takın ve Kodu Yükleyin
+### 5. Kartı Bilgisayara Tak ve Kodu Yükle
 
-* Arduino IDE üzerinden doğru portu seçin
-* Yükle butonuna basın
+* Arduino IDE üzerinden doğru portu seç
+* Yükle butonuna bas
 * Kod başarıyla yüklendiğinde kart bekleme moduna geçecektir
 
 ***
@@ -273,13 +273,13 @@ Kart artık iot.pinoo.io ile iletişim kurmaya hazır!
 #### Aşamalar:
 
 1. Cihaz açıldığında seri monitörde **"WiFi eşleme başlatılıyor..."** yazısı gözükecek.
-2. Telefonunuzdan WiFi listesine bakın.<br>
-   ➤ **“Pinoo...”** ile başlayan bir ağ göreceksiniz.
-3. Bu ağa bağlanın.
-4. Telefon tarayıcınızda otomatik olarak bir arayüz açılacak.<br>
-   (Açılmazsa 192.168.4.1 adresine girin.)
+2. Telefonundan WiFi listesine bak.<br>
+   ➤ **“Pinoo...”** ile başlayan bir ağ göreceksin.
+3. Bu ağa bağlan.
+4. Telefon tarayıcında otomatik olarak bir arayüz açılacak.<br>
+   (Açılmazsa 192.168.4.1 adresine gir.)
 ![](../assets/screenshot-2025-07-03-14-59-33-026-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
-WiFi Yapılandır butonuna basın. Pinoo WiFi ağlarını arayacak. Kendi ağınızı seçin, şifrenizi girin ve Bağlan butonuna basın.
+WiFi Yapılandır butonuna bas. Pinoo WiFi ağlarını arayacak. Kendi ağını seç, şifreni gir ve Bağlan butonuna bas.
 ![](../assets/screenshot-2025-07-03-14-59-55-920-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
 ***
 

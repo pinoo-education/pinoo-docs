@@ -98,7 +98,7 @@ Servo kolu 1 saniye arayla 0°, 90° ve 180° konumlarına gider ve döngü tekr
 
 | Belirti                                            | Olası neden                           | Çözüm                                                  |
 | -------------------------------------------------- | ------------------------------------- | ------------------------------------------------------ |
-| Servo titriyor / yetersiz güç                      | Servo USB'den besleniyor              | Harici gücü (VM1/VM2) bağla                            |
+| Servo titriyor / yetersiz güç                      | Servo USB'den besleniyor              | Harici gücü VM2 girişine bağla (servolar VM2'den beslenir)                            |
 | Servo hiç dönmüyor                                 | Kablo ters ya da yanlış kanala takılı | Kanal numarasını ve kablo yönünü kontrol et            |
 | Derleme hatası E14                                 | `Pinoo_Servo(DOOR1)` yazılmış         | `Pinoo_Servo(8)` gibi kanal numarası kullan            |
 | Aynı kanalı hem servo hem DC/step olarak kullandım | Kanal çakışması                       | [Motor Kanal Haritası](channel-map.md)'na bak |

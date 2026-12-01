@@ -51,7 +51,7 @@ Aşağıdaki kod, Pinoo kartının:
 * Tilt sensöründen gelen sinyali okur
 * Hareket algılandığında bunu **iot.pinoo.io** üzerinden gönderir
 
-**Not:** Kodun en üstündeki üç satıra Wi-Fi adını, Wi-Fi şifresini ve iot.pinoo.io'daki cihazının **TOKEN**'ını yazın. Kod Pinoo SDK'yı kullanır.
+**Not:** Kodun en üstündeki üç satıra Wi-Fi adını, Wi-Fi şifresini ve iot.pinoo.io'daki cihazının **TOKEN**'ını yaz. Kod Pinoo SDK'yı kullanır.
 
 !!! warning "Yüklemeden önce: Huge APP"
     Wi-Fi ve iot.pinoo.io kütüphaneleri büyük olduğu için kod varsayılan alana zor sığar. Arduino IDE'de **Araçlar > Partition Scheme** menüsünden **Huge APP (3MB No OTA/1MB SPIFFS)** seçeneğini seç. Seçmezsen "Sketch too big" hatası alabilirsin.
@@ -134,32 +134,32 @@ void loop() {
 
 ### 3. IFTTT'de Bildirim Kuralı Oluşturma
 
-1. [ifttt.com](https://ifttt.com)'a girin ve oturum açın. Telefonunuza da **IFTTT** uygulamasını kurup aynı hesapla giriş yapın.
-2. **Create** düğmesine basın.
+1. [ifttt.com](https://ifttt.com)'a gir ve oturum aç. Telefonuna da **IFTTT** uygulamasını kurup aynı hesapla giriş yap.
+2. **Create** düğmesine bas.
 
 #### If This: Webhooks
 
-1. **If This**'e tıklayın, arama kutusuna **Webhooks** yazıp seçin.
-2. **Receive a web request** seçeneğini seçin.
-3. **Event Name** kutusuna `hareketVar` yazın ve **Create trigger**'a basın.
+1. **If This**'e tıkla, arama kutusuna **Webhooks** yazıp seç.
+2. **Receive a web request** seçeneğini seç.
+3. **Event Name** kutusuna `hareketVar` yaz ve **Create trigger**'a bas.
 
 #### Then That: Bildirim
 
-1. **Then That**'e tıklayın, arama kutusuna **Notifications** yazıp seçin.
-2. **Send a notification from the IFTTT app** seçeneğini seçin.
-3. Mesaj kutusuna şunu yazın: `Pinoo hareket algıladı!`
-4. **Create action** → **Continue** → **Finish** deyin.
+1. **Then That**'e tıkla, arama kutusuna **Notifications** yazıp seç.
+2. **Send a notification from the IFTTT app** seçeneğini seç.
+3. Mesaj kutusuna şunu yaz: `Pinoo hareket algıladı!`
+4. **Create action** → **Continue** → **Finish** de.
 
 !!! warning "Webhooks için IFTTT Pro gerekir"
     IFTTT, Webhooks servisini yalnız Pro üyelikte açıyor. Bu yüzden bu projede bir IFTTT Pro hesabı gerekir.
 
 !!! note "SMS ne olacak?"
-    IFTTT'nin SMS servisi yalnız ABD ve Kanada'daki numaralarda çalışır. Türkiye'de bildirim, e-posta (**Email**) ya da **Telegram** servisini kullanın.
+    IFTTT'nin SMS servisi yalnız ABD ve Kanada'daki numaralarda çalışır. Türkiye'de bildirim, e-posta (**Email**) ya da **Telegram** servisini kullan.
 
-#### IFTTT anahtarınızı alın
+#### IFTTT anahtarını al
 
-1. [ifttt.com/maker_webhooks](https://ifttt.com/maker_webhooks) sayfasını açın ve sağ üstteki **Documentation**'a tıklayın.
-2. Sayfanın başında **Your key is:** yazan yerdeki anahtarı kopyalayın. Bir sonraki adımda bu anahtarı kullanacağız.
+1. [ifttt.com/maker_webhooks](https://ifttt.com/maker_webhooks) sayfasını aç ve sağ üstteki **Documentation**'a tıkla.
+2. Sayfanın başında **Your key is:** yazan yerdeki anahtarı kopyala. Bir sonraki adımda bu anahtarı kullanacağız.
 
 ***
 
@@ -167,37 +167,37 @@ void loop() {
 
 Kart, hareket olduğunda iot.pinoo.io'ya `hareketVar: true` verisini gönderir. Şimdi iot.pinoo.io'ya şunu öğreteceğiz: "Bu veri gelince IFTTT'yi çağır."
 
-1. iot.pinoo.io'da **Rule Chains** (Kural Zincirleri) sekmesine girip **Root Rule Chain**'i açın.
-2. Soldaki listeden bir **script** (filter) düğümünü ekrana sürükleyin. Adını `Hareket var mı?` koyun ve içine şunu yazın:
+1. iot.pinoo.io'da **Rule Chains** (Kural Zincirleri) sekmesine girip **Root Rule Chain**'i aç.
+2. Soldaki listeden bir **script** (filter) düğümünü ekrana sürükle. Adını `Hareket var mı?` koy ve içine şunu yaz:
 
     ```javascript
     return msg.hareketVar == true;
     ```
 
-3. **Message Type Switch** düğümünden bu yeni düğüme bir ok çekin ve bağlantı türü olarak **Post telemetry**'yi seçin.
-4. Soldaki listeden bir **rest api call** (external) düğümünü sürükleyin ve şöyle doldurun:
+3. **Message Type Switch** düğümünden bu yeni düğüme bir ok çekin ve bağlantı türü olarak **Post telemetry**'yi seç.
+4. Soldaki listeden bir **rest api call** (external) düğümünü sürükle ve şöyle doldur:
     * **Endpoint URL pattern**: `https://maker.ifttt.com/trigger/hareketVar/with/key/IFTTT_ANAHTARINIZ`
     * **Request method**: `POST`
-5. `Hareket var mı?` düğümünden bu düğüme bir ok çekin ve bağlantı türü olarak **True**'yu seçin.
-6. Sağ alttaki tik işaretine basarak zinciri kaydedin.
+5. `Hareket var mı?` düğümünden bu düğüme bir ok çekin ve bağlantı türü olarak **True**'yu seç.
+6. Sağ alttaki tik işaretine basarak zinciri kaydet.
 
-Artık kart her hareket algıladığında iot.pinoo.io, IFTTT'deki `hareketVar` olayını tetikler. IFTTT de telefonunuza bildirimi gönderir.
+Artık kart her hareket algıladığında iot.pinoo.io, IFTTT'deki `hareketVar` olayını tetikler. IFTTT de telefonuna bildirimi gönderir.
 
 ***
 
 ### 5. Test Edelim
 
-1. Kodu kartınıza yükleyin.
-2. Tilt sensörünü hafifçe sallayın ya da eğin.
-3. Seri Port Ekranı'nda `Hareket durumu gönderildi: Var` yazısını görün.
-4. Birkaç saniye içinde telefonunuza **Pinoo hareket algıladı!** bildirimi gelir. 📩
+1. Kodu kartına yükle.
+2. Tilt sensörünü hafifçe salla ya da eğ.
+3. Seri Port Ekranı'nda `Hareket durumu gönderildi: Var` yazısını gör.
+4. Birkaç saniye içinde telefonuna **Pinoo hareket algıladı!** bildirimi gelir. 📩
 
 ***
 
 ### Güvenlik ve İpuçları
 
-* Tilt sensörünü düzgün bağladığınızdan emin olun (GND yanlış bağlanırsa çalışmaz)
-* Bildirim gelmiyorsa telefonda IFTTT uygulamasının bildirim izni açık mı, kontrol edin
-* IFTTT'de applet'in **Activity** kısmından tetiklenip tetiklenmediğini görebilirsiniz
-* IFTTT anahtarınızı kimseyle paylaşmayın
+* Tilt sensörünü düzgün bağladığından emin ol (GND yanlış bağlanırsa çalışmaz)
+* Bildirim gelmiyorsa telefonda IFTTT uygulamasının bildirim izni açık mı, kontrol et
+* IFTTT'de applet'in **Activity** kısmından tetiklenip tetiklenmediğini görebilirsin
+* IFTTT anahtarını kimseyle paylaşma
 
