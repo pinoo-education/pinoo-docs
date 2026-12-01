@@ -22,7 +22,7 @@ Ce capteur mesure à quelle distance se trouve un objet. Il le fait avec des ond
 
 ### Où le brancher ?
 
-Le capteur de distance à ultrasons se branche sur les **ports violet-vert 3 et 8** de la Pinoo Pi. Le code de cette page suppose que le capteur est branché sur le **port 8** (le port qui a deux broches de signal). La distance mesurée s'affiche dans le **Moniteur série**.
+Le capteur de distance à ultrasons se branche sur les **ports violet-vert 3 et 8** de la Pinoo Pi. Le code de cette page suppose que le capteur est branché sur le **port 3** : trig est la **broche 3**, la deuxième broche du port 3, et echo est `PORT_3A` (broche 2). La distance mesurée s'affiche sur l'écran LCD branché sur le **port 8**.
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Carte Pinoo Pi
@@ -32,6 +32,10 @@ Carte Pinoo Pi
 ```cpp
 //Pinoo Studio
 
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd_I2C(0x27, 16, 2);
  float getDistance(int trig, int echo)
  {
      digitalWrite(trig, LOW);
@@ -45,14 +49,23 @@ Carte Pinoo Pi
 float mesafe;
 
 void setup() {
-	Serial.begin(115200);
-	pinMode(PORT_8A, OUTPUT);  // trig : port 8
-	pinMode(PORT_8B, INPUT);   // echo : port 8
+	Wire.setSDA(PORT_8B);  // LCD sur le port 8 : redirige la ligne I2C vers le port 8
+	Wire.setSCL(PORT_8A);
+	lcd_I2C.init();
+	lcd_I2C.backlight();
+	pinMode(3, OUTPUT);        // trig : 2e broche du port 3 (broche 3)
+	pinMode(PORT_3A, INPUT);   // echo : port 3 (PORT_3A = broche 2)
+
+
+	lcd_I2C.clear();
 }
 
 void loop() {
-	mesafe = getDistance(PORT_8A, PORT_8B);
-	Serial.println((String("Distance: ") + String(mesafe)));
+
+
+	mesafe = getDistance(3, PORT_3A);
+	lcd_I2C.setCursor(0, 0);
+	lcd_I2C.print((String("Distance: ") + String(mesafe)));
 	delay(0.3 * 1000);
 
 	_loop();

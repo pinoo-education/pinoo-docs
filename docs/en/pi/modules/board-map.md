@@ -27,3 +27,6 @@ Looking at the map before you start a project makes things easier. It lowers the
     If a module doesn't work, first check whether it's plugged into the right port.
 
 ![](../assets/pinoo-pi-sema.png){ loading=lazy }
+
+!!! note "The two pins of Port 3"
+    Port 3 is purple-green, so it has two signal pins: **pin 2** (`PORT_3A`) and **pin 3**. Pinoo Studio 3.4 uses both (for example 3 for trig and 2 for echo with the distance sensor). The board's Arduino definition file (`pins_arduino.h`) currently only defines `PORT_3A`; for the second pin, write `3` directly in the code.

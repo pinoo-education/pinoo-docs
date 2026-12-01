@@ -22,7 +22,7 @@ Bu sensör bir nesnenin ne kadar uzakta olduğunu ölçer. Bunu ses dalgalarıyl
 
 ### Nereye takılır?
 
-Ultrasonik mesafe sensörü, Pinoo Pi üzerindeki **3 ve 8 numaralı mor-yeşil kapılara** takılır. Bu sayfadaki kod sensörün **Kapı 8**'e takıldığını varsayar (iki sinyal pini olan kapı). Ölçülen mesafe **Seri Monitör**'de görünür.
+Ultrasonik mesafe sensörü, Pinoo Pi üzerindeki **3 ve 8 numaralı mor-yeşil kapılara** takılır. Bu sayfadaki kod sensörün **Kapı 3**'e takıldığını varsayar: trig Kapı 3'ün ikinci pini olan **pin 3**, echo `PORT_3A` (pin 2). Ölçülen mesafe **Kapı 8**'e takılan LCD ekranda görünür.
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi Kartı
@@ -32,6 +32,10 @@ Pinoo Pi Kartı
 ```cpp
 //Pinoo Studio
 
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd_I2C(0x27, 16, 2);
  float getDistance(int trig, int echo)
  {
      digitalWrite(trig, LOW);
@@ -45,14 +49,23 @@ Pinoo Pi Kartı
 float mesafe;
 
 void setup() {
-	Serial.begin(115200);
-	pinMode(PORT_8A, OUTPUT);  // trig: Kapı 8
-	pinMode(PORT_8B, INPUT);   // echo: Kapı 8
+	Wire.setSDA(PORT_8B);  // LCD Kapı 8'de: I2C hattını Kapı 8'e yönlendir
+	Wire.setSCL(PORT_8A);
+	lcd_I2C.init();
+	lcd_I2C.backlight();
+	pinMode(3, OUTPUT);        // trig: Kapı 3'ün 2. pini (pin 3)
+	pinMode(PORT_3A, INPUT);   // echo: Kapı 3 (PORT_3A = pin 2)
+
+
+	lcd_I2C.clear();
 }
 
 void loop() {
-	mesafe = getDistance(PORT_8A, PORT_8B);
-	Serial.println((String("Mesafe: ") + String(mesafe)));
+
+
+	mesafe = getDistance(3, PORT_3A);
+	lcd_I2C.setCursor(0, 0);
+	lcd_I2C.print((String("Mesafe: ") + String(mesafe)));
 	delay(0.3 * 1000);
 
 	_loop();

@@ -32,6 +32,7 @@ Pinoo Pi board
 ```cpp
 //Pinoo Studio
 
+#include <Wire.h>
 #include <LiquidCrystal_I2C.h> 
 #include "DHT.h"
 

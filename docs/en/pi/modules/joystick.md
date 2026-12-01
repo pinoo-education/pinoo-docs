@@ -38,6 +38,7 @@ You can control direction by reading the X and Y axis values of the joystick.
 ```cpp
 //Pinoo Studio
 
+#include <Wire.h>
 #include <LiquidCrystal_I2C.h> 
 
 LiquidCrystal_I2C lcd_I2C(0x27, 16, 2); 

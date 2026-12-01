@@ -28,3 +28,5 @@ Bir projeye başlamadan önce şemaya bakman işini kolaylaştırır. Böylece y
 
 ![](../assets/pinoo-pi-sema.png){ loading=lazy }
 
+!!! note "Kapı 3'ün iki pini"
+    Kapı 3 mor-yeşildir, yani iki sinyal pini vardır: **pin 2** (`PORT_3A`) ve **pin 3**. Pinoo Studio 3.4 iki pini de kullanır (örneğin mesafe sensöründe trig için 3, echo için 2). Kartın Arduino tanım dosyasında (`pins_arduino.h`) şimdilik yalnız `PORT_3A` tanımlı; ikinci pin için kodda doğrudan `3` yazılır.
