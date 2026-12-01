@@ -1,97 +1,402 @@
 {
-  "1. Kartını Tanı": ["1. Meet Your Board", "1. Découvre ta carte"],
-  "2. Bloklarla İlk Kod": ["2. First Code with Blocks", "2. Premier code avec des blocs"],
-  "3. Bloklarla İlk Modül": ["3. First Module with Blocks", "3. Premier module avec des blocs"],
-  "4. Arduino IDE'yi Kur": ["4. Install Arduino IDE", "4. Installer l'Arduino IDE"],
-  "5. Kartı Bilgisayara Bağla": ["5. Connect the Board", "5. Brancher la carte"],
-  "6. İlk Metin Kodun": ["6. Your First Text Code", "6. Ton premier code texte"],
-  "7. Metin Kodla Modül": ["7. A Module with Text Code", "7. Un module en code texte"],
-  "Akıllı Bitki": ["Smart Plant", "Plante intelligente"],
-  "Alarm": ["Alarm", "Alarme"],
-  "Ana Sayfa": ["Home", "Accueil"],
-  "Arduino IDE": ["Arduino IDE", "Arduino IDE"],
-  "Başlarken": ["Getting Started", "Pour commencer"],
-  "Bluetooth": ["Bluetooth", "Bluetooth"],
-  "Bluetooth Kumandalı 4x4 Araba": ["Bluetooth-Controlled 4x4 Car", "Voiture 4x4 pilotée en Bluetooth"],
-  "Buton Modülü": ["Button Module", "Module bouton"],
-  "Buton ile Veri Gönder": ["Send Data with a Button", "Envoyer des données avec un bouton"],
-  "Buzzer Modülü": ["Buzzer Module", "Module buzzer"],
-  "Cihaz": ["Device", "Appareil"],
-  "DC Girişi": ["DC Input", "Entrée DC"],
-  "DC Motor": ["DC Motor", "Moteur DC"],
-  "Dahili Bileşenlerin Kullanımı": ["Using the Built-in Components", "Utiliser les composants intégrés"],
-  "Dahili Buzzer": ["Built-in Buzzer", "Buzzer intégré"],
-  "Dahili IR (Kızılötesi) Alıcı": ["Built-in IR (Infrared) Receiver", "Récepteur IR (infrarouge) intégré"],
-  "Dahili RGB LED": ["Built-in RGB LED", "LED RVB intégrée"],
-  "ESP-NOW ile Haberleşme": ["Communicating with ESP-NOW", "Communiquer avec ESP-NOW"],
-  "Eğim & Darbe Sensörü": ["Tilt & Shock Sensor", "Capteur d'inclinaison et de choc"],
-  "Eşyaları Akıllı Yapalım": ["Make Things Smart", "Rendre les objets intelligents"],
-  "Geliştirme Ortamı Hazırlıkları": ["Setting Up the Development Environment", "Préparer l'environnement de développement"],
-  "Google Asistan ile Kontrol": ["Control with Google Assistant", "Contrôle avec Google Assistant"],
-  "Gösterge Paneli": ["Dashboard", "Tableau de bord"],
-  "Hareket Sensörü": ["Motion Sensor", "Capteur de mouvement"],
-  "Hoş Geldin": ["Welcome", "Bienvenue"],
-  "Hızlı Başlangıç": ["Quick Start", "Démarrage rapide"],
-  "IFTTT ile Gece Lambası": ["Night Light with IFTTT", "Veilleuse avec IFTTT"],
-  "IoT (Nesnelerin İnterneti) Nedir?": ["What Is IoT (Internet of Things)?", "Qu'est-ce que l'IoT (Internet des objets) ?"],
-  "IoT Aktivasyonu": ["IoT Activation", "Activation IoT"],
-  "IoT Nedir?": ["What Is IoT?", "Qu'est-ce que l'IoT ?"],
-  "IoT Pinoo": ["IoT Pinoo", "IoT Pinoo"],
-  "IoT Projeleri": ["IoT Projects", "Projets IoT"],
-  "Işık Seviyesi": ["Light Level", "Niveau de lumière"],
-  "Işık Şiddeti Sensörü": ["Light Sensor", "Capteur de lumière"],
-  "Joystick": ["Joystick", "Joystick"],
-  "Karma Proje": ["Combined Project", "Projet combiné"],
-  "Kod Nasıl Yüklenir?": ["How to Upload Code", "Comment téléverser du code ?"],
-  "LCD Ekran": ["LCD Screen", "Écran LCD"],
-  "LED Modülü": ["LED Module", "Module LED"],
-  "Mesafe": ["Distance", "Distance"],
-  "Modüllerin Kullanımı": ["Using the Modules", "Utiliser les modules"],
-  "Motor Kanal Haritası": ["Motor Channel Map", "Carte des canaux moteur"],
-  "Motorların Kullanımı": ["Using the Motors", "Utiliser les moteurs"],
-  "Nedir?": ["Basics", "Les bases"],
-  "Pinoo Boards Kütüphanesi": ["Pinoo Boards Library", "Bibliothèque Pinoo Boards"],
-  "Pinoo ESP32": ["Pinoo ESP32", "Pinoo ESP32"],
-  "Pinoo ESP32 Kart Şeması": ["Pinoo ESP32 Board Map", "Plan de la carte Pinoo ESP32"],
-  "Pinoo ESP32 Kartı Nedir?": ["What Is the Pinoo ESP32 Board?", "Qu'est-ce que la carte Pinoo ESP32 ?"],
-  "Pinoo Moto": ["Pinoo Moto", "Pinoo Moto"],
-  "Pinoo Moto Kart Şeması": ["Pinoo Moto Board Map", "Plan de la carte Pinoo Moto"],
-  "Pinoo Moto Nedir?": ["What Is Pinoo Moto?", "Qu'est-ce que Pinoo Moto ?"],
-  "Pinoo Moto ve IoT İlişkisi": ["Pinoo Moto and IoT", "Pinoo Moto et l'IoT"],
-  "Pinoo OS Nasıl Kurulur?": ["How to Install Pinoo OS", "Comment installer Pinoo OS ?"],
-  "Pinoo OS Nedir?": ["What Is Pinoo OS?", "Qu'est-ce que Pinoo OS ?"],
-  "Pinoo Pi": ["Pinoo Pi", "Pinoo Pi"],
-  "Pinoo Pi Kart Şeması": ["Pinoo Pi Board Map", "Plan de la carte Pinoo Pi"],
-  "Pinoo Pi Nedir?": ["What Is Pinoo Pi?", "Qu'est-ce que Pinoo Pi ?"],
-  "Pinoo Pi ve IoT İlişkisi": ["Pinoo Pi and IoT", "Pinoo Pi et l'IoT"],
-  "Pinoo Studio Nedir?": ["What Is Pinoo Studio?", "Qu'est-ce que Pinoo Studio ?"],
-  "Pinoo Web Sitesi": ["Pinoo Website", "Site web Pinoo"],
-  "Pinoo Welcome Nedir?": ["What Is Pinoo Welcome?", "Qu'est-ce que Pinoo Welcome ?"],
-  "Pinoo Yazılım Merkezi Nedir?": ["What Is the Pinoo Software Center?", "Qu'est-ce que le Centre logiciel Pinoo ?"],
-  "Potansiyometre": ["Potentiometer", "Potentiomètre"],
-  "RGB Led": ["RGB LED", "LED RVB"],
-  "Raspberry Pi Imager Nedir?": ["What Is Raspberry Pi Imager?", "Qu'est-ce que Raspberry Pi Imager ?"],
-  "Raspberry Pi Nedir?": ["What Is a Raspberry Pi?", "Qu'est-ce qu'un Raspberry Pi ?"],
-  "Raspberry Pi OS Nedir?": ["What Is Raspberry Pi OS?", "Qu'est-ce que Raspberry Pi OS ?"],
-  "Rule Chain": ["Rule Chain", "Chaîne de règles"],
-  "Röle": ["Relay", "Relais"],
-  "Servo": ["Servo", "Servo"],
-  "Sorun Giderme": ["Troubleshooting", "Dépannage"],
-  "Step Motor": ["Stepper Motor", "Moteur pas à pas"],
-  "Su Seviye Sensörü": ["Water Level Sensor", "Capteur de niveau d'eau"],
-  "Su Seviyesi": ["Water Level", "Niveau d'eau"],
-  "Sıcaklık ve Nem": ["Temperature and Humidity", "Température et humidité"],
-  "Sıcaklık-Nem Sensörü": ["Temperature-Humidity Sensor", "Capteur de température et d'humidité"],
-  "Sıcaklığa Göre Otomasyon": ["Temperature-Based Automation", "Automatisation selon la température"],
-  "Telefona Mesaj Gönder": ["Send a Notification to Your Phone", "Envoyer une notification au téléphone"],
-  "Toprak Nem Sensörü": ["Soil Moisture Sensor", "Capteur d'humidité du sol"],
-  "Toprak Nemi": ["Soil Moisture", "Humidité du sol"],
-  "Ultrasonik Mesafe Sensörü": ["Ultrasonic Distance Sensor", "Capteur de distance à ultrasons"],
-  "Veriyi iot.pinoo.io'da Göster": ["Show Data on iot.pinoo.io", "Afficher les données sur iot.pinoo.io"],
-  "Wi-Fi Bağlantısı (Provisioning)": ["Wi-Fi Setup (Provisioning)", "Connexion Wi-Fi (provisioning)"],
-  "iot.pinoo.io": ["iot.pinoo.io", "iot.pinoo.io"],
-  "iot.pinoo.io Nedir?": ["What Is iot.pinoo.io?", "Qu'est-ce que iot.pinoo.io ?"],
-  "iot.pinoo.io ile Kullanım": ["Using It with iot.pinoo.io", "Utilisation avec iot.pinoo.io"],
-  "Çizgi İzleme Sensörü": ["Line Tracking Sensor", "Capteur de suivi de ligne"],
-  "Örnek Projeler": ["Example Projects", "Exemples de projets"]
+  "1. Kartını Tanı": [
+    "1. Meet Your Board",
+    "1. Découvre ta carte"
+  ],
+  "2. Bloklarla İlk Kod": [
+    "2. First Code with Blocks",
+    "2. Premier code avec des blocs"
+  ],
+  "3. Bloklarla İlk Modül": [
+    "3. First Module with Blocks",
+    "3. Premier module avec des blocs"
+  ],
+  "4. Arduino IDE'yi Kur": [
+    "4. Install Arduino IDE",
+    "4. Installer l'Arduino IDE"
+  ],
+  "5. Kartı Bilgisayara Bağla": [
+    "5. Connect the Board",
+    "5. Brancher la carte"
+  ],
+  "6. İlk Metin Kodun": [
+    "6. Your First Text Code",
+    "6. Ton premier code texte"
+  ],
+  "7. Metin Kodla Modül": [
+    "7. A Module with Text Code",
+    "7. Un module en code texte"
+  ],
+  "Akıllı Bitki": [
+    "Smart Plant",
+    "Plante intelligente"
+  ],
+  "Alarm": [
+    "Alarm",
+    "Alarme"
+  ],
+  "Ana Sayfa": [
+    "Home",
+    "Accueil"
+  ],
+  "Arduino IDE": [
+    "Arduino IDE",
+    "Arduino IDE"
+  ],
+  "Başlarken": [
+    "Getting Started",
+    "Pour commencer"
+  ],
+  "Bluetooth": [
+    "Bluetooth",
+    "Bluetooth"
+  ],
+  "Bluetooth Kumandalı 4x4 Araba": [
+    "Bluetooth-Controlled 4x4 Car",
+    "Voiture 4x4 pilotée en Bluetooth"
+  ],
+  "Buton Modülü": [
+    "Button Module",
+    "Module bouton"
+  ],
+  "Buton ile Veri Gönder": [
+    "Send Data with a Button",
+    "Envoyer des données avec un bouton"
+  ],
+  "Buzzer Modülü": [
+    "Buzzer Module",
+    "Module buzzer"
+  ],
+  "Cihaz": [
+    "Device",
+    "Appareil"
+  ],
+  "DC Girişi": [
+    "DC Input",
+    "Entrée DC"
+  ],
+  "DC Motor": [
+    "DC Motor",
+    "Moteur DC"
+  ],
+  "Dahili Bileşenlerin Kullanımı": [
+    "Using the Built-in Components",
+    "Utiliser les composants intégrés"
+  ],
+  "Dahili Buzzer": [
+    "Built-in Buzzer",
+    "Buzzer intégré"
+  ],
+  "Dahili IR (Kızılötesi) Alıcı": [
+    "Built-in IR (Infrared) Receiver",
+    "Récepteur IR (infrarouge) intégré"
+  ],
+  "Dahili RGB LED": [
+    "Built-in RGB LED",
+    "LED RVB intégrée"
+  ],
+  "ESP-NOW ile Haberleşme": [
+    "Communicating with ESP-NOW",
+    "Communiquer avec ESP-NOW"
+  ],
+  "Eğim & Darbe Sensörü": [
+    "Tilt & Shock Sensor",
+    "Capteur d'inclinaison et de choc"
+  ],
+  "Eşyaları Akıllı Yapalım": [
+    "Make Things Smart",
+    "Rendre les objets intelligents"
+  ],
+  "Geliştirme Ortamı Hazırlıkları": [
+    "Setting Up the Development Environment",
+    "Préparer l'environnement de développement"
+  ],
+  "Google Asistan ile Kontrol": [
+    "Control with Google Assistant",
+    "Contrôle avec Google Assistant"
+  ],
+  "Gösterge Paneli": [
+    "Dashboard",
+    "Tableau de bord"
+  ],
+  "Hareket Sensörü": [
+    "Motion Sensor",
+    "Capteur de mouvement"
+  ],
+  "Hoş Geldin": [
+    "Welcome",
+    "Bienvenue"
+  ],
+  "Hızlı Başlangıç": [
+    "Quick Start",
+    "Démarrage rapide"
+  ],
+  "IFTTT ile Gece Lambası": [
+    "Night Light with IFTTT",
+    "Veilleuse avec IFTTT"
+  ],
+  "IoT (Nesnelerin İnterneti) Nedir?": [
+    "What Is IoT (Internet of Things)?",
+    "Qu'est-ce que l'IoT (Internet des objets) ?"
+  ],
+  "IoT Aktivasyonu": [
+    "IoT Activation",
+    "Activation IoT"
+  ],
+  "IoT Nedir?": [
+    "What Is IoT?",
+    "Qu'est-ce que l'IoT ?"
+  ],
+  "IoT Pinoo": [
+    "IoT Pinoo",
+    "IoT Pinoo"
+  ],
+  "IoT Projeleri": [
+    "IoT Projects",
+    "Projets IoT"
+  ],
+  "Işık Seviyesi": [
+    "Light Level",
+    "Niveau de lumière"
+  ],
+  "Işık Şiddeti Sensörü": [
+    "Light Sensor",
+    "Capteur de lumière"
+  ],
+  "Joystick": [
+    "Joystick",
+    "Joystick"
+  ],
+  "Karma Proje": [
+    "Combined Project",
+    "Projet combiné"
+  ],
+  "Kod Nasıl Yüklenir?": [
+    "How to Upload Code",
+    "Comment téléverser du code ?"
+  ],
+  "LCD Ekran": [
+    "LCD Screen",
+    "Écran LCD"
+  ],
+  "LED Modülü": [
+    "LED Module",
+    "Module LED"
+  ],
+  "Mesafe": [
+    "Distance",
+    "Distance"
+  ],
+  "Modüllerin Kullanımı": [
+    "Using the Modules",
+    "Utiliser les modules"
+  ],
+  "Motor Kanal Haritası": [
+    "Motor Channel Map",
+    "Carte des canaux moteur"
+  ],
+  "Motorların Kullanımı": [
+    "Using the Motors",
+    "Utiliser les moteurs"
+  ],
+  "Nedir?": [
+    "Basics",
+    "Les bases"
+  ],
+  "Pinoo Boards Kütüphanesi": [
+    "Pinoo Boards Library",
+    "Bibliothèque Pinoo Boards"
+  ],
+  "Pinoo ESP32": [
+    "Pinoo ESP32",
+    "Pinoo ESP32"
+  ],
+  "Pinoo ESP32 Kart Şeması": [
+    "Pinoo ESP32 Board Map",
+    "Plan de la carte Pinoo ESP32"
+  ],
+  "Pinoo ESP32 Kartı Nedir?": [
+    "What Is the Pinoo ESP32 Board?",
+    "Qu'est-ce que la carte Pinoo ESP32 ?"
+  ],
+  "Pinoo Moto": [
+    "Pinoo Moto",
+    "Pinoo Moto"
+  ],
+  "Pinoo Moto Kart Şeması": [
+    "Pinoo Moto Board Map",
+    "Plan de la carte Pinoo Moto"
+  ],
+  "Pinoo Moto Nedir?": [
+    "What Is Pinoo Moto?",
+    "Qu'est-ce que Pinoo Moto ?"
+  ],
+  "Pinoo Moto ve IoT İlişkisi": [
+    "Pinoo Moto and IoT",
+    "Pinoo Moto et l'IoT"
+  ],
+  "Pinoo OS Nasıl Kurulur?": [
+    "How to Install Pinoo OS",
+    "Comment installer Pinoo OS ?"
+  ],
+  "Pinoo OS Nedir?": [
+    "What Is Pinoo OS?",
+    "Qu'est-ce que Pinoo OS ?"
+  ],
+  "Pinoo Pi": [
+    "Pinoo Pi",
+    "Pinoo Pi"
+  ],
+  "Pinoo Pi Kart Şeması": [
+    "Pinoo Pi Board Map",
+    "Plan de la carte Pinoo Pi"
+  ],
+  "Pinoo Pi Nedir?": [
+    "What Is Pinoo Pi?",
+    "Qu'est-ce que Pinoo Pi ?"
+  ],
+  "Pinoo Pi ve IoT İlişkisi": [
+    "Pinoo Pi and IoT",
+    "Pinoo Pi et l'IoT"
+  ],
+  "Pinoo Studio Nedir?": [
+    "What Is Pinoo Studio?",
+    "Qu'est-ce que Pinoo Studio ?"
+  ],
+  "Pinoo Web Sitesi": [
+    "Pinoo Website",
+    "Site web Pinoo"
+  ],
+  "Pinoo Welcome Nedir?": [
+    "What Is Pinoo Welcome?",
+    "Qu'est-ce que Pinoo Welcome ?"
+  ],
+  "Pinoo Yazılım Merkezi Nedir?": [
+    "What Is the Pinoo Software Center?",
+    "Qu'est-ce que le Centre logiciel Pinoo ?"
+  ],
+  "Potansiyometre": [
+    "Potentiometer",
+    "Potentiomètre"
+  ],
+  "RGB Led": [
+    "RGB LED",
+    "LED RVB"
+  ],
+  "Raspberry Pi Imager Nedir?": [
+    "What Is Raspberry Pi Imager?",
+    "Qu'est-ce que Raspberry Pi Imager ?"
+  ],
+  "Raspberry Pi Nedir?": [
+    "What Is a Raspberry Pi?",
+    "Qu'est-ce qu'un Raspberry Pi ?"
+  ],
+  "Raspberry Pi OS Nedir?": [
+    "What Is Raspberry Pi OS?",
+    "Qu'est-ce que Raspberry Pi OS ?"
+  ],
+  "Rule Chain": [
+    "Rule Chain",
+    "Chaîne de règles"
+  ],
+  "Röle": [
+    "Relay",
+    "Relais"
+  ],
+  "Servo": [
+    "Servo",
+    "Servo"
+  ],
+  "Sorun Giderme": [
+    "Troubleshooting",
+    "Dépannage"
+  ],
+  "Step Motor": [
+    "Stepper Motor",
+    "Moteur pas à pas"
+  ],
+  "Su Seviye Sensörü": [
+    "Water Level Sensor",
+    "Capteur de niveau d'eau"
+  ],
+  "Su Seviyesi": [
+    "Water Level",
+    "Niveau d'eau"
+  ],
+  "Sıcaklık ve Nem": [
+    "Temperature and Humidity",
+    "Température et humidité"
+  ],
+  "Sıcaklık-Nem Sensörü": [
+    "Temperature-Humidity Sensor",
+    "Capteur de température et d'humidité"
+  ],
+  "Sıcaklığa Göre Otomasyon": [
+    "Temperature-Based Automation",
+    "Automatisation selon la température"
+  ],
+  "Telefona Mesaj Gönder": [
+    "Send a Notification to Your Phone",
+    "Envoyer une notification au téléphone"
+  ],
+  "Toprak Nem Sensörü": [
+    "Soil Moisture Sensor",
+    "Capteur d'humidité du sol"
+  ],
+  "Toprak Nemi": [
+    "Soil Moisture",
+    "Humidité du sol"
+  ],
+  "Ultrasonik Mesafe Sensörü": [
+    "Ultrasonic Distance Sensor",
+    "Capteur de distance à ultrasons"
+  ],
+  "Veriyi iot.pinoo.io'da Göster": [
+    "Show Data on iot.pinoo.io",
+    "Afficher les données sur iot.pinoo.io"
+  ],
+  "Wi-Fi Bağlantısı (Provisioning)": [
+    "Wi-Fi Setup (Provisioning)",
+    "Connexion Wi-Fi (provisioning)"
+  ],
+  "iot.pinoo.io": [
+    "iot.pinoo.io",
+    "iot.pinoo.io"
+  ],
+  "iot.pinoo.io Nedir?": [
+    "What Is iot.pinoo.io?",
+    "Qu'est-ce que iot.pinoo.io ?"
+  ],
+  "iot.pinoo.io ile Kullanım": [
+    "Using It with iot.pinoo.io",
+    "Utilisation avec iot.pinoo.io"
+  ],
+  "Çizgi İzleme Sensörü": [
+    "Line Tracking Sensor",
+    "Capteur de suivi de ligne"
+  ],
+  "Örnek Projeler": [
+    "Example Projects",
+    "Exemples de projets"
+  ],
+  "2. Arduino IDE'yi Kur": [
+    "2. Install Arduino IDE",
+    "2. Installer l'Arduino IDE"
+  ],
+  "3. Kartı Bilgisayara Bağla": [
+    "3. Connect the Board",
+    "3. Brancher la carte"
+  ],
+  "4. İlk Kodun": [
+    "4. Your First Code",
+    "4. Ton premier code"
+  ],
+  "5. İlk Modülün": [
+    "5. Your First Module",
+    "5. Ton premier module"
+  ],
+  "6. İlk Motorun": [
+    "6. Your First Motor",
+    "6. Ton premier moteur"
+  ]
 }

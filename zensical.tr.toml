@@ -16,6 +16,7 @@ extra_css = ["stylesheets/pinoo.css"]
 nav = [
   { "Ana Sayfa" = "index.md" },
   { "Pinoo Moto" = [
+    { "Hızlı Başlangıç" = [{ "Başlarken" = "moto/quick-start/index.md" }, { "1. Kartını Tanı" = "moto/quick-start/meet-the-board.md" }, { "2. Arduino IDE'yi Kur" = "moto/quick-start/install.md" }, { "3. Kartı Bilgisayara Bağla" = "moto/quick-start/connect.md" }, { "4. İlk Kodun" = "moto/quick-start/first-code.md" }, { "5. İlk Modülün" = "moto/quick-start/first-module.md" }, { "6. İlk Motorun" = "moto/quick-start/first-motor.md" }] },
     { "Hoş Geldin" = "moto/index.md" },
     { "Nedir?" = [{ "Pinoo Moto Nedir?" = "moto/basics/what-is-pinoo-moto.md" }, { "Pinoo Moto Kart Şeması" = "moto/basics/board-map.md" }, { "Arduino IDE" = "moto/basics/arduino-ide.md" }, { "Pinoo Boards Kütüphanesi" = "moto/basics/pinoo-boards-library.md" }] },
     { "Motorların Kullanımı" = ["moto/motors/index.md", { "Motor Kanal Haritası" = "moto/motors/channel-map.md" }, { "DC Motor" = "moto/motors/dc-motor.md" }, { "Step Motor" = "moto/motors/stepper-motor.md" }, { "Servo" = "moto/motors/servo.md" }] },

@@ -16,6 +16,7 @@ extra_css = ["stylesheets/pinoo.css"]
 nav = [
   { "Accueil" = "index.md" },
   { "Pinoo Moto" = [
+    { "Démarrage rapide" = [{ "Pour commencer" = "moto/quick-start/index.md" }, { "1. Découvre ta carte" = "moto/quick-start/meet-the-board.md" }, { "2. Installer l'Arduino IDE" = "moto/quick-start/install.md" }, { "3. Brancher la carte" = "moto/quick-start/connect.md" }, { "4. Ton premier code" = "moto/quick-start/first-code.md" }, { "5. Ton premier module" = "moto/quick-start/first-module.md" }, { "6. Ton premier moteur" = "moto/quick-start/first-motor.md" }] },
     { "Bienvenue" = "moto/index.md" },
     { "Les bases" = [{ "Qu'est-ce que Pinoo Moto ?" = "moto/basics/what-is-pinoo-moto.md" }, { "Plan de la carte Pinoo Moto" = "moto/basics/board-map.md" }, { "Arduino IDE" = "moto/basics/arduino-ide.md" }, { "Bibliothèque Pinoo Boards" = "moto/basics/pinoo-boards-library.md" }] },
     { "Utiliser les moteurs" = ["moto/motors/index.md", { "Carte des canaux moteur" = "moto/motors/channel-map.md" }, { "Moteur DC" = "moto/motors/dc-motor.md" }, { "Moteur pas à pas" = "moto/motors/stepper-motor.md" }, { "Servo" = "moto/motors/servo.md" }] },
