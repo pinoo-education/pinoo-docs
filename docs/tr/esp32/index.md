@@ -40,7 +40,7 @@ Arduino IDE'nin Pinoo ESP32 kartını tanıması için iki kart paketi gerekir: 
 4. Arama çubuğuna `esp32` yaz ve **esp32 by Espressif Systems** paketini kur.
 5. Arama çubuğuna `Pinoo` yaz ve **Pinoo ESP32 Boards** paketini kur.
 
-* [2. Programları Kur (adım adım, resimli)](quick-start/install.md)
+* [4. Arduino IDE'yi Kur (adım adım, resimli)](quick-start/install.md)
 
 ### USB Sürücüsünü Yükleme
 
@@ -50,7 +50,7 @@ Kartının bilgisayar tarafından tanınması ve kod yüklenebilmesi için ESP32
 2. Bilgisayarın kartı otomatik tanımıyorsa [CP210x](https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers){ target="_blank" } ya da [CH340](https://www.wch-ic.com/downloads/CH341SER_ZIP.html){ target="_blank" } sürücüsünü indirip kur.
 3. Kurulum bitince Arduino IDE'de **Araçlar > Port** menüsünde kartının bağlı olduğu portu (örneğin `COM3` ya da `/dev/ttyUSB0`) görebilmen gerekir.
 
-* [3. Kartı Bilgisayara Bağla](quick-start/connect.md)
+* [5. Kartı Bilgisayara Bağla](quick-start/connect.md)
 
 ### Test Kodunu Karta Yükleme
 

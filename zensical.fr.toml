@@ -1,0 +1,121 @@
+# Pinoo Dokümanları — FR derleme (tools/diller.py ile üretildi, elle düzenleme)
+# Yerel önizleme: python tools/diller.py && zensical serve -f zensical.fr.toml
+# Derleme:        python tools/diller.py && zensical build -f zensical.fr.toml   (çıktı: site/fr)
+
+[project]
+site_name = "Documentation Pinoo"
+site_description = "Documentation de Pinoo Moto, Pinoo ESP32, Pinoo Pi et IoT Pinoo"
+site_url = "https://pinoo-education.github.io/pinoo-docs/fr/"
+docs_dir = "build/fr"
+site_dir = "site/fr"
+repo_url = "https://github.com/pinoo-education/pinoo-docs"
+edit_uri = "edit/main/docs/fr/"
+copyright = "© 2026 Pinoo Robotics"
+extra_css = ["stylesheets/pinoo.css"]
+
+nav = [
+  { "Accueil" = "index.md" },
+  { "Pinoo Moto" = [
+    { "Bienvenue" = "moto/index.md" },
+    { "Les bases" = [{ "Qu'est-ce que Pinoo Moto ?" = "moto/basics/what-is-pinoo-moto.md" }, { "Plan de la carte Pinoo Moto" = "moto/basics/board-map.md" }, { "Arduino IDE" = "moto/basics/arduino-ide.md" }, { "Bibliothèque Pinoo Boards" = "moto/basics/pinoo-boards-library.md" }] },
+    { "Utiliser les moteurs" = ["moto/motors/index.md", { "Carte des canaux moteur" = "moto/motors/channel-map.md" }, { "Moteur DC" = "moto/motors/dc-motor.md" }, { "Moteur pas à pas" = "moto/motors/stepper-motor.md" }, { "Servo" = "moto/motors/servo.md" }] },
+    { "Utiliser les composants intégrés" = [{ "Buzzer intégré" = "moto/onboard/buzzer.md" }, { "LED RVB" = "moto/onboard/rgb-led.md" }, { "Bluetooth" = "moto/onboard/bluetooth.md" }] },
+    { "Utiliser les modules" = [{ "Module LED" = "moto/modules/led.md" }, { "Module buzzer" = "moto/modules/buzzer.md" }, { "Capteur de suivi de ligne" = "moto/modules/line-tracker.md" }, { "Module bouton" = "moto/modules/button.md" }, { "Capteur de mouvement" = "moto/modules/motion-sensor.md" }, { "Capteur d'inclinaison et de choc" = "moto/modules/tilt-sensor.md" }, { "Écran LCD" = "moto/modules/lcd.md" }, { "Capteur de température et d'humidité" = "moto/modules/temperature-humidity-sensor.md" }, { "Capteur d'humidité du sol" = "moto/modules/soil-moisture-sensor.md" }, { "Capteur de niveau d'eau" = "moto/modules/water-level-sensor.md" }, { "Capteur de distance à ultrasons" = "moto/modules/distance-sensor.md" }, { "Potentiomètre" = "moto/modules/potentiometer.md" }, { "Capteur de lumière" = "moto/modules/light-sensor.md" }, { "Joystick" = "moto/modules/joystick.md" }] },
+    { "Pinoo Moto et l'IoT" = [{ "Qu'est-ce que l'IoT ?" = "moto/iot/what-is-iot.md" }, { "Qu'est-ce que iot.pinoo.io ?" = "moto/iot/what-is-iot-pinoo-io.md" }, { "Utilisation avec iot.pinoo.io" = "moto/iot/use-with-iot-pinoo-io.md" }, { "Afficher les données sur iot.pinoo.io" = "moto/iot/show-data-on-iot-pinoo-io.md" }] },
+    { "Dépannage" = "moto/troubleshooting.md" },
+    { "Exemples de projets" = [{ "Voiture 4x4 pilotée en Bluetooth" = "moto/projects/bluetooth-4x4-car.md" }] }
+  ] },
+  { "Pinoo ESP32" = [
+    { "Démarrage rapide" = [{ "Pour commencer" = "esp32/quick-start/index.md" }, { "1. Découvre ta carte" = "esp32/quick-start/meet-the-board.md" }, { "2. Premier code avec des blocs" = "esp32/quick-start/blocks.md" }, { "3. Premier module avec des blocs" = "esp32/quick-start/blocks-module.md" }, { "4. Installer l'Arduino IDE" = "esp32/quick-start/install.md" }, { "5. Brancher la carte" = "esp32/quick-start/connect.md" }, { "6. Ton premier code texte" = "esp32/quick-start/first-code.md" }, { "7. Un module en code texte" = "esp32/quick-start/first-module.md" }] },
+    { "Bienvenue" = "esp32/index.md" },
+    { "Les bases" = [{ "Qu'est-ce que la carte Pinoo ESP32 ?" = "esp32/basics/what-is-pinoo-esp32.md" }, { "Plan de la carte Pinoo ESP32" = "esp32/basics/board-map.md" }, { "Préparer l'environnement de développement" = "esp32/basics/setup.md" }, { "Comment téléverser du code ?" = "esp32/basics/upload-code.md" }] },
+    { "Utiliser les modules" = [{ "Module LED" = "esp32/modules/led.md" }, { "Module buzzer" = "esp32/modules/buzzer.md" }, { "Module bouton" = "esp32/modules/button.md" }, { "Capteur de mouvement" = "esp32/modules/motion-sensor.md" }, { "Capteur d'inclinaison et de choc" = "esp32/modules/tilt-sensor.md" }, { "Capteur de température et d'humidité" = "esp32/modules/temperature-humidity-sensor.md" }, { "Capteur de distance à ultrasons" = "esp32/modules/distance-sensor.md" }, { "Capteur de lumière" = "esp32/modules/light-sensor.md" }, { "Potentiomètre" = "esp32/modules/potentiometer.md" }, { "Capteur d'humidité du sol" = "esp32/modules/soil-moisture-sensor.md" }, { "Capteur de niveau d'eau" = "esp32/modules/water-level-sensor.md" }, { "Joystick" = "esp32/modules/joystick.md" }, { "Capteur de suivi de ligne" = "esp32/modules/line-tracker.md" }, { "Écran LCD" = "esp32/modules/lcd.md" }] },
+    { "Projets IoT" = [{ "Connexion Wi-Fi (provisioning)" = "esp32/iot-projects/wifi-provisioning.md" }, { "Envoyer des données avec un bouton" = "esp32/iot-projects/button-iot.md" }, { "Niveau de lumière" = "esp32/iot-projects/light-sensor-iot.md" }, { "Température et humidité" = "esp32/iot-projects/temperature-humidity-iot.md" }, { "Niveau d'eau" = "esp32/iot-projects/water-level-iot.md" }, { "Humidité du sol" = "esp32/iot-projects/soil-moisture-iot.md" }, { "Distance" = "esp32/iot-projects/distance-sensor-iot.md" }, { "Veilleuse avec IFTTT" = "esp32/iot-projects/ifttt-light-at-dusk.md" }, { "Communiquer avec ESP-NOW" = "esp32/iot-projects/esp-now.md" }, { "Rendre les objets intelligents" = "esp32/iot-projects/smart-objects.md" }, { "Contrôle avec Google Assistant" = "esp32/iot-projects/google-assistant.md" }, { "Automatisation selon la température" = "esp32/iot-projects/automation.md" }, { "Envoyer une notification au téléphone" = "esp32/iot-projects/phone-notifications.md" }, { "Projet combiné" = "esp32/iot-projects/mixed-project.md" }, { "Plante intelligente" = "esp32/iot-projects/smart-plant.md" }] }
+  ] },
+  { "Pinoo Pi" = [
+    { "Bienvenue" = "pi/index.md" },
+    { "Les bases" = [{ "Qu'est-ce que Pinoo Pi ?" = "pi/basics/what-is-pinoo-pi.md" }, { "Qu'est-ce qu'un Raspberry Pi ?" = "pi/basics/what-is-raspberry-pi.md" }, { "Qu'est-ce que Pinoo Studio ?" = "pi/basics/pinoo-studio.md" }, { "Qu'est-ce que Raspberry Pi OS ?" = "pi/basics/raspberry-pi-os.md" }, { "Qu'est-ce que Pinoo OS ?" = "pi/basics/pinoo-os.md" }, { "Qu'est-ce que Raspberry Pi Imager ?" = "pi/basics/raspberry-pi-imager.md" }, { "Comment installer Pinoo OS ?" = "pi/basics/install-pinoo-os.md" }, { "Qu'est-ce que le Centre logiciel Pinoo ?" = "pi/basics/pinoo-software-center.md" }, { "Qu'est-ce que Pinoo Welcome ?" = "pi/basics/pinoo-welcome.md" }, { "Arduino IDE" = "pi/basics/arduino-ide.md" }] },
+    { "Utiliser les composants intégrés" = [{ "LED RVB intégrée" = "pi/onboard/rgb-led.md" }, { "Buzzer intégré" = "pi/onboard/buzzer.md" }, { "Récepteur IR (infrarouge) intégré" = "pi/onboard/ir-receiver.md" }, { "Moteur DC" = "pi/onboard/dc-motor.md" }, { "Moteur pas à pas" = "pi/onboard/stepper-motor.md" }, { "Entrée DC" = "pi/onboard/dc-input.md" }] },
+    { "Utiliser les modules" = [{ "Plan de la carte Pinoo Pi" = "pi/modules/board-map.md" }, { "Module LED" = "pi/modules/led.md" }, { "Module buzzer" = "pi/modules/buzzer.md" }, { "Module bouton" = "pi/modules/button.md" }, { "Capteur de mouvement" = "pi/modules/motion-sensor.md" }, { "Capteur d'inclinaison et de choc" = "pi/modules/tilt-sensor.md" }, { "Relais" = "pi/modules/relay.md" }, { "Écran LCD" = "pi/modules/lcd.md" }, { "Capteur de température et d'humidité" = "pi/modules/temperature-humidity-sensor.md" }, { "Capteur d'humidité du sol" = "pi/modules/soil-moisture-sensor.md" }, { "Capteur de niveau d'eau" = "pi/modules/water-level-sensor.md" }, { "Capteur de distance à ultrasons" = "pi/modules/distance-sensor.md" }, { "Potentiomètre" = "pi/modules/potentiometer.md" }, { "Capteur de lumière" = "pi/modules/light-sensor.md" }, { "Joystick" = "pi/modules/joystick.md" }] },
+    { "Pinoo Pi et l'IoT" = [{ "Qu'est-ce que l'IoT (Internet des objets) ?" = "pi/iot/what-is-iot.md" }, { "Qu'est-ce que iot.pinoo.io ?" = "pi/iot/what-is-iot-pinoo-io.md" }, { "Activation IoT" = "pi/iot/iot-activation.md" }, { "Utilisation avec iot.pinoo.io" = "pi/iot/use-with-iot-pinoo-io.md" }, { "Afficher les données sur iot.pinoo.io" = "pi/iot/show-data-on-iot-pinoo-io.md" }] }
+  ] },
+  { "IoT Pinoo" = [
+    { "Bienvenue" = "iot/index.md" },
+    { "Les bases" = [{ "Qu'est-ce que l'IoT ?" = "iot/basics/what-is-iot.md" }, { "Qu'est-ce que iot.pinoo.io ?" = ["iot/basics/iot-pinoo-io/index.md", { "Tableau de bord" = "iot/basics/iot-pinoo-io/dashboards.md" }, { "Chaîne de règles" = "iot/basics/iot-pinoo-io/rule-chains.md" }, { "Alarme" = "iot/basics/iot-pinoo-io/alarms.md" }, { "Appareil" = "iot/basics/iot-pinoo-io/devices.md" }] }] }
+  ] },
+  { "Site web Pinoo" = "https://pinoo.io" },
+  { "iot.pinoo.io" = "https://iot.pinoo.io" },
+]
+
+[project.theme]
+language = "fr"
+logo = "assets/images/pinoo-logo.png"
+favicon = "assets/images/pinoo-logo.png"
+features = [
+  "content.action.edit",
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "Passer au mode sombre"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/sun"
+toggle.name = "Passer au mode clair"
+
+# Dil seçicisi
+[[project.extra.alternate]]
+name = "Türkçe"
+link = "/pinoo-docs/tr/"
+lang = "tr"
+[[project.extra.alternate]]
+name = "English"
+link = "/pinoo-docs/en/"
+lang = "en"
+[[project.extra.alternate]]
+name = "Français"
+link = "/pinoo-docs/fr/"
+lang = "fr"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.blocks.caption = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.mark = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
+
+[project.plugins.glightbox]
+auto_caption = true

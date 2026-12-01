@@ -1,6 +1,6 @@
 """Aktarım sonrası kontrol: kırık görsel ve bağlantılar, GitBook kalıntıları.
 
-Kullanım (depo kökünden):  python tools/kontrol.py
+Kullanım (depo kökünden):  python tools/kontrol.py [tr|en|fr]
 """
 import pathlib
 import re
@@ -8,7 +8,9 @@ import sys
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DOCS = ROOT / "docs" / "tr"
+# Dil verilirse (en, fr) tools/diller.py ile hazırlanan build/<dil> klasörü taranır.
+import sys
+DOCS = ROOT / "build" / sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != "tr" else ROOT / "docs" / "tr"
 
 problems = []
 pages = sorted(DOCS.rglob("*.md"))

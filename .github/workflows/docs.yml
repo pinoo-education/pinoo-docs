@@ -24,6 +24,8 @@ jobs:
         with:
           python-version: 3.x
       - run: pip install zensical==0.1.4
+      # EN ve FR derleme klasörlerini ve ayarlarını hazırla (tools/diller.py)
+      - run: python tools/diller.py
       # Her dil ayrı derlenir: site/tr, site/en, site/fr
       - name: Build languages
         run: |
