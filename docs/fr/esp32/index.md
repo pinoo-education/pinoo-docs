@@ -22,7 +22,7 @@ Pour programmer la carte Pinoo ESP32 avec du code texte, tu dois installer le lo
 2. Télécharge la dernière version stable pour ton système d'exploitation (Windows, macOS, Linux).
 3. Lance le fichier d'installation téléchargé et suis les instructions à l'écran.
 
-* [Préparer l'environnement de développement](basics/setup.md)
+* [4. Installer l'Arduino IDE](quick-start/install.md)
 
 ### Installer les paquets de cartes ESP32 et Pinoo
 
@@ -64,7 +64,7 @@ Pour vérifier que tout fonctionne, téléversons un code de test simple qui fai
 
     Avant de téléverser, vérifie que **Outils > Carte > Pinoo ESP32 Boards > Pinoo ESP32** est bien sélectionnée. Si tu choisis une autre carte comme « ESP32 Dev Module », le code ne compilera pas et tu auras l'erreur `Pinoo.h: No such file or directory`, car la bibliothèque Pinoo n'est visible que lorsqu'une carte Pinoo est sélectionnée.
 
-* [Comment téléverser du code ?](basics/upload-code.md)
+* [6. Ton premier code texte](quick-start/first-code.md)
 
 ### Découvrir ce que tu peux faire
 

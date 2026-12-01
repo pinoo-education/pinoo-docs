@@ -22,7 +22,7 @@ Pinoo ESP32 kartını metin tabanlı kodlayabilmek için bilgisayarına Arduino 
 2. İşletim sistemine (Windows, macOS, Linux) uygun en güncel kararlı sürümü indir.
 3. İndirdiğin kurulum dosyasını çalıştır, ekrandaki yönergeleri takip ederek kurulumu tamamla.
 
-* [Geliştirme Ortamı Hazırlıkları](basics/setup.md)
+* [4. Arduino IDE'yi Kur](quick-start/install.md)
 
 ### ESP32 ve Pinoo Kart Paketlerini Yükleme
 
@@ -64,7 +64,7 @@ Her şeyin doğru çalıştığından emin olmak için kartın üzerindeki dahil
 
     Kodu yüklemeden önce **Araçlar > Kart > Pinoo ESP32 Boards > Pinoo ESP32** seçili olduğundan emin ol. "ESP32 Dev Module" gibi başka bir kart seçersen kod derlenmez ve `Pinoo.h: No such file or directory` hatası alırsın, çünkü Pinoo kütüphanesi yalnızca Pinoo kartları seçiliyken görünür.
 
-* [Kod Nasıl Yüklenir?](basics/upload-code.md)
+* [6. İlk Metin Kodun](quick-start/first-code.md)
 
 ### Neler yapabileceğine bakma
 

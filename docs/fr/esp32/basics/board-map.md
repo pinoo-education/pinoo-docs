@@ -104,7 +104,7 @@ Comme le moteur pas à pas utilise les deux sorties moteur à courant continu en
 
 ## 6. Vérifie que tu as choisi la bonne carte
 
-Avant de téléverser le code dans l'Arduino IDE, **Outils > Carte > Pinoo ESP32 Boards > Pinoo ESP32** (**Tools > Board > Pinoo ESP32 Boards > Pinoo ESP32**) doit être sélectionné. Pour l'installation, regarde la page [Préparer l'environnement de développement](setup.md).
+Avant de téléverser le code dans l'Arduino IDE, **Outils > Carte > Pinoo ESP32 Boards > Pinoo ESP32** (**Tools > Board > Pinoo ESP32 Boards > Pinoo ESP32**) doit être sélectionné. Pour l'installation, regarde la page [4. Installer l'Arduino IDE](../quick-start/install.md).
 
 ***
 

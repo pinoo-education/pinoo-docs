@@ -22,7 +22,7 @@ To program the Pinoo ESP32 board with text code, you need to install the Arduino
 2. Download the latest stable version for your operating system (Windows, macOS, Linux).
 3. Run the installer you downloaded and follow the on-screen instructions to finish.
 
-* [Setting Up the Development Environment](basics/setup.md)
+* [4. Install Arduino IDE](quick-start/install.md)
 
 ### Installing the ESP32 and Pinoo Board Packages
 
@@ -64,7 +64,7 @@ To make sure everything works, let's upload a simple test code that runs the bui
 
     Before uploading, make sure **Tools > Board > Pinoo ESP32 Boards > Pinoo ESP32** is selected. If you choose another board such as "ESP32 Dev Module", the code will not compile and you will get the error `Pinoo.h: No such file or directory`, because the Pinoo library is only visible when a Pinoo board is selected.
 
-* [How to Upload Code](basics/upload-code.md)
+* [6. Your First Text Code](quick-start/first-code.md)
 
 ### See what you can do
 

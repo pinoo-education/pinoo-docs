@@ -104,7 +104,7 @@ Because the stepper motor uses both DC motor outputs together, they can't be use
 
 ## 6. Make Sure You Chose the Right Board
 
-Before uploading code in Arduino IDE, **Tools > Board > Pinoo ESP32 Boards > Pinoo ESP32** must be selected. For the setup, see the [Preparing the Development Environment](setup.md) page.
+Before uploading code in Arduino IDE, **Tools > Board > Pinoo ESP32 Boards > Pinoo ESP32** must be selected. For the setup, see the [4. Install Arduino IDE](../quick-start/install.md) page.
 
 ***
 

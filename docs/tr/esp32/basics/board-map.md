@@ -104,7 +104,7 @@ Step motor iki DC motor çıkışını birlikte kullandığı için ikisi aynı 
 
 ## 6. Doğru Kartı Seçtiğinden Emin Ol
 
-Arduino IDE'de kodu yüklemeden önce **Araçlar > Kart > Pinoo ESP32 Boards > Pinoo ESP32** seçili olmalıdır. Kurulum için [Geliştirme Ortamı Hazırlıkları](setup.md) sayfasına bak.
+Arduino IDE'de kodu yüklemeden önce **Araçlar > Kart > Pinoo ESP32 Boards > Pinoo ESP32** seçili olmalıdır. Kurulum için [4. Arduino IDE'yi Kur](../quick-start/install.md) sayfasına bak.
 
 ***
 
