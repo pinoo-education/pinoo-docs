@@ -27,6 +27,8 @@ Plug the screen into the Raspberry Pi's HDMI port, and the keyboard and mouse in
 
 Plug the **9V–12V DC** adapter into Pinoo Pi's **DC power input**. For details, see the [What Is the DC Input? How Do You Use It?](../onboard/dc-input.md) page.
 
+This adapter **also powers the Raspberry Pi 5**, so you don't need a separate USB-C power cable for the Raspberry Pi.
+
 ### First start
 
 The Raspberry Pi turns on and Pinoo OS loads. On the first start, it asks you for a few settings (language, time, Wi-Fi). Follow the steps on the screen.

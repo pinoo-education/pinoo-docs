@@ -27,6 +27,8 @@ Branche l'écran sur la prise HDMI du Raspberry Pi, et le clavier et la souris s
 
 Branche l'adaptateur **9V–12V DC** sur l'**entrée d'alimentation DC** de la Pinoo Pi. Pour plus de détails, regarde la page [Entrée DC](../onboard/dc-input.md).
 
+Cet adaptateur **alimente aussi la Raspberry Pi 5** : pas besoin de brancher un câble d'alimentation USB-C séparé sur la Raspberry Pi.
+
 ### Premier démarrage
 
 Le Raspberry Pi s'allume et Pinoo OS se charge. Au premier démarrage, quelques réglages te sont demandés (langue, heure, Wi-Fi). Suis les étapes à l'écran.

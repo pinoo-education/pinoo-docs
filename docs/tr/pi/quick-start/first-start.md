@@ -27,6 +27,8 @@ Ekranı Raspberry Pi'nin HDMI girişine, klavyeyi ve fareyi USB girişlerine tak
 
 **9V–12V DC** adaptörü Pinoo Pi'nin **DC güç girişine** tak. Ayrıntılar için [DC Girişi](../onboard/dc-input.md) sayfasına bak.
 
+Bu adaptör **Raspberry Pi 5'i de besler**; Raspberry Pi'ye ayrıca USB-C güç kablosu takmana gerek yok.
+
 ### İlk açılış
 
 Raspberry Pi açılır ve Pinoo OS yüklenir. İlk açılışta senden birkaç ayar istenir (dil, saat, Wi-Fi). Ekrandaki adımları izle.
