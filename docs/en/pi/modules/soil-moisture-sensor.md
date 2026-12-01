@@ -1,0 +1,71 @@
+---
+icon: material/sprout
+---
+
+# What Is the Soil Moisture Sensor? How Do You Use It?
+
+### What is the soil moisture sensor?
+
+The soil moisture sensor measures whether the soil is wet or dry. It's very useful in plant and greenhouse projects.
+
+### What does it do?
+
+* Tells you when it's time to water
+* Keeps an eye on the soil
+* Lets you build smart plant projects
+
+### Words you might mix up
+
+* **Moisture** — The amount of water.
+* **Analog value** — The value changes little by little. It isn't just on or off.
+
+### Where does it plug in?
+
+The soil moisture sensor plugs into the **red ports 1 and 2** on the Pinoo Pi.
+![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
+/// caption
+Pinoo Pi board
+///
+!!! info "Info"
+
+    Red ports are for analog modules. This sensor gives a measured value, so it works as analog.
+
+### Arduino IDE code
+
+```cpp
+//Pinoo Studio
+
+#include <LiquidCrystal_I2C.h> 
+
+LiquidCrystal_I2C lcd_I2C(0x27, 16, 2); 
+
+float nem;
+
+void setup() {
+	lcd_I2C.init(); 
+	lcd_I2C.backlight(); 
+	pinMode(26, INPUT);
+	
+	
+	lcd_I2C.clear(); 
+}
+
+void loop() {
+	
+	
+	nem = analogRead(26);
+	lcd_I2C.setCursor(0, 0); 
+	lcd_I2C.print((String("Moisture: ") + String(nem))); 
+	delay(0.3 * 1000);
+	
+	_loop(); 
+	 delay(20);
+}
+
+void _delay(float seconds){  
+   long endTime = millis() + seconds * 1000;  
+   while(millis() < endTime)_loop();  
+} 
+void _loop(){ 
+} 
+```

@@ -1,0 +1,69 @@
+---
+icon: material/knob
+---
+
+# What Is the Potentiometer? How Do You Use It?
+
+### What is the potentiometer?
+
+The potentiometer is a knob whose value changes as you turn it.
+
+It's handy when you want to make something a little, medium or a lot.
+
+### What does it do?
+
+* Adjusts brightness
+* Changes the volume
+* Helps control motor speed
+
+### Words you might mix up
+
+* **Resistance** — A property that affects how electricity flows.
+* **Analog value** — A value that can change smoothly.
+
+### Where does it plug in?
+
+The potentiometer plugs into the **red ports 1 and 2** on the Pinoo Pi.
+![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
+/// caption
+Pinoo Pi board
+///
+### Arduino IDE code
+
+```cpp
+//Pinoo Studio
+
+#include <LiquidCrystal_I2C.h> 
+
+LiquidCrystal_I2C lcd_I2C(0x27, 16, 2); 
+
+float potansiyometre;
+
+void setup() {
+	lcd_I2C.init(); 
+	lcd_I2C.backlight(); 
+	pinMode(26, INPUT);
+	
+	
+	lcd_I2C.clear(); 
+}
+
+void loop() {
+	
+	
+	potansiyometre = analogRead(26);
+	lcd_I2C.setCursor(0, 0); 
+	lcd_I2C.print((String("Potentiometer: ") + String(potansiyometre))); 
+	delay(0.3 * 1000);
+	
+	_loop(); 
+	 delay(20);
+}
+
+void _delay(float seconds){  
+   long endTime = millis() + seconds * 1000;  
+   while(millis() < endTime)_loop();  
+} 
+void _loop(){ 
+} 
+```
