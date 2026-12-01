@@ -8,6 +8,13 @@ La façon la plus simple de coder, ce sont les **blocs**. Tu fais glisser des bl
 
 Dans cette étape, nous allons faire clignoter les deux lumières de la carte comme une **voiture de police**. :police_car:
 
+<figure class="pinoo-video-dosya" markdown="0">
+  <video controls preload="metadata" poster="../assets/video/studio-ilk-kod.jpg">
+    <source src="../assets/video/studio-ilk-kod.mp4" type="video/mp4">
+  </video>
+  <figcaption>La vidéo de cette étape</figcaption>
+</figure>
+
 ## Où allons-nous empiler les blocs ?
 
 Tu as deux possibilités. Les blocs sont les mêmes dans les deux :

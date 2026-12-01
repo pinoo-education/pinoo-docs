@@ -151,3 +151,8 @@
 .blok-sensor { background: #e6661c; }
 .blok .deger { display: inline-block; background: #fff; color: #333; border-radius: 999px; padding: 0 0.45rem; margin: 0 0.15rem; font-weight: 600; }
 .blok .deger.koyu { background: rgba(0,0,0,.18); color: #fff; }
+
+/* Doküman içine konan video dosyaları (Hızlı Başlangıç) */
+.pinoo-video-dosya { max-width: 720px; margin: 1.2rem 0; }
+.pinoo-video-dosya video { display: block; width: 100%; height: auto; border-radius: 8px; background: #000; }
+.pinoo-video-dosya figcaption { margin-top: .4rem; font-size: .75rem; color: var(--md-default-fg-color--light); }

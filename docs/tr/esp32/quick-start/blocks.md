@@ -8,6 +8,13 @@ Kod yazmanın en kolay yolu **bloklar**. Yapboz parçalarını birleştirir gibi
 
 Bu adımda kartının iki ışığını **polis arabası** gibi yakıp söndüreceğiz. :police_car:
 
+<figure class="pinoo-video-dosya" markdown="0">
+  <video controls preload="metadata" poster="../assets/video/studio-ilk-kod.jpg">
+    <source src="../assets/video/studio-ilk-kod.mp4" type="video/mp4">
+  </video>
+  <figcaption>Bu adımın videosu</figcaption>
+</figure>
+
 ## Blokları nerede dizeceğiz?
 
 İki seçeneğin var. İkisinde de aynı bloklarla çalışırsın:

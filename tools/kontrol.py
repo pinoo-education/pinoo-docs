@@ -20,7 +20,7 @@ for page in pages:
     body = re.sub(r"(?ms)^([ \t]*)(```|~~~).*?^\1\2[ \t]*$", "", text)   # kod bloklarını atla
     body = re.sub(r"`[^`\n]+`", "", body)
     for pat, name in [(r"\{%", "GitBook etiketi"), (r"\.gitbook/", ".gitbook yolu"),
-                      (r"gitbook\.io", "GitBook adresi"), (r"<figure", "figure etiketi"),
+                      (r"gitbook\.io", "GitBook adresi"), (r"<figure(?! class=\"pinoo-video-dosya\")", "figure etiketi"),
                       (r"(?<![\\\w])\\[_*#&\"]", "kaçış karakteri")]:
         for m in re.finditer(pat, body):
             line = body[: m.start()].count("\n") + 1

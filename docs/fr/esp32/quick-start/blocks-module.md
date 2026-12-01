@@ -6,6 +6,13 @@ icon: material/toy-brick-plus-outline
 
 Tu as allumé les lumières de ta carte avec des blocs. Maintenant, nous allons **brancher des modules sur la carte** : une LED et un bouton. Quand tu appuies sur le bouton, la LED s'allume ; quand tu le relâches, elle s'éteint.
 
+<figure class="pinoo-video-dosya" markdown="0">
+  <video controls preload="metadata" poster="../assets/video/studio-ilk-modul.jpg">
+    <source src="../assets/video/studio-ilk-modul.mp4" type="video/mp4">
+  </video>
+  <figcaption>La vidéo de cette étape</figcaption>
+</figure>
+
 ## Comment brancher un module ?
 
 Chaque module a un câble. Les deux bouts du câble ressemblent à une prise de câble téléphonique.

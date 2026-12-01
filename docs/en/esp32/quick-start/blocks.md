@@ -8,6 +8,13 @@ The easiest way to code is with **blocks**. You drag blocks and stack them like 
 
 In this step we'll flash the board's two lights like a **police car**. :police_car:
 
+<figure class="pinoo-video-dosya" markdown="0">
+  <video controls preload="metadata" poster="../assets/video/studio-ilk-kod.jpg">
+    <source src="../assets/video/studio-ilk-kod.mp4" type="video/mp4">
+  </video>
+  <figcaption>The video for this step</figcaption>
+</figure>
+
 ## Where will we stack the blocks?
 
 You have two options. Both use the same blocks:

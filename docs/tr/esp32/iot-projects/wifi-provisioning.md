@@ -80,211 +80,287 @@ Gösterge paneli, cihazın gönderdiği verileri göreceğin yerdir.
 
 ***
 
-### 3. Gerekli Kütüphaneler
+### 3. Örnek Kodu Aç
 
-#### Kütüphane: WiFiManager
+Bu projede kodun içine **Wi-Fi adı, şifre ya da token yazılmaz**. Kart bunları ilk açılışta telefondan öğrenir. Bunu **SmartProv** kütüphanesi yapar; SmartProv ve iot.pinoo.io (ThingsBoard) kütüphaneleri **Pinoo ESP32 Boards** paketiyle birlikte gelir, ayrıca kurman gerekmez.
 
-> WiFiManager, kartın WiFi yapılandırmasını **telefonla kolayca yapabilmeni** sağlar.
+1. Arduino IDE'de kart olarak **Pinoo ESP32**'yi seç.
+2. **Dosya > Örnekler > Pinoo Modules > Pinoo_ESP32 > IoT_Provisioning** örneğini aç.
+3. **Araçlar > Partition Scheme** menüsünden **Huge APP (3MB No OTA/1MB SPIFFS)** seçeneğini seç.
 
-Bu kodun kullandığı **WiFiManager** ve **ThingsBoard** kütüphaneleri **Pinoo ESP32 Boards** paketiyle birlikte gelir. Ayrıca bir şey indirmen ya da kurman gerekmez. Paket kurulu değilse [Arduino IDE kurulumu](../quick-start/install.md) sayfasındaki adımları izle ve kart olarak **Pinoo ESP32**'yi seç.
+Örnek, işini kolay bulasın diye **üç parçaya** bölünmüştür. Arduino IDE'de bunları pencerenin üstünde ayrı sekmeler olarak görürsün:
 
-!!! warning "WiFiManager'ı ayrıca kurma"
-    Kütüphane Yöneticisi'nden ya da bir .zip dosyasından ikinci bir WiFiManager kurarsan Arduino IDE iki kopya arasında karışabilir ve derleme hata verebilir.
+| Parça | Ne yapar? |
+| --- | --- |
+| `IoT_Provisioning.ino` | Ana dosya. Diğer parçaları sırayla çağırır. |
+| `WifiKurulum` | Wi-Fi'yi ve token'ı telefondan kurar (SmartProv). |
+| `IotBaglanti` | iot.pinoo.io'ya bağlanır, veri gönderir, panodan gelen komutları alır. |
+| `Proje` | Modüller ve ne yapacakları. **Kendi projen için yalnız bu dosyayı değiştirmen yeterli.** |
+
+Bağlantılar: **ışık sensörü Kapı 5**'e, **LED modülü Kapı 1**'e takılır. Kart ışık şiddetini `isikSiddeti` adıyla gönderir; panodaki bir düğme `ledKontrol` komutuyla LED'i yakıp söndürür.
+
+??? tip "Örnek menüde yoksa"
+    Örnek, Pinoo ESP32 Boards paketinin yeni sürümüyle gelir. Menüde göremiyorsan Kart Yöneticisi'nden paketi güncelle. Ya da yeni bir çizim aç, sağ üstteki **⋮** menüsünden **Yeni Sekme** ile aşağıdaki dosyaları aynı adlarla oluştur ve kodları içine yapıştır.
+
+=== "IoT_Provisioning.ino"
+
+    ```arduino title="IoT_Provisioning.ino"
+    /**
+     * @file IoT_Provisioning.ino
+     * @brief Pinoo ESP32 — Wi-Fi'yi telefondan kur, iot.pinoo.io'ya bağlan.
+     *
+     * Kodun içine Wi-Fi adı, şifre ya da token YAZILMAZ. Kart ilk açılışta "Pinoo_XXXX" adlı bir
+     * Wi-Fi ağı açar. Telefondan bu ağa bağlanınca açılan sayfada Wi-Fi'ni seçer, şifreni ve
+     * iot.pinoo.io'daki cihazının erişim anahtarını (token) yazarsın. Kart bunları saklar ve
+     * sonraki açılışlarda kendiliğinden bağlanır.
+     *
+     * Bu örnek üç parçaya bölünmüştür (Arduino IDE'de üstteki sekmeler):
+     *   - WifiKurulum : Wi-Fi ve token kurulumu (SmartProv)
+     *   - IotBaglanti : iot.pinoo.io bağlantısı, veri gönderme, komut alma
+     *   - Proje       : Modüller ve ne yapacakları (kendi projen için burayı değiştir)
+     *
+     * Bağlantılar:
+     *   - Işık sensörü (LDR)  → Kapı 5  (iot.pinoo.io'ya "isikSiddeti" olarak gider)
+     *   - LED modülü           → Kapı 1  (iot.pinoo.io'daki "ledKontrol" komutuyla yanar/söner)
+     *
+     * Kartın USER LED'i kurulum durumunu gösterir: hızlı yanıp sönme = kurulum modu,
+     * yavaş = bağlanıyor, sürekli = bağlandı. Kayıtlı Wi-Fi'yi silmek için kart bağlıyken
+     * BOOT düğmesine 3 saniye basılı tut.
+     *
+     * Gerekli: Araçlar > Partition Scheme > "Huge APP (3MB No OTA/1MB SPIFFS)".
+     *
+     * EN: Set up Wi-Fi from your phone (SmartProv captive portal) and connect to iot.pinoo.io.
+     *     No credentials in the code. Split into WifiKurulum / IotBaglanti / Proje tabs.
+     */
+
+    #include <Pinoo.h>
+    #include "WifiKurulum.h"
+    #include "IotBaglanti.h"
+    #include "Proje.h"
+
+    void setup() {
+      Serial.begin(115200);
+      projeBaslat();       // modülleri hazırla
+      wifiKurulumBaslat(); // Wi-Fi kurulumunu başlat (gerekirse "Pinoo_XXXX" ağını açar)
+    }
+
+    void loop() {
+      wifiKurulumGuncelle();  // kurulum sayfası ve Wi-Fi bağlantısı
+
+      if (!wifiBagliMi()) {
+        return;  // Wi-Fi yoksa iot.pinoo.io'ya bağlanmaya çalışma
+      }
+
+      if (iotBaglan(iotToken())) {  // gerekirse iot.pinoo.io'ya (yeniden) bağlan
+        iotGuncelle();              // gelen komutları işle
+        projeCalistir();            // ölç ve gönder
+      }
+    }
+    ```
+
+=== "WifiKurulum.h"
+
+    ```cpp title="WifiKurulum.h"
+    // Wi-Fi ve token kurulumu (SmartProv). / Wi-Fi and token setup (SmartProv).
+    #pragma once
+    #include <Arduino.h>
+
+    void   wifiKurulumBaslat();    // setup() içinde bir kez çağır
+    void   wifiKurulumGuncelle();  // loop() içinde her seferinde çağır
+    bool   wifiBagliMi();          // Wi-Fi'ye bağlı mı?
+    String iotToken();             // kurulum sayfasında girilen iot.pinoo.io token'ı
+    ```
+
+=== "WifiKurulum.cpp"
+
+    ```cpp title="WifiKurulum.cpp"
+    // Wi-Fi ve token kurulumu (SmartProv). / Wi-Fi and token setup (SmartProv).
+    //
+    // Kart, kayıtlı Wi-Fi yoksa "Pinoo_XXXX" adlı bir ağ açar. Telefondan bu ağa bağlanınca kurulum
+    // sayfası açılır (açılmazsa tarayıcıda 192.168.4.1). Wi-Fi ve token orada girilir, kartta saklanır.
+
+    #define SP_AP_PREFIX "Pinoo"  // kurulum ağının adı: Pinoo_XXXX
+    #include <SmartProv.h>
+    #include "WifiKurulum.h"
+
+    // Pinoo ESP32'de durum LED'i USER LED (GPIO 13), sıfırlama düğmesi BOOT (GPIO 0).
+    // SmartProv'un varsayılan LED pini (GPIO 2) bu kartta Motor 1'e bağlı olduğu için kullanılmaz.
+    static const uint8_t DURUM_LED = 13;
+    static const uint8_t SIFIRLAMA_DUGMESI = 0;
+
+    static SmartProv kurulum;
+
+    void wifiKurulumBaslat() {
+      // Kurulum sayfasına iot.pinoo.io token'ı için bir kutu ekle
+      kurulum.addField("iot_token", "iot.pinoo.io cihaz erişim anahtarı (token)", "Token'ı buraya yapıştır");
+      kurulum.begin(SIFIRLAMA_DUGMESI, DURUM_LED);
+      kurulum.onConnected([]() {
+        Serial.print("Wi-Fi'ye bağlandı. IP: ");
+        Serial.println(kurulum.getIP());
+      });
+    }
+
+    void wifiKurulumGuncelle() {
+      kurulum.update();
+    }
+
+    bool wifiBagliMi() {
+      return kurulum.isConnected();
+    }
+
+    String iotToken() {
+      return kurulum.getField("iot_token");
+    }
+    ```
+
+=== "IotBaglanti.h"
+
+    ```cpp title="IotBaglanti.h"
+    // iot.pinoo.io (ThingsBoard) bağlantısı. / Connection to iot.pinoo.io (ThingsBoard).
+    #pragma once
+    #include <Arduino.h>
+
+    bool iotBaglan(const String& token);           // bağlı değilse bağlanır; bağlıysa true döner
+    void iotGuncelle();                            // loop() içinde çağır: gelen komutları işler
+    void iotGonder(const char* ad, float deger);   // iot.pinoo.io'ya bir değer gönderir
+    ```
+
+=== "IotBaglanti.cpp"
+
+    ```cpp title="IotBaglanti.cpp"
+    // iot.pinoo.io (ThingsBoard) bağlantısı. / Connection to iot.pinoo.io (ThingsBoard).
+
+    #include <WiFi.h>
+    #include <Arduino_MQTT_Client.h>
+    #include <ThingsBoard.h>
+    #include "IotBaglanti.h"
+    #include "Proje.h"
+
+    static const char* SUNUCU = "iot.pinoo.io";
+    static const uint16_t PORT = 1883;
+
+    static WiFiClient wifiIstemcisi;
+    static Arduino_MQTT_Client mqttIstemcisi(wifiIstemcisi);
+    static ThingsBoard tb(mqttIstemcisi);
+
+    static unsigned long sonDeneme = 0;
+
+    // iot.pinoo.io'daki panodan gelen komutlar. Komut adları Proje.h'de tanımlıdır.
+    static RPC_Response ledKomutu(const RPC_Data& veri) {
+      bool ac = veri.as<bool>();
+      ledKomutuGeldi(ac);  // ne yapılacağı Proje.cpp'de
+      return RPC_Response("ledStatus", ac);
+    }
+
+    static const std::array<RPC_Callback, 1U> komutlar = {
+      RPC_Callback{ "ledKontrol", ledKomutu }
+    };
+
+    bool iotBaglan(const String& token) {
+      if (tb.connected()) {
+        return true;
+      }
+      if (token.length() == 0) {
+        return false;  // kurulum sayfasında token girilmemiş
+      }
+      if (millis() - sonDeneme < 3000) {
+        return false;  // başarısız denemeden sonra biraz bekle
+      }
+      sonDeneme = millis();
+
+      Serial.println("iot.pinoo.io'ya bağlanılıyor...");
+      if (!tb.connect(SUNUCU, token.c_str(), PORT)) {
+        Serial.println("Bağlanamadı. Token'ı kontrol et (BOOT'a 3 sn basılı tutup kurulumu yenileyebilirsin).");
+        return false;
+      }
+      tb.RPC_Subscribe(komutlar.cbegin(), komutlar.cend());
+      Serial.println("iot.pinoo.io'ya bağlandı!");
+      return true;
+    }
+
+    void iotGuncelle() {
+      tb.loop();
+    }
+
+    void iotGonder(const char* ad, float deger) {
+      tb.sendTelemetryData(ad, deger);
+    }
+    ```
+
+=== "Proje.h"
+
+    ```cpp title="Proje.h"
+    // Projenin kendisi: modüller ve ne yapacakları. / The project itself: modules and what they do.
+    #pragma once
+    #include <Arduino.h>
+
+    void projeBaslat();               // setup() içinde: modülleri hazırla
+    void projeCalistir();             // loop() içinde: ölç ve gönder
+    void ledKomutuGeldi(bool ac);     // iot.pinoo.io'dan "ledKontrol" komutu gelince çağrılır
+    ```
+
+=== "Proje.cpp"
+
+    ```cpp title="Proje.cpp"
+    // Projenin kendisi: modüller ve ne yapacakları. / The project itself: modules and what they do.
+    // Kendi projen için yalnız bu dosyayı değiştirmen yeterli.
+
+    #include <Pinoo.h>
+    #include "Proje.h"
+    #include "IotBaglanti.h"
+
+    Pinoo_Ldr isikSensoru(DOOR5);  // Işık sensörü Kapı 5'te (Wi-Fi açıkken DOOR5, 8 ya da 9 kullan)
+    Pinoo_Led led(DOOR1);          // LED Kapı 1'de
+
+    static unsigned long sonGonderim = 0;
+
+    void projeBaslat() {
+      isikSensoru.begin();
+      led.begin();
+    }
+
+    void projeCalistir() {
+      // 2 saniyede bir ışık şiddetini gönder
+      if (millis() - sonGonderim < 2000) {
+        return;
+      }
+      sonGonderim = millis();
+
+      int isikSiddeti = isikSensoru.getLightPercentage();  // 0-100
+      iotGonder("isikSiddeti", isikSiddeti);
+      Serial.print("Işık şiddeti: %");
+      Serial.println(isikSiddeti);
+    }
+
+    void ledKomutuGeldi(bool ac) {
+      if (ac) led.turnOn(); else led.turnOff();
+      Serial.println(ac ? "LED yandı" : "LED söndü");
+    }
+    ```
 
 ***
 
-```cpp
-#include <WiFi.h>
-#include <WiFiManager.h>
-#include <EEPROM.h>
-#include <Arduino_MQTT_Client.h>
-#include <ThingsBoard.h>
+### 4. Kodu Karta Yükle
 
-// Wi-Fi ve ThingsBoard ayarları
-constexpr char TOKEN[] = "token";
-constexpr char THINGSBOARD_SERVER[] = "iot.pinoo.io";
-constexpr uint16_t THINGSBOARD_PORT = 1883U;
-constexpr uint32_t MAX_MESSAGE_SIZE = 1024U;
-constexpr uint32_t SERIAL_DEBUG_BAUD = 115200U;
-
-// Donanım pinleri
-#define ROLE_PIN 16
-#define MOTION_PIN 17
-#define LDR_PIN 36
-
-int ldrValue = 0;
-int ldrPercentage = 0;
-
-// Bağlantı nesneleri
-WiFiClient wifiClient;
-Arduino_MQTT_Client mqttClient(wifiClient);
-ThingsBoardSized<32> tb(mqttClient, MAX_MESSAGE_SIZE);
-
-// Fonksiyon prototipleri
-void setupWiFi();
-bool reconnect();
-RPC_Response roleKontrol(const RPC_Data &data);
-void sendMotionToThingsBoard(bool hareketVar);
-void isikSiddetiKontrol();
-void sendDataToThingsBoard(float isikSiddeti);
-
-// RPC tanımları
-const std::array<RPC_Callback, 12U> callbacks = {
-  RPC_Callback{ "roleKontrol", roleKontrol }
-};
-
-// Hareket takibi
-bool previousMotionState = false;
-
-void setup() {
-  Serial.begin(SERIAL_DEBUG_BAUD);
-  pinMode(ROLE_PIN, OUTPUT);
-  pinMode(MOTION_PIN, INPUT);
-
-  setupWiFi();
-
-  analogReadResolution(10);
-
-  // ThingsBoard MQTT bağlantısı (retry eklenmiş)
-  int retry = 0;
-  while (!tb.connect(THINGSBOARD_SERVER, TOKEN, THINGSBOARD_PORT) && retry < 5) {
-    Serial.println("ThingsBoard'a bağlanılamadı. Tekrar deneniyor...");
-    delay(2000);
-    retry++;
-  }
-  if (retry == 5) {
-    Serial.println("Bağlantı başarısız. ESP yeniden başlatılıyor...");
-    delay(2000);
-    ESP.restart();
-  }
-
-  // RPC aboneliği
-  if (!tb.RPC_Subscribe(callbacks.cbegin(), callbacks.cend())) {
-    Serial.println("RPC aboneliği başarısız. ESP yeniden başlatılıyor...");
-    delay(2000);
-    ESP.restart();
-  }
-
-  Serial.println("Sistem hazır.");
-}
-
-void loop() {
-  if (!reconnect()) {
-    return;
-  }
-
-  // Hareket kontrolü
-  bool currentMotionState = digitalRead(MOTION_PIN);
-  if (currentMotionState != previousMotionState) {
-    previousMotionState = currentMotionState;
-    sendMotionToThingsBoard(currentMotionState);
-  }
-
-  isikSiddetiKontrol();
-  sendDataToThingsBoard(ldrValue);
-
-  tb.loop();
-  delay(100);
-}
-
-void setupWiFi() {
-  Serial.println("WiFi eşleme başlatılıyor...");
-  WiFiManager wifiManager;
-  wifiManager.setTimeout(180); // 3 dakika
-
-  // İlk kurulum dışında yorum satırında bırak
-  // wifiManager.resetSettings();
-
-  if (!wifiManager.autoConnect("Pinoo-ESP32")) {
-    Serial.println("WiFi bağlantısı başarısız! ESP yeniden başlatılıyor...");
-    delay(3000);
-    ESP.restart();
-  }
-
-  Serial.println("WiFi bağlantısı başarılı.");
-  Serial.print("IP adresi: ");
-  Serial.println(WiFi.localIP());
-}
-
-bool reconnect() {
-  if (WiFi.status() != WL_CONNECTED) {
-    setupWiFi();
-  }
-  return WiFi.status() == WL_CONNECTED;
-}
-
-void isikSiddetiKontrol() {
-  ldrValue = analogRead(LDR_PIN);
-  ldrPercentage = map(ldrValue, 0, 1023, 0, 100);
-  Serial.print("Işık Seviyesi: ");
-  Serial.println(ldrValue);
-}
-
-void sendDataToThingsBoard(float isikSiddeti) {
-  String jsonData = "{\"isikSiddeti\":" + String(isikSiddeti) + "}";
-  tb.sendTelemetryJson(jsonData.c_str());
-  Serial.println("Işık verisi gönderildi");
-}
-
-void sendMotionToThingsBoard(bool hareketVar) {
-  String jsonData = "{\"hareketVar\":";
-  jsonData += hareketVar ? "true" : "false";
-  jsonData += "}";
-  tb.sendTelemetryJson(jsonData.c_str());
-  Serial.print("Hareket durumu gönderildi: ");
-  Serial.println(hareketVar ? "Var" : "Yok");
-}
-
-RPC_Response roleKontrol(const RPC_Data &data) {
-  int dataInt = data;
-  digitalWrite(ROLE_PIN, dataInt == 1 ? HIGH : LOW);
-  return RPC_Response("status", dataInt);
-}
-
-```
-
-### 4. Örnek Kodu Arduino’ya Yapıştır
-
-1. Yukarıdaki örnek Arduino kodunu al.
-2. Arduino IDE’ye yapıştır.
-3. Kodun içinde şu satırı bul:
-
-```cpp
-constexpr char TOKEN[] = "token"; // ThingsBoard erişim anahtarı
-```
-
-4. Buradaki `"token"` yazan kısmı, iot.pinoo.io’da cihaz ekranından kopyaladığın erişim anahtarıyla değiştir.
-
-Kart artık iot.pinoo.io ile iletişim kurmaya hazır!
+Kartı bilgisayara tak, doğru portu seç ve **Yükle** düğmesine bas. Yükleme bitince **Seri Monitör**'ü **115200** baud hızında açarsan kartın ne yaptığını görebilirsin.
 
 ***
 
-### 5. Kartı Bilgisayara Tak ve Kodu Yükle
+### 5. Kartı Wi-Fi'ye Bağlama (Provisioning Zamanı!)
 
-* Arduino IDE üzerinden doğru portu seç
-* Yükle butonuna bas
-* Kod başarıyla yüklendiğinde kart bekleme moduna geçecektir
+Şimdi kartı **ilk kez internete tanıtacağız.**
 
-***
+1. Kart açıldığında kayıtlı bir Wi-Fi bulamaz ve **kurulum moduna** geçer. Kartın **USER LED**'i hızlı hızlı yanıp söner.
+2. Telefonunun Wi-Fi listesine bak. **"Pinoo_"** ile başlayan bir ağ göreceksin (örneğin `Pinoo_3A7F`). Bu ağa bağlan.
+3. Telefonda kurulum sayfası kendiliğinden açılır. Açılmazsa tarayıcıda **192.168.4.1** adresine git.
+4. Listeden evinin ya da okulunun Wi-Fi ağını seç ve şifresini yaz.
+5. **iot.pinoo.io cihaz erişim anahtarı (token)** kutusuna, 1. adımda kopyaladığın erişim anahtarını yapıştır.
+6. Kaydet. Kart Wi-Fi'ye bağlanır; USER LED önce yavaş yanıp söner, bağlanınca sürekli yanar.
 
-### 6. Cihazı WiFi'ye Bağlama (Provisioning Zamanı!)
+Artık kart her açılışta bu bilgileri hatırlar ve kendiliğinden bağlanır. Seri Monitör'de `iot.pinoo.io'ya bağlandı!` yazısını görünce iot.pinoo.io'daki panoda ışık şiddetini görmeye başlarsın.
 
-Şimdi cihazı **ilk kez internete tanıtacağız.**
-
-#### Aşamalar:
-
-1. Cihaz açıldığında seri monitörde **"WiFi eşleme başlatılıyor..."** yazısı gözükecek.
-2. Telefonundan WiFi listesine bak.<br>
-   ➤ **“Pinoo...”** ile başlayan bir ağ göreceksin.
-3. Bu ağa bağlan.
-4. Telefon tarayıcında otomatik olarak bir arayüz açılacak.<br>
-   (Açılmazsa 192.168.4.1 adresine gir.)
-
-![](../assets/screenshot-2025-07-03-14-59-33-026-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
-
-WiFi Yapılandır butonuna bas. Pinoo WiFi ağlarını arayacak. Kendi ağını seç, şifreni gir ve Bağlan butonuna bas.
-
-![](../assets/screenshot-2025-07-03-14-59-55-920-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
+!!! tip "Wi-Fi'yi ya da token'ı değiştirmek"
+    Kart Wi-Fi'ye bağlıyken **BOOT** düğmesine **3 saniye** basılı tut. Kayıtlı bilgiler silinir ve kart yeniden kurulum moduna geçer.
 
 ***
 
