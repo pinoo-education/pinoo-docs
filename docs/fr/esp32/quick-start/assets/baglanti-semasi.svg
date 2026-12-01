@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Segoe UI, Arial, sans-serif">
+  <title>Brancher la carte Pinoo ESP32 à l'ordinateur</title>
+  <rect width="760" height="300" rx="16" fill="#f6fbef"/>
+
+  <!-- Bilgisayar -->
+  <g transform="translate(40,60)">
+    <rect x="0" y="0" width="200" height="130" rx="10" fill="#2b2f36"/>
+    <rect x="10" y="10" width="180" height="110" rx="4" fill="#dff0c8"/>
+    <text x="100" y="58" text-anchor="middle" font-size="16" fill="#3d5a12" font-weight="700">Arduino IDE</text>
+    <text x="100" y="82" text-anchor="middle" font-size="13" fill="#3d5a12">tu écris ton code ici</text>
+    <path d="M-20 140 H220 L200 160 H0 Z" fill="#4a4f58"/>
+    <text x="100" y="195" text-anchor="middle" font-size="15" fill="#2b2b2b" font-weight="700">Ordinateur</text>
+    <!-- USB yuvası -->
+    <rect x="200" y="148" width="18" height="8" rx="2" fill="#c9ced6"/>
+  </g>
+
+  <!-- Kablo -->
+  <path d="M258 212 C 330 260, 420 260, 470 200" stroke="#2b2b2b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <rect x="250" y="205" width="18" height="12" rx="2" fill="#7d8590"/>
+  <rect x="462" y="190" width="16" height="12" rx="2" fill="#7d8590"/>
+  <g transform="translate(300,262)">
+    <rect x="0" y="0" width="150" height="26" rx="13" fill="#f7931e"/>
+    <text x="75" y="18" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">câble de données micro-USB</text>
+  </g>
+
+  <!-- Pinoo ESP32 kartı (sade çizim) -->
+  <g transform="translate(470,40)">
+    <rect x="0" y="0" width="250" height="200" rx="16" fill="#1d1f24"/>
+    <!-- kapılar -->
+    <g font-size="13" font-weight="700" text-anchor="middle" fill="#fff">
+      <rect x="-14" y="18" width="34" height="26" rx="4" fill="#8a1538"/><text x="3" y="36">6</text>
+      <rect x="-14" y="54" width="34" height="26" rx="4" fill="#8a1538"/><text x="3" y="72">7</text>
+      <rect x="-14" y="90" width="34" height="26" rx="4" fill="#8a1538"/><text x="3" y="108">8</text>
+      <rect x="-14" y="126" width="34" height="26" rx="4" fill="#8a1538"/><text x="3" y="144">9</text>
+      <rect x="230" y="18" width="34" height="26" rx="4" fill="#8a1538"/><text x="247" y="36">1</text>
+      <rect x="230" y="54" width="34" height="26" rx="4" fill="#8a1538"/><text x="247" y="72">2</text>
+      <rect x="230" y="90" width="34" height="26" rx="4" fill="#8a1538"/><text x="247" y="108">3</text>
+      <rect x="230" y="126" width="34" height="26" rx="4" fill="#8a1538"/><text x="247" y="144">4</text>
+    </g>
+    <!-- ESP32 modülü -->
+    <rect x="70" y="40" width="110" height="140" rx="6" fill="#2f343c"/>
+    <rect x="85" y="55" width="80" height="60" rx="4" fill="#e8d9a8"/>
+    <text x="125" y="90" text-anchor="middle" font-size="12" fill="#5c4b1e" font-weight="700">ESP32</text>
+    <!-- micro-USB girişi -->
+    <rect x="110" y="168" width="30" height="14" rx="3" fill="#c9ced6" stroke="#f7931e" stroke-width="3"/>
+    <text x="125" y="220" text-anchor="middle" font-size="15" fill="#2b2b2b" font-weight="700">Pinoo ESP32</text>
+  </g>
+  <!-- ok -->
+  <g>
+    <circle cx="595" cy="215" r="14" fill="#8cc63f"/>
+    <text x="595" y="220" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">!</text>
+    <text x="615" y="282" text-anchor="middle" font-size="13" fill="#5f9a1c" font-weight="700">branche-le dans la petite prise sous l'ESP32</text>
+  </g>
+</svg>
