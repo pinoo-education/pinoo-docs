@@ -13,7 +13,9 @@ Rule Chain (kural zinciri), cihazlardan gelen verileri işlemek için kullanıla
 ![](../../assets/image-93.png){ loading=lazy }
 
 Sol menüden Rule Chains kısmına tıkla.
+
 ![](../../assets/image-94.png){ loading=lazy }
+
 Sağ üstteki + simgesine tıklayarak "Create new rule chain" butonuna bas.
 
 ![](../../assets/image-95.png){ loading=lazy }

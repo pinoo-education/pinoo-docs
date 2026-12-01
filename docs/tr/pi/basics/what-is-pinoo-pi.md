@@ -3,9 +3,11 @@ icon: material/information-outline
 ---
 
 # Pinoo Pi Nedir?
+
 ![](../assets/adsiz-tasarim-2.png){ loading=lazy }
  
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ loading=lazy }
+
 ### Pinoo Pi kısaca nedir?
 
 Pinoo Pi, projeleri daha kolay kurman için hazırlanmış bir geliştirme kartıdır.

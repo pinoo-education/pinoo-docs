@@ -23,6 +23,7 @@ Hareket sensörü, bir ortamda hareket olup olmadığını algılar. Bu modülü
 ### Nereye takılır?
 
 Hareket sensörü modülü, Pinoo Pi üzerindeki **3-8 arasındaki mor kapılara** takılır. Bu sayfadaki kod sensörün **Kapı 3**'e takıldığını varsayar. Hareket algılanınca yanacak bir **LED modülünü Kapı 4**'e tak.
+
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi Kartı

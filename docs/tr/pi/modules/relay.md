@@ -25,6 +25,7 @@ Yani karttan gelen zayıf komutla dışarıdaki başka bir sistemi kontrol edebi
 ### Nereye takılır?
 
 Röle modülü, Pinoo Pi üzerindeki **mor-yeşil kapılara** takılır. Bu sayfadaki kod rölenin **Kapı 3**'e takıldığını varsayar.
+
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi Kartı

@@ -24,6 +24,7 @@ It's handy when you want to make something a little, medium or a lot.
 ### Where does it plug in?
 
 The potentiometer plugs into the **red ports 1 and 2** on the Pinoo Pi. The code on this page assumes the potentiometer is plugged into **Port 2**; if you plug it into Port 1, write `PORT_1A` instead of `PORT_2A` in the code. The LCD screen in the example plugs into **Port 8**.
+
 ![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi board

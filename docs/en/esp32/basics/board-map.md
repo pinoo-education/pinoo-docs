@@ -9,7 +9,9 @@ This page shows at a glance where each connection is on the Pinoo ESP32 board an
 ***
 
 ## 1. What's on the Board?
+
 ![Pinoo ESP32 board (Shield V1.2)](../assets/pinoo-esp32-v1-2.png){ width="563" loading=lazy }
+
 * **ESP32-WROOM-32D:** A microcontroller with Wi-Fi and Bluetooth built in. You don't need an extra module to connect to the internet.
 * **10 RJ11 ports:** For plug-and-play connection of sensors and modules, without a tangle of wires.
 * **Motor driver (L293D):** Drives 2 DC motors or 1 stepper motor.

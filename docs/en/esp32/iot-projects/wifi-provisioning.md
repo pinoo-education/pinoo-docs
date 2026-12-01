@@ -62,6 +62,7 @@ press the **“Copy access token”** button.<br>
 
 ![](../assets/image-56.png){ loading=lazy }
 ![](../assets/resim6.png){ loading=lazy }
+
 ***
 
 ### 2. Creating a Dashboard
@@ -278,9 +279,13 @@ Now we'll **introduce the device to the internet for the first time.**
 3. Connect to this network.
 4. A page will open automatically in your phone's browser.<br>
    (If it doesn't open, go to 192.168.4.1.)
+
 ![](../assets/screenshot-2025-07-03-14-59-33-026-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
+
 Press the Configure WiFi button. Pinoo will search for Wi-Fi networks. Choose your own network, enter your password and press the Connect button.
+
 ![](../assets/screenshot-2025-07-03-14-59-55-920-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
+
 ***
 
 ### Why Provisioning Matters in Real Life

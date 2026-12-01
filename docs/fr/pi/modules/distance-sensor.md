@@ -23,6 +23,7 @@ Ce capteur mesure à quelle distance se trouve un objet. Il le fait avec des ond
 ### Où le brancher ?
 
 Le capteur de distance à ultrasons se branche sur les **ports violet-vert 3 et 8** de la Pinoo Pi. Le code de cette page suppose que le capteur est branché sur le **port 3** : trig est la **broche 3**, la deuxième broche du port 3, et echo est `PORT_3A` (broche 2). La distance mesurée s'affiche sur l'écran LCD branché sur le **port 8**.
+
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Carte Pinoo Pi

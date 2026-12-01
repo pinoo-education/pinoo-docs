@@ -23,6 +23,7 @@ Ce capteur mesure la température et l'humidité de l'air. Avec un seul module, 
 ### Où le brancher ?
 
 Le capteur de température et d'humidité se branche sur les **ports violets 3 à 8** de la Pinoo Pi. Le code de cette page suppose que le capteur est branché sur le **port 3** ; si tu utilises un autre port, change `PORT_3` dans le code. L'écran LCD de l'exemple se branche sur le **port 8**.
+
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Carte Pinoo Pi

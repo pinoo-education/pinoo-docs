@@ -62,7 +62,9 @@ ve **iot.pinoo.io üzerinden uzaktan açıp kapatacağız.**
 ## Röle Nasıl Bağlanır? (Adım Adım)
 
 ### Kablonun bir ucunu röleye diğer ucunu 1. kapıya bağlayalım.
+
 ![](../assets/sema-3.png){ width="375" loading=lazy }
+
 Bu bağlantılar sayesinde ESP32, röleye “aç/kapa” sinyali gönderebilir.
 
 ***

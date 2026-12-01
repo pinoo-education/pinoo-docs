@@ -25,6 +25,7 @@ Joystick, yön kontrolü yapmanı sağlayan bir giriş modülüdür. Sağa, sola
 ### Nereye takılır?
 
 Joystick, Pinoo Pi üzerindeki **1 ve 2 numaralı kırmızı-sarı kapılara** takılır. Bu sayfadaki kod joystick'in **Kapı 1**'e takıldığını varsayar; Kapı 2'ye takarsan koddaki `PORT_1A` ve `PORT_1B` yerine `PORT_2A` ve `PORT_2B` yaz. Örnekteki LCD ekran **Kapı 8**'e takılır.
+
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi Kartı

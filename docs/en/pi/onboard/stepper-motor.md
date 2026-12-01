@@ -3,7 +3,9 @@ icon: material/cog-sync
 ---
 
 # What Is a Stepper Motor? How Do You Use It?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### What is a stepper motor?
 
 A stepper motor is a motor that moves in small steps. This is why its position can be set with more control.

@@ -25,6 +25,7 @@ Il est très pratique si tu veux voir la valeur que tu mesures dans ton projet.
 ### Où le brancher ?
 
 L'écran LCD se branche sur le **port violet-vert 8** de la Pinoo Pi.
+
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Carte Pinoo Pi

@@ -50,7 +50,9 @@ Genel kurulum sırası şöyledir:
 * Elektronikle ilgilenen üreticiler
 
 ### Pinoo Pi ile ilişkisi
+
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
+
 Raspberry Pi ana bilgisayar gibi davranır. Pinoo Pi ise bağlantıları kolaylaştıran yardımcı karttır.
 
 Yani biri düşünür ve çalıştırır. Diğeri modülleri daha rahat bağlamanı sağlar.

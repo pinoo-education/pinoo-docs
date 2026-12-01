@@ -50,7 +50,9 @@ Voici l'ordre général de l'installation :
 * Les makers passionnés d'électronique
 
 ### Le lien avec la Pinoo Pi
+
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
+
 Le Raspberry Pi joue le rôle d'ordinateur principal. La Pinoo Pi est une carte d'aide qui facilite les branchements.
 
 Autrement dit, l'un réfléchit et fait fonctionner. L'autre te permet de brancher les modules plus facilement.

@@ -50,7 +50,9 @@ The general setup steps are:
 * Makers who are into electronics
 
 ### How it relates to Pinoo Pi
+
 ![Pinoo Pi Board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
+
 The Raspberry Pi acts like the main computer. Pinoo Pi is the helper board that makes connections easier.
 
 So one thinks and runs things. The other lets you connect modules more easily.

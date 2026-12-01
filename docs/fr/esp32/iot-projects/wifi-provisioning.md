@@ -62,6 +62,7 @@ appuie sur le bouton **« Copier le jeton d'accès »** (**Copy access token**).
 
 ![](../assets/image-56.png){ loading=lazy }
 ![](../assets/resim6.png){ loading=lazy }
+
 ***
 
 ### 2. Créer un tableau de bord
@@ -278,9 +279,13 @@ Maintenant, nous allons **présenter l'appareil à Internet pour la première fo
 3. Connecte-toi à ce réseau.
 4. Une page s'ouvrira automatiquement dans le navigateur de ton téléphone.<br>
    (Si elle ne s'ouvre pas, va à l'adresse 192.168.4.1.)
+
 ![](../assets/screenshot-2025-07-03-14-59-33-026-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
+
 Appuie sur le bouton **Configure WiFi**. Pinoo va chercher les réseaux Wi-Fi. Choisis ton réseau, entre ton mot de passe et appuie sur le bouton de connexion.
+
 ![](../assets/screenshot-2025-07-03-14-59-55-920-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
+
 ***
 
 ### Pourquoi le provisioning est important dans la vraie vie

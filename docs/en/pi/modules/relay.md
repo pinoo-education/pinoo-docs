@@ -25,6 +25,7 @@ This means you can control another system outside with the weak command that com
 ### Where does it plug in?
 
 The relay module plugs into the **purple-green ports** on the Pinoo Pi. The code on this page assumes the relay is plugged into **Port 3**.
+
 ![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi board

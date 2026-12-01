@@ -39,14 +39,18 @@ In this project, we'll use two **Pinoo ESP32** boards. The goal is that when you
 
 * **GPIO16 (port 1)**
 *
+
 ![](../assets/sema-2.png){ width="375" loading=lazy }
+
 ***
 
 #### Receiver Board (LED):
 
 * **GPIO16 (port 1)**
 *
+
 ![](../assets/sema-1.png){ width="375" loading=lazy }
+
 ***
 
 ### Step 1: The Receiver Board's Code

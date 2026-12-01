@@ -62,6 +62,7 @@ Cihazın üzerine tıkla, açılan sayfada:<br>
 
 ![](../assets/image-56.png){ loading=lazy }
 ![](../assets/resim6.png){ loading=lazy }
+
 ***
 
 ### 2. Gösterge Paneli Oluşturma
@@ -278,9 +279,13 @@ Kart artık iot.pinoo.io ile iletişim kurmaya hazır!
 3. Bu ağa bağlan.
 4. Telefon tarayıcında otomatik olarak bir arayüz açılacak.<br>
    (Açılmazsa 192.168.4.1 adresine gir.)
+
 ![](../assets/screenshot-2025-07-03-14-59-33-026-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
+
 WiFi Yapılandır butonuna bas. Pinoo WiFi ağlarını arayacak. Kendi ağını seç, şifreni gir ve Bağlan butonuna bas.
+
 ![](../assets/screenshot-2025-07-03-14-59-55-920-com-google-android-captiveportallogin.jpg){ width="188" loading=lazy }
+
 ***
 
 ### Provisioning’in Gerçek Hayattaki Önemi

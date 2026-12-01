@@ -3,7 +3,9 @@ icon: material/power-plug
 ---
 
 # DC Girişi Nedir? Nasıl Kullanılır?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### DC güç girişi nedir?
 
 DC güç girişi, karta dışarıdan enerji vermek için kullanılan yerdir.

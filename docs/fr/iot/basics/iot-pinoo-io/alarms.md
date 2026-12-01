@@ -44,14 +44,19 @@ Appuyons sur le bouton Add pour créer le nœud script.
 
 ![](../../assets/image-99.png){ loading=lazy }
 ![](../../assets/image-101.png){ loading=lazy }
+
 Tu dois obtenir un écran comme celui-ci.
 
 Maintenant, relions le nœud input au nœud script comme sur l'image.
 
 Le nœud input traite les données qui viennent des appareils.
+
 ![](../../assets/20250713-1314-28-9296582-ezgif-com-video-to-gif-converter.gif){ loading=lazy }
+
 Maintenant, trouvons le nœud dont nous avons besoin pour créer une alarme.
+
 ![](../../assets/image-102.png){ loading=lazy }
+
 Après avoir cherché « alarm » dans la zone de recherche, faisons glisser le nœud « create alarm ».
 
 ![](../../assets/image-103.png)
@@ -65,6 +70,7 @@ Donnons un nom à notre nœud. « Alarme mouvement » conviendra bien.
 En descendant, tu verras la partie **« Alarm type »**, qui indique **le nom de l'alarme**, et **« Alarm severity »**, qui indique **le niveau d'importance de l'alarme**.
 
 Les niveaux d'importance des alarmes sont, dans l'ordre : Critique (Critical), Majeur (Major), Mineur (Minor), Avertissement (Warning) et Indéterminé (Indeterminate).
+
 ![](../../assets/image-105.png){ loading=lazy }
 ![](../../assets/image-106.png){ loading=lazy }
 

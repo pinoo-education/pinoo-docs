@@ -44,14 +44,19 @@ Add butonuna basarak script nesnesini oluşturalım.
 
 ![](../../assets/image-99.png){ loading=lazy }
 ![](../../assets/image-101.png){ loading=lazy }
+
 Şekildeki gibi bir görüntü elde etmeliyiz.
 
 Şimdi input nesnesini script nesnesi ile resimdeki gibi bağlayalım.
 
 Input nesnesi, cihazlardan gelen verileri işlemektedir.
+
 ![](../../assets/20250713-1314-28-9296582-ezgif-com-video-to-gif-converter.gif){ loading=lazy }
+
 Şimdi alarm oluşturmamız için gereken nesnemizi bulalım.
+
 ![](../../assets/image-102.png){ loading=lazy }
+
 Arama kutucuğunda "alarm" araması yaptıktan sonra, "create alarm" nesnesini sürükleyelim.
 
 ![](../../assets/image-103.png)
@@ -65,6 +70,7 @@ Buradan nesnemize bir ad verelim. "Hareket Alarmı" uygun olacaktır.
 Aşağı kaydırdığımızda **"Alarm type"** kısmı gözükecek **alarmın adını**, **"Alarm severity"** ise **alarmın önem seviyesini** belirtir.
 
 Alarmların önem seviyesi sırasıyla Kritik, Birincil, İkincil, Uyarı, Belirsiz şeklindedir.
+
 ![](../../assets/image-105.png){ loading=lazy }
 ![](../../assets/image-106.png){ loading=lazy }
 

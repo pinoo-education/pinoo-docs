@@ -13,7 +13,9 @@ A rule chain is a workflow used to process the data coming from devices. This wo
 ![](../../assets/image-93.png){ loading=lazy }
 
 Click Rule Chains in the left menu.
+
 ![](../../assets/image-94.png){ loading=lazy }
+
 Click the + icon in the top right, then press the "Create new rule chain" button.
 
 ![](../../assets/image-95.png){ loading=lazy }

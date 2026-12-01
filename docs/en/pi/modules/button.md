@@ -22,6 +22,7 @@ The button module is a simple input module that you control by hand. When you pr
 ### Where does it plug in?
 
 The button module plugs into the **purple ports 3 to 8** on the Pinoo Pi. The code on this page assumes the button is plugged into **Port 3**. Plug an **LED module into Port 4** to light up when the button is pressed.
+
 ![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi board

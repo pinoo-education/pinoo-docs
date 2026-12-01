@@ -3,7 +3,9 @@ icon: material/volume-high
 ---
 
 # Qu'est-ce que le buzzer intégré ? Comment l'utiliser ?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### Qu'est-ce que le buzzer intégré ?
 
 Le buzzer intégré est une petite pièce sonore placée sur la carte. Il peut faire du son sans que tu branches de module en plus.

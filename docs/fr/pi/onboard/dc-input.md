@@ -3,7 +3,9 @@ icon: material/power-plug
 ---
 
 # Qu'est-ce que l'entrée DC ? Comment l'utiliser ?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### Qu'est-ce que l'entrée d'alimentation DC ?
 
 L'entrée d'alimentation DC est l'endroit qui sert à donner de l'énergie à la carte depuis l'extérieur.

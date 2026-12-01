@@ -39,14 +39,18 @@ Bu projede iki adet **Pinoo ESP32** kartı kullanacağız. Amaç, bir karttaki b
 
 * **GPIO16 (1. kapı)**
 *
+
 ![](../assets/sema-2.png){ width="375" loading=lazy }
+
 ***
 
 #### Alıcı Kart (LED):
 
 * **GPIO16 (1. kapı)**
 *
+
 ![](../assets/sema-1.png){ width="375" loading=lazy }
+
 ***
 
 ### 1. Adım: Alıcı Kartın Kodu

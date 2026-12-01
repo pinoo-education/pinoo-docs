@@ -22,6 +22,7 @@ Le module bouton est un module d'entrée simple que tu commandes avec la main. Q
 ### Où le brancher ?
 
 Le module bouton se branche sur les **ports violets 3 à 8** de la Pinoo Pi. Le code de cette page suppose que le bouton est branché sur le **port 3**. Branche un **module LED sur le port 4** : il s'allumera quand tu appuies sur le bouton.
+
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Carte Pinoo Pi

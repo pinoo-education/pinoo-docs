@@ -22,6 +22,7 @@ Bu sensör ortamın ne kadar aydınlık ya da karanlık olduğunu ölçer. LDR a
 ### Nereye takılır?
 
 Işık şiddeti sensörü, Pinoo Pi üzerindeki **1 ve 2 numaralı kırmızı kapılara** takılır. Bu sayfadaki kod sensörün **Kapı 2**'ye takıldığını varsayar; Kapı 1'e takarsan koddaki `PORT_2A` yerine `PORT_1A` yaz. Örnekteki LCD ekran **Kapı 8**'e takılır.
+
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi Kartı

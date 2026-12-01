@@ -22,6 +22,7 @@ Ce capteur mesure à quel point l'endroit est clair ou sombre. On l'appelle auss
 ### Où le brancher ?
 
 Le capteur de luminosité se branche sur les **ports rouges 1 et 2** de la Pinoo Pi. Le code de cette page suppose que le capteur est branché sur le **port 2** ; si tu le branches sur le port 1, écris `PORT_1A` à la place de `PORT_2A` dans le code. L'écran LCD de l'exemple se branche sur le **port 8**.
+
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Carte Pinoo Pi

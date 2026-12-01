@@ -3,9 +3,11 @@ icon: material/information-outline
 ---
 
 # What Is Pinoo Pi?
+
 ![](../assets/adsiz-tasarim-2.png){ loading=lazy }
  
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ loading=lazy }
+
 ### What is Pinoo Pi, in short?
 
 Pinoo Pi is a development board made so you can build projects more easily.

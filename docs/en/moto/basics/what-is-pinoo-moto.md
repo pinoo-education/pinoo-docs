@@ -3,7 +3,9 @@ icon: material/information-outline
 ---
 
 # What Is Pinoo Moto?
+
 ![](../assets/pinoo-moto-etiketli-1.png){ width="563" loading=lazy }
+
 ## What Is Pinoo Moto?
 
 Pinoo Moto is an advanced motor control board designed for education, prototyping and robotics projects. It lets you control many motors from one place.

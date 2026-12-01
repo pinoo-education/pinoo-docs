@@ -39,14 +39,18 @@ Dans ce projet, nous allons utiliser deux cartes **Pinoo ESP32**. Le but : quand
 
 * **GPIO16 (port 1)**
 *
+
 ![](../assets/sema-2.png){ width="375" loading=lazy }
+
 ***
 
 #### Carte réceptrice (LED) :
 
 * **GPIO16 (port 1)**
 *
+
 ![](../assets/sema-1.png){ width="375" loading=lazy }
+
 ***
 
 ### Étape 1 : le code de la carte réceptrice

@@ -3,7 +3,9 @@ icon: material/information-outline
 ---
 
 # Qu'est-ce que la carte Pinoo ESP32 ?
+
 ![Carte Pinoo ESP32 (Shield V1.2)](../assets/pinoo-esp32-v1-2.png){ width="563" loading=lazy }
+
 ### **Qu'est-ce que la carte Pinoo ESP32 ?**
 
 La **Pinoo ESP32** est une carte de développement qui permet de réaliser facilement des projets avec des capteurs, des moteurs, des écrans et d'autres modules. Elle est construite autour d'un **microcontrôleur ESP32** qui gère le Wi-Fi et le Bluetooth. Cette carte convient particulièrement aux **cours de programmation et aux projets IoT**.

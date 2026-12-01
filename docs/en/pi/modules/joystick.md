@@ -25,6 +25,7 @@ Most joysticks also have a push button in the middle.
 ### Where does it plug in?
 
 The joystick plugs into the **red-yellow ports 1 and 2** on the Pinoo Pi. The code on this page assumes the joystick is plugged into **Port 1**; if you plug it into Port 2, write `PORT_2A` and `PORT_2B` instead of `PORT_1A` and `PORT_1B` in the code. The LCD screen in the example plugs into **Port 8**.
+
 ![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi board

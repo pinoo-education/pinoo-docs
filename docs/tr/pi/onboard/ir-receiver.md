@@ -3,7 +3,9 @@ icon: material/remote
 ---
 
 # Dahili IR (Kızılötesi) Alıcı Nedir? Nasıl Kullanılır?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### Dahili IR alıcı nedir?
 
 Dahili IR alıcı, uzaktan kumandadan gelen sinyalleri okuyan parçadır. Kartın üzerinde hazır bulunur.

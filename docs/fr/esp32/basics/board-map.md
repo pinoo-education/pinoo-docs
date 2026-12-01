@@ -9,7 +9,9 @@ Cette page te montre d'un seul coup d'œil où se trouve chaque connexion sur la
 ***
 
 ## 1. Qu'y a-t-il sur la carte ?
+
 ![Carte Pinoo ESP32 (Shield V1.2)](../assets/pinoo-esp32-v1-2.png){ width="563" loading=lazy }
+
 * **ESP32-WROOM-32D :** le microcontrôleur, qui contient lui-même le Wi-Fi et le Bluetooth. Pas besoin de module en plus pour se connecter à Internet.
 * **10 ports RJ11 :** pour brancher les capteurs et les modules en prêt-à-l'emploi, sans fouillis de câbles.
 * **Pilote de moteurs (L293D) :** il fait tourner 2 moteurs à courant continu ou 1 moteur pas à pas.

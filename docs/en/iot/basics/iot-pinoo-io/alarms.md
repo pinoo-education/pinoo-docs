@@ -44,14 +44,19 @@ Let's press the Add button to create the script node.
 
 ![](../../assets/image-99.png){ loading=lazy }
 ![](../../assets/image-101.png){ loading=lazy }
+
 You should get a view like the one in the picture.
 
 Now let's connect the input node to the script node as shown in the picture.
 
 The input node handles the data coming from the devices.
+
 ![](../../assets/20250713-1314-28-9296582-ezgif-com-video-to-gif-converter.gif){ loading=lazy }
+
 Now let's find the node we need to create an alarm.
+
 ![](../../assets/image-102.png){ loading=lazy }
+
 Search for "alarm" in the search box, then drag the "create alarm" node onto the screen.
 
 ![](../../assets/image-103.png)
@@ -65,6 +70,7 @@ Here, let's give our node a name. "Motion Alarm" would be a good choice.
 When we scroll down, the **"Alarm type"** field appears. It sets the **name of the alarm**, and **"Alarm severity"** sets **how important the alarm is**.
 
 From most to least important, the alarm severities are Critical, Major, Minor, Warning and Indeterminate.
+
 ![](../../assets/image-105.png){ loading=lazy }
 ![](../../assets/image-106.png){ loading=lazy }
 

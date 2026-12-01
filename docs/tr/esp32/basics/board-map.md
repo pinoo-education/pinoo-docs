@@ -9,7 +9,9 @@ Bu sayfa, Pinoo ESP32 kartında hangi bağlantının nerede olduğunu ve hangi p
 ***
 
 ## 1. Kartın Üzerinde Neler Var?
+
 ![Pinoo ESP32 kartı (Shield V1.2)](../assets/pinoo-esp32-v1-2.png){ width="563" loading=lazy }
+
 * **ESP32-WROOM-32D:** Wi-Fi ve Bluetooth'u kendi içinde barındıran mikrodenetleyici. İnternete bağlanmak için ek modül gerekmez.
 * **10 adet RJ11 kapısı:** Sensör ve modülleri kablo karmaşası olmadan tak-çalıştır bağlamak içindir.
 * **Motor sürücüsü (L293D):** 2 DC motor ya da 1 step motor sürer.

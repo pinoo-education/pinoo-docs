@@ -3,7 +3,9 @@ icon: material/cog-sync
 ---
 
 # Qu'est-ce qu'un moteur pas à pas ? Comment l'utiliser ?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### Qu'est-ce qu'un moteur pas à pas ?
 
 Un moteur pas à pas est un moteur qui bouge par petits pas. C'est pourquoi on peut régler sa position de façon plus contrôlée.

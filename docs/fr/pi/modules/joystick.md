@@ -25,6 +25,7 @@ La plupart des joysticks ont aussi, au milieu, un bouton sur lequel tu peux appu
 ### Où le brancher ?
 
 Le joystick se branche sur les **ports rouge-jaune 1 et 2** de la Pinoo Pi. Le code de cette page suppose que le joystick est branché sur le **port 1** ; si tu le branches sur le port 2, écris `PORT_2A` et `PORT_2B` à la place de `PORT_1A` et `PORT_1B` dans le code. L'écran LCD de l'exemple se branche sur le **port 8**.
+
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Carte Pinoo Pi

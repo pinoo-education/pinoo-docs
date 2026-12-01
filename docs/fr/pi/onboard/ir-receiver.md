@@ -3,7 +3,9 @@ icon: material/remote
 ---
 
 # Qu'est-ce que le récepteur IR (infrarouge) intégré ? Comment l'utiliser ?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### Qu'est-ce que le récepteur IR intégré ?
 
 Le récepteur IR intégré est la pièce qui lit les signaux envoyés par une télécommande. Il est déjà présent sur la carte.

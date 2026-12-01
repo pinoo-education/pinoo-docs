@@ -23,6 +23,7 @@ Bu sensör eğilmeyi, sarsıntıyı ya da darbeyi algılar. Yani bir şey sallan
 ### Nereye takılır?
 
 Eğim ve darbe sensörü, Pinoo Pi üzerindeki **3-8 arasındaki mor kapılara** takılır. Bu sayfadaki kod sensörün **Kapı 3**'e takıldığını varsayar. Sensör eğilince yanacak bir **LED modülünü Kapı 4**'e tak.
+
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi Kartı

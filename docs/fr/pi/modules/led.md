@@ -22,6 +22,7 @@ Le module LED est un module de sortie simple qui fait de la lumière. Quand l'é
 ### Où le brancher ?
 
 Le module LED se branche sur les **ports violets 3 à 8** de la Pinoo Pi. Le code de cette page suppose que la LED est branchée sur le **port 3** ; si tu utilises un autre port, change `PORT_3` dans le code (par exemple `PORT_5`).
+
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Carte Pinoo Pi

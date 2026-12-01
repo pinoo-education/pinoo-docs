@@ -23,6 +23,7 @@ Le capteur de mouvement détecte s'il y a du mouvement dans un endroit. On appel
 ### Où le brancher ?
 
 Le module capteur de mouvement se branche sur les **ports violets 3 à 8** de la Pinoo Pi. Le code de cette page suppose que le capteur est branché sur le **port 3**. Branche un **module LED sur le port 4** : il s'allumera quand un mouvement est détecté.
+
 ![Carte Pinoo Pi](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Carte Pinoo Pi

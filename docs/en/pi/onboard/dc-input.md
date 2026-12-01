@@ -3,7 +3,9 @@ icon: material/power-plug
 ---
 
 # What Is the DC Input? How Do You Use It?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### What is the DC power input?
 
 The DC power input is the place used to give the board power from outside.

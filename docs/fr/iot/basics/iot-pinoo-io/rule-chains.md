@@ -13,7 +13,9 @@ Une Rule Chain (chaîne de règles) est une suite d'étapes qui sert à traiter 
 ![](../../assets/image-93.png){ loading=lazy }
 
 Dans le menu de gauche, clique sur Rule Chains.
+
 ![](../../assets/image-94.png){ loading=lazy }
+
 Clique sur l'icône + en haut à droite, puis sur le bouton « Create new rule chain ».
 
 ![](../../assets/image-95.png){ loading=lazy }

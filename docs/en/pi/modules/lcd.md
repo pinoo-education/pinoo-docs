@@ -25,6 +25,7 @@ It's very handy if you want to see the value you measure in your project.
 ### Where does it plug in?
 
 The LCD screen plugs into the **purple-green port 8** on the Pinoo Pi.
+
 ![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi board

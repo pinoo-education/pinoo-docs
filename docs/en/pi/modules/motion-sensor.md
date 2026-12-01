@@ -23,6 +23,7 @@ The motion sensor detects whether there is movement in a place. This module is o
 ### Where does it plug in?
 
 The motion sensor module plugs into the **purple ports 3 to 8** on the Pinoo Pi. The code on this page assumes the sensor is plugged into **Port 3**. Plug an **LED module into Port 4** to light up when motion is detected.
+
 ![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi board

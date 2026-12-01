@@ -23,6 +23,7 @@ This sensor measures the temperature and humidity of the air. You get two differ
 ### Where does it plug in?
 
 The temperature-humidity sensor plugs into the **purple ports 3 to 8** on the Pinoo Pi. The code on this page assumes the sensor is plugged into **Port 3**; if you use another port, change `PORT_3` in the code. The LCD screen in the example plugs into **Port 8**.
+
 ![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi board

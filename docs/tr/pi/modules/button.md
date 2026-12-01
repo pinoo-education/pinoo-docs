@@ -22,6 +22,7 @@ Buton modülü, elle kontrol edilen basit bir giriş modülüdür. Basıldığı
 ### Nereye takılır?
 
 Buton modülü, Pinoo Pi üzerindeki **3-8 arasındaki mor kapılara** takılır. Bu sayfadaki kod butonun **Kapı 3**'e takıldığını varsayar. Butona basınca yanacak bir **LED modülünü Kapı 4**'e tak.
+
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi Kartı

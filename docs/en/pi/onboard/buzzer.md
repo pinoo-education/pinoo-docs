@@ -3,7 +3,9 @@ icon: material/volume-high
 ---
 
 # What Is the Built-in Buzzer? How Do You Use It?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### What is the built-in buzzer?
 
 The built-in buzzer is a small sound part on top of the board. It can make sound without connecting any extra module.

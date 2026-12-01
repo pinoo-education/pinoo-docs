@@ -3,7 +3,9 @@ icon: material/information-outline
 ---
 
 # Qu'est-ce que la Pinoo Moto ?
+
 ![](../assets/pinoo-moto-etiketli-1.png){ width="563" loading=lazy }
+
 ## Qu'est-ce que la Pinoo Moto ?
 
 La Pinoo Moto est une carte de contrôle de moteurs avancée, conçue pour l'éducation, les prototypes et les projets de robotique. Elle permet de contrôler plusieurs moteurs depuis un seul endroit.

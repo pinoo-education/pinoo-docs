@@ -3,7 +3,9 @@ icon: material/volume-high
 ---
 
 # Dahili Buzzer Nedir? Nasıl Kullanılır?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### Dahili buzzer nedir?
 
 Dahili buzzer, kartın üstünde bulunan küçük ses parçasıdır. Ekstra modül bağlamadan ses çıkarabilir.

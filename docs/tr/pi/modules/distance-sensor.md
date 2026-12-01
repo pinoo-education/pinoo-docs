@@ -23,6 +23,7 @@ Bu sensör bir nesnenin ne kadar uzakta olduğunu ölçer. Bunu ses dalgalarıyl
 ### Nereye takılır?
 
 Ultrasonik mesafe sensörü, Pinoo Pi üzerindeki **3 ve 8 numaralı mor-yeşil kapılara** takılır. Bu sayfadaki kod sensörün **Kapı 3**'e takıldığını varsayar: trig Kapı 3'ün ikinci pini olan **pin 3**, echo `PORT_3A` (pin 2). Ölçülen mesafe **Kapı 8**'e takılan LCD ekranda görünür.
+
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi Kartı

@@ -3,7 +3,9 @@ icon: material/cog-sync
 ---
 
 # Step Motor Nedir? Nasıl Kullanılır?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### Step motor nedir?
 
 Step motor, hareketini küçük adımlarla yapan motordur. Bu yüzden konumu daha kontrollü ayarlanabilir.

@@ -3,7 +3,9 @@ icon: material/remote
 ---
 
 # What Is the Built-in IR (Infrared) Receiver? How Do You Use It?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### What is the built-in IR receiver?
 
 The built-in IR receiver is the part that reads signals from a remote control. It's already there on the board.

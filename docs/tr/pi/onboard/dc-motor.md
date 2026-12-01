@@ -3,7 +3,9 @@ icon: material/engine
 ---
 
 # DC Motor Nedir? Nasıl Kullanılır?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### DC motor nedir?
 
 DC motor, elektrik geldiğinde dönen motordur. Projeye hareket kazandırır.

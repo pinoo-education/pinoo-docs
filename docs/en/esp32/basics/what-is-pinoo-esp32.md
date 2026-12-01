@@ -3,7 +3,9 @@ icon: material/information-outline
 ---
 
 # What Is the Pinoo ESP32 Board?
+
 ![Pinoo ESP32 board (Shield V1.2)](../assets/pinoo-esp32-v1-2.png){ width="563" loading=lazy }
+
 ### **What Is the Pinoo ESP32 Board?**
 
 **Pinoo ESP32** is a development board that lets you easily build projects with sensors, motors, screens and other modules. At its heart is the **ESP32 microcontroller**, with Wi-Fi and Bluetooth support. This board is especially suited to **coding lessons and IoT projects**.

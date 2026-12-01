@@ -3,9 +3,11 @@ icon: material/information-outline
 ---
 
 # Qu'est-ce que la Pinoo Pi ?
+
 ![](../assets/adsiz-tasarim-2.png){ loading=lazy }
  
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ loading=lazy }
+
 ### La Pinoo Pi en bref
 
 La Pinoo Pi est une carte de développement conçue pour que tu montes tes projets plus facilement.

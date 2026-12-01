@@ -3,7 +3,9 @@ icon: material/engine
 ---
 
 # What Is a DC Motor? How Do You Use It?
+
 ![](../assets/pinoo-pi-kart-resmi-2-1.png){ width="375" loading=lazy }
+
 ### What is a DC motor?
 
 A DC motor is a motor that spins when electricity comes in. It gives your project movement.

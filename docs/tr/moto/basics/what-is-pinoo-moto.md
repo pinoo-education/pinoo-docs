@@ -3,7 +3,9 @@ icon: material/information-outline
 ---
 
 # Pinoo Moto Nedir?
+
 ![](../assets/pinoo-moto-etiketli-1.png){ width="563" loading=lazy }
+
 ## Pinoo Moto Nedir?
 
 Pinoo Moto; eğitim, prototipleme ve robotik projeler için tasarlanmış, çoklu motor kontrolünü tek merkezden sağlayan gelişmiş bir motor kontrol kartıdır.

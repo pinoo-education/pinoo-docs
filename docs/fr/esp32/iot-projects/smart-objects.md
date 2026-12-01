@@ -62,7 +62,9 @@ et **l'allumer et l'éteindre à distance depuis iot.pinoo.io.**
 ## Comment brancher le relais ? (Étape par étape)
 
 ### Branchons un bout du câble sur le relais et l'autre bout sur le port 1.
+
 ![](../assets/sema-3.png){ width="375" loading=lazy }
+
 Grâce à ces branchements, l'ESP32 peut envoyer au relais un signal « allume/éteins ».
 
 ***

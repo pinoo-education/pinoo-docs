@@ -25,6 +25,7 @@ Projede ölçtüğün değeri görmek istiyorsan çok kullanışlıdır.
 ### Nereye takılır?
 
 LCD ekran, Pinoo Pi üzerindeki **8 numaralı mor-yeşil kapıya** takılır.
+
 ![Pinoo Pi Kartı](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi Kartı

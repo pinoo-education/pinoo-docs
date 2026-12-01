@@ -62,7 +62,9 @@ and **turn it on and off remotely through iot.pinoo.io.**
 ## How Do You Connect the Relay? (Step by Step)
 
 ### Plug one end of the cable into the relay and the other end into Port 1.
+
 ![](../assets/sema-3.png){ width="375" loading=lazy }
+
 Thanks to this connection, the ESP32 can send an “on/off” signal to the relay.
 
 ***

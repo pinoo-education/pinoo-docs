@@ -23,6 +23,7 @@ This sensor measures how far away an object is. It does this with sound waves.
 ### Where does it plug in?
 
 The ultrasonic distance sensor plugs into the **purple-green ports 3 and 8** on the Pinoo Pi. The code on this page assumes the sensor is plugged into **Port 3**: trig is **pin 3**, the second pin of Port 3, and echo is `PORT_3A` (pin 2). The measured distance appears on the LCD screen plugged into **Port 8**.
+
 ![Pinoo Pi board](../assets/pinoo-pi-kart-resmi-2.png){ width="375" loading=lazy }
 /// caption
 Pinoo Pi board
