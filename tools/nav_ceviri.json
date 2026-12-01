@@ -398,5 +398,21 @@
   "6. İlk Motorun": [
     "6. Your First Motor",
     "6. Ton premier moteur"
+  ],
+  "2. Pinoo OS'u Kur": [
+    "2. Install Pinoo OS",
+    "2. Installer Pinoo OS"
+  ],
+  "3. Kartı Tak ve Aç": [
+    "3. Attach and Power On",
+    "3. Brancher et allumer"
+  ],
+  "4. Pinoo Studio ile İlk Kod": [
+    "4. First Code with Pinoo Studio",
+    "4. Premier code avec Pinoo Studio"
+  ],
+  "5. Arduino IDE ile İlk Kod": [
+    "5. First Code with Arduino IDE",
+    "5. Premier code avec l'Arduino IDE"
   ]
 }
