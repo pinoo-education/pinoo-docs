@@ -37,10 +37,6 @@ Tu as deux possibilités. Les blocs sont les mêmes dans les deux :
 
 Nous avons testé les étapes de cette page avec l'application **Pinoo Studio**. Sur pinoocode.com, les blocs et les étapes sont les mêmes.
 
-!!! note "À propos des captures d'écran"
-
-    Les captures d'écran de cette page montrent Pinoo Studio en turc. Pour passer l'application en français, utilise le menu de langue de l'éditeur. Les noms des boutons dans ta langue peuvent être un peu différents de ceux écrits ici.
-
 ## Ouvrir l'éditeur
 
 <div class="pinoo-steps" markdown>
@@ -66,7 +62,7 @@ La barre du haut de l'éditeur a deux boutons, **Mode direct** et **Mode de tél
 | **Comment ça marche ?** | Les blocs arrivent sur la carte **immédiatement**. Tu cliques sur un bloc, la carte l'exécute tout de suite. | Tous les blocs sont **transformés en code** puis **téléversés** sur la carte. |
 | **Faut-il l'ordinateur ?** | **Oui.** Si le câble est débranché, la carte s'arrête. | **Non.** Une fois le téléversement terminé, tu peux débrancher le câble et la carte continue de fonctionner (si elle a une source d'alimentation). |
 | **À quoi ça sert ?** | Essayer, explorer, jouer avec le personnage à l'écran (lutin). | Les projets qui fonctionnent tout seuls : un robot, une lampe intelligente, une alarme... |
-| **Préparation** | Le **Logiciel de la carte** est téléversé une fois sur la carte (voir plus bas). | Aucune préparation. |
+| **Préparation** | Le **Micrologiciel** est téléversé une fois sur la carte (voir plus bas). | Aucune préparation. |
 
 Dans ce guide, nous utiliserons le **Mode de téléchargement**, car ton projet reste alors dans ta carte. Clique sur **Mode de téléchargement** dans la barre du haut :
 
@@ -74,18 +70,18 @@ Dans ce guide, nous utiliserons le **Mode de téléchargement**, car ton projet 
 
 L'éditeur a trois parties :
 
-* **Les catégories à gauche :** des boutons de couleur comme Contrôle, LED et buzzer, Capteurs. Clique sur l'un d'eux pour voir les blocs de ce groupe.
+* **Les catégories à gauche :** des boutons de couleur comme Contrôle, Led et Buzzer, Capteurs. Clique sur l'un d'eux pour voir les blocs de ce groupe.
 * **Les blocs au milieu :** les blocs de la catégorie choisie. Tu les fais glisser d'ici et tu les déposes à droite.
 * **L'espace de travail à droite :** la zone vide où tu construis ton programme.
 
-??? info "Si tu veux utiliser le Mode direct : le Logiciel de la carte"
+??? info "Si tu veux utiliser le Mode direct : le Micrologiciel"
 
     En Mode direct, la carte fait tourner un logiciel spécial qui écoute les commandes de l'ordinateur. Tu dois téléverser ce logiciel une fois sur la carte :
 
     1. Clique sur **Mode direct** dans la barre du haut.
-    2. Appuie sur le bouton **Téléverser le logiciel de la carte** et attends la fin.
+    2. Appuie sur le bouton **Téléverser le Micrologiciel** et attends la fin.
 
-    Si tu téléverses **un autre code** sur la carte (avec le Mode de téléchargement ou l'Arduino IDE), ce logiciel est effacé. Quand tu reviens au Mode direct, tu dois téléverser à nouveau le Logiciel de la carte.
+    Si tu téléverses **un autre code** sur la carte (avec le Mode de téléchargement ou l'Arduino IDE), ce logiciel est effacé. Quand tu reviens au Mode direct, tu dois téléverser à nouveau le Micrologiciel.
 
 ## Brancher ta carte
 
@@ -109,7 +105,7 @@ Quand tu vois « Connecté », appuie sur **Aller à l'éditeur** pour revenir �
 
 ## Empiler les blocs
 
-Construisons maintenant notre programme. Nous appelons les deux lumières de la carte **Gauche** et **Droite**. Quand l'une est rouge, l'autre sera bleue, puis elles échangeront.
+Construisons maintenant notre programme. Nous appelons les deux lumières de la carte **Gauche** et **À droite**. Quand l'une est rouge, l'autre sera bleue, puis elles échangeront.
 
 Une fois terminé, ton programme ressemblera à ceci :
 
@@ -117,7 +113,7 @@ Une fois terminé, ton programme ressemblera à ceci :
 
 !!! warning "Choisir une couleur ne suffit pas, il faut allumer la lumière"
 
-    Le bloc **Régler la couleur de la LED RVB intégrée** ne fait que **préparer** la couleur. Pour que la lumière s'allume dans cette couleur, tu dois ajouter ensuite le bloc **LED RVB allumer**. Si tu oublies ce bloc, le téléversement réussit, mais les lumières ne s'allument jamais.
+    Le bloc **Définir la couleur de la LED RVB interne** ne fait que **préparer** la couleur. Pour que la lumière s'allume dans cette couleur, tu dois ajouter ensuite le bloc **LED RVB allumer**. Si tu oublies ce bloc, le téléversement réussit, mais les lumières ne s'allument jamais.
 
 Construisons-le étape par étape :
 
@@ -133,13 +129,13 @@ Clique sur **Contrôle**. Fais glisser le bloc **répéter indéfiniment** et ac
 
 ### Les blocs de couleur
 
-Clique sur **LED et buzzer**. Dépose le bloc **Régler la couleur de la LED RVB intégrée** à l'intérieur de **répéter indéfiniment**. **Gauche** est choisi dans la liste et la couleur est **rouge** ; laisse comme ça.
+Clique sur **Led et Buzzer**. Dépose le bloc **Définir la couleur de la LED RVB interne** à l'intérieur de **répéter indéfiniment**. **Gauche** est choisi dans la liste et la couleur est **rouge** ; laisse comme ça.
 
-Ajoute un deuxième bloc identique et accroche-le sous le premier. Cette fois, choisis **Droite** dans la liste. Pour mettre la couleur en bleu, clique sur la case de couleur et fais glisser le curseur **Couleur** du haut vers la droite, jusqu'à environ **65**.
+Ajoute un deuxième bloc identique et accroche-le sous le premier. Cette fois, choisis **À droite** dans la liste. Pour mettre la couleur en bleu, clique sur la case de couleur et fais glisser le curseur **Couleur** du haut vers la droite, jusqu'à environ **65**.
 
 ### Allumer les lumières
 
-Dans **LED et buzzer**, ajoute le bloc **LED RVB allumer** sous les deux blocs de couleur. C'est ce bloc qui envoie les couleurs préparées aux lumières.
+Dans **Led et Buzzer**, ajoute le bloc **LED RVB allumer** sous les deux blocs de couleur. C'est ce bloc qui envoie les couleurs préparées aux lumières.
 
 ### Attendre
 
@@ -147,7 +143,7 @@ Dans **Contrôle**, ajoute le bloc **attendre secondes** et remplace le `1` à l
 
 ### Échanger
 
-Fais un clic droit sur le premier bloc de couleur et choisis **Dupliquer**. Tous les blocs en dessous sont copiés aussi. Accroche la copie sous le bloc d'attente. Inverse les couleurs de la copie : **Gauche bleu**, **Droite rouge**.
+Fais un clic droit sur le premier bloc de couleur et choisis **Dupliquer**. Tous les blocs en dessous sont copiés aussi. Accroche la copie sous le bloc d'attente. Inverse les couleurs de la copie : **Gauche bleu**, **À droite rouge**.
 
 </div>
 

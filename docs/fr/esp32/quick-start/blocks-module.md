@@ -95,7 +95,7 @@ Depuis **Capteurs**, dépose le bloc **Lire la valeur du port du bouton** dans l
 
 ### Allumer la LED
 
-Depuis **LED et buzzer**, dépose le bloc **Régler la valeur du port LED** dans la première ouverture de **si**. Il arrive avec le port **1** ; choisis **1** dans la liste **Valeur**.
+Depuis **Led et Buzzer**, dépose le bloc **Définir la valeur du port LED** dans la première ouverture de **si**. Il arrive avec le port **1** ; choisis **1** dans la liste **Valeur**.
 
 ### Éteindre la LED
 
@@ -129,11 +129,11 @@ Bravo ! Tu as fait un programme qui **perçoit** le monde autour de la carte (le
 
     ??? tip "Indice"
 
-        Mets `3` comme numéro de port dans les blocs **port LED**.
+        Mets `3` comme numéro de port dans les blocs **Définir la valeur du port LED**.
 
 ??? example "Mission 3 : ajouter un buzzer"
 
-    Si tu as un module buzzer, branche-le sur le **port 4**. Avec le bloc **Régler la valeur du port du buzzer** de **LED et buzzer**, fais sonner le buzzer en même temps que la LED quand tu appuies sur le bouton.
+    Si tu as un module buzzer, branche-le sur le **port 4**. Avec le bloc **Régler la valeur du port du buzzer** de **Led et Buzzer**, fais sonner le buzzer en même temps que la LED quand tu appuies sur le bouton.
 
 ## Et ensuite ?
 

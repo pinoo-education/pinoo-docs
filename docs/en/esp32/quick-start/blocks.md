@@ -37,10 +37,6 @@ You have two options. Both use the same blocks:
 
 We tested the steps on this page with the **Pinoo Studio** app. The blocks and the steps are the same on pinoocode.com.
 
-!!! note "About the screenshots"
-
-    The screenshots on this page show Pinoo Studio in Turkish. To switch the app to English, use the language menu in the editor. Button names in your language may differ slightly from the ones written here.
-
 ## Open the editor
 
 <div class="pinoo-steps" markdown>
@@ -51,9 +47,9 @@ Open Pinoo Studio (or go to [pinoocode.com](https://pinoocode.com){ target="_bla
 
 ### Open Vertical Blocks
 
-Click the **Vertical Blocks** tab at the top, then the **Start Editor** button on the right.
+Click the **Vertical Blocks** tab at the top, then the **Launch Editor** button on the right.
 
-![The Vertical Blocks tab and the Start Editor button on the Pinoo ESP32 page](assets/studio-dikey-bloklar.png){ .ekran loading=lazy }
+![The Vertical Blocks tab and the Launch Editor button on the Pinoo ESP32 page](assets/studio-dikey-bloklar.png){ .ekran loading=lazy }
 
 </div>
 
@@ -74,7 +70,7 @@ In this guide we'll use **Upload Mode**, because your project then stays on your
 
 The editor has three parts:
 
-* **Categories on the left:** colored buttons such as Control, LED and Buzzer, Sensors. Click one to see the blocks in that group.
+* **Categories on the left:** colored buttons such as Control, Led and Buzzer, Sensors. Click one to see the blocks in that group.
 * **Blocks in the middle:** the blocks of the selected category. You drag them from here and drop them on the right.
 * **Workspace on the right:** the empty area where you build your program.
 
@@ -83,7 +79,7 @@ The editor has three parts:
     In Live Mode, the board runs special software that listens to commands from the computer. You need to upload this software to the board once:
 
     1. Click **Live Mode** in the top bar.
-    2. Press the **Upload Board Firmware** button and wait for it to finish.
+    2. Press the **Upload Firmware** button and wait for it to finish.
 
     If you upload **any other code** to the board (with Upload Mode or Arduino IDE), this software is erased. When you go back to Live Mode, you need to upload the Board Firmware again.
 
@@ -109,7 +105,7 @@ When you see "Connected", press **Go to Editor** to return to the editor.
 
 ## Stack the blocks
 
-Now let's build our program. We call the board's two lights **Left** and **Right**. While one is red, the other will be blue, and then they will swap.
+Now let's build our program. We call the board's two lights **left** and **right**. While one is red, the other will be blue, and then they will swap.
 
 When you're done, your program will look like this:
 
@@ -117,7 +113,7 @@ When you're done, your program will look like this:
 
 !!! warning "Setting a color isn't enough, you have to turn the light on"
 
-    The **Set Built-in RGB LED Color** block only **prepares** the light's color. To make the light shine in that color, you must add the **RGB LED turn on** block after it. If you forget this block, the upload succeeds but the lights never turn on.
+    The **Change Internal RGB Led Color** block only **prepares** the light's color. To make the light shine in that color, you must add the **RGB LED turn on** block after it. If you forget this block, the upload succeeds but the lights never turn on.
 
 Let's build it step by step:
 
@@ -125,7 +121,7 @@ Let's build it step by step:
 
 ### Start block
 
-Click **General Blocks** on the left. Drag the **Upload Pinoo Board** block and drop it on the workspace. Your program starts here.
+Click **Pinoo General** on the left. Drag the **Upload Pinoo Board** block and drop it on the workspace. Your program starts here.
 
 ### Repeat forever
 
@@ -133,13 +129,13 @@ Click **Control**. Drag the **forever** block and snap it under **Upload Pinoo B
 
 ### Color blocks
 
-Click **LED and Buzzer**. Drop the **Set Built-in RGB LED Color** block inside the mouth of **forever**. **Left** is selected in the list and the color is **red**; leave it like that.
+Click **Led and Buzzer**. Drop the **Change Internal RGB Led Color** block inside the mouth of **forever**. **left** is selected in the list and the color is **red**; leave it like that.
 
-Add another one of the same block and snap it under the first. This time choose **Right** from the list. To make the color blue, click the color box and drag the top **Color** slider to the right, to about **65**.
+Add another one of the same block and snap it under the first. This time choose **right** from the list. To make the color blue, click the color box and drag the top **Color** slider to the right, to about **65**.
 
 ### Turn on the lights
 
-From **LED and Buzzer**, add the **RGB LED turn on** block under the two color blocks. This is the block that sends the colors you prepared to the lights.
+From **Led and Buzzer**, add the **RGB LED turn on** block under the two color blocks. This is the block that sends the colors you prepared to the lights.
 
 ### Wait
 
@@ -147,7 +143,7 @@ From **Control**, add the **wait seconds** block and change the `1` inside it to
 
 ### Swap
 
-Right-click the first color block and choose **Duplicate**. All the blocks under it are copied too. Snap the copy under the wait block. Swap the colors in the copy: **Left blue**, **Right red**.
+Right-click the first color block and choose **Duplicate**. All the blocks under it are copied too. Snap the copy under the wait block. Swap the colors in the copy: **left blue**, **right red**.
 
 </div>
 

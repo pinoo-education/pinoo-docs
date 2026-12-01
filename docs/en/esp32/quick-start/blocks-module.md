@@ -81,7 +81,7 @@ Make sure **Upload Mode** is selected in the editor. To clear the previous progr
 
 ### Start and repeat
 
-Place **Upload Pinoo Board** from **General Blocks**, and under it **forever** from **Control**.
+Place **Upload Pinoo Board** from **Pinoo General**, and under it **forever** from **Control**.
 
 ### If... else
 
@@ -91,11 +91,11 @@ From **Control**, drop the **if ... then ... else** block inside **forever**.
 
 From **Operators**, drop the green **=** block into the hexagon-shaped slot next to **if**.
 
-From **Sensors**, drop the **Read Button Port Value** block into the left box of **=**. In the block's list, set the port number to **2**. Delete the `50` in the right box of **=** and type `1`.
+From **Sensors**, drop the **Read Button Port** block into the left box of **=**. In the block's list, set the port number to **2**. Delete the `50` in the right box of **=** and type `1`.
 
 ### Turn the LED on
 
-From **LED and Buzzer**, drop the **Set LED Port Value** block into the first mouth of **if**. It comes with port **1**; choose **1** from the **Value** list.
+From **Led and Buzzer**, drop the **Set Led Value Port** block into the first mouth of **if**. It comes with port **1**; choose **1** from the **Value** list.
 
 ### Turn the LED off
 
@@ -129,11 +129,11 @@ Congratulations! You've made a program that **senses** the world around the boar
 
     ??? tip "Hint"
 
-        Change the port number in the **LED Port** blocks to `3`.
+        Change the port number in the **Set Led Value Port** blocks to `3`.
 
 ??? example "Task 3: Add a buzzer"
 
-    If you have a buzzer module, plug it into **Port 4**. Use the **Set Buzzer Port Value** block from **LED and Buzzer** so that the buzzer beeps together with the LED when you press the button.
+    If you have a buzzer module, plug it into **Port 4**. Use the **Set Buzzer Value Port** block from **Led and Buzzer** so that the buzzer beeps together with the LED when you press the button.
 
 ## What's next?
 
