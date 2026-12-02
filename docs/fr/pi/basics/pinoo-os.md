@@ -4,7 +4,7 @@ icon: material/harddisk
 
 # Qu'est-ce que Pinoo OS ?
 
-![](../assets/vncviewer-xjbklf9mnw-1.png){ loading=lazy }
+![Le bureau de Pinoo OS](../assets/pi-masaustu.png){ loading=lazy }
 
 ### Pinoo OS en bref
 
