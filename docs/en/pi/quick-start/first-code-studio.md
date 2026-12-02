@@ -39,9 +39,13 @@ Open **Pinoo Studio** from the Pinoo OS desktop or from the Pinoo Welcome screen
 
 ![Pinoo Studio, Pinoo Pi Hat board: Vertical Blocks tab and Start Editor button](../assets/pi-studio-dikey-bloklar.png){ width="560" loading=lazy }
 
+### Start block
+
+From the **Olaylar** (Events) group, drag the **🏴 tıklandığında** (when green flag clicked) block into the workspace. The program starts from this block when you click the green flag.
+
 ### Forever
 
-Put the **sürekli tekrarla** (forever) block in the workspace. Place an **eğer ... ise ... değilse** (if ... then ... else) block inside it. Use the search box on the left to find blocks.
+Snap the **sürekli tekrarla** (forever) block under the **tıklandığında** block. Place an **eğer ... ise ... değilse** (if ... then ... else) block inside it. Use the search box on the left to find blocks.
 
 ### Question: is the button being pressed?
 
@@ -51,7 +55,7 @@ Put an **=** block in the space next to **eğer** (if). Put the **Buton Kapı [3
 
 Put the **LED Kapı [4] Değeri [1] Ayarla** (set LED) block inside **eğer**: port **4**, value **1**. Put another one of the same block inside **değilse** (else) and set its value to **0**.
 
-![The finished program in Pinoo Studio: forever, if button is 1 then LED 1, else LED 0](../assets/pi-studio-program.png){ width="700" loading=lazy }
+![The finished program in Pinoo Studio: green flag, forever, if button is 1 then LED 1, else LED 0](../assets/pi-studio-program.png){ width="700" loading=lazy }
 
 ### Upload
 

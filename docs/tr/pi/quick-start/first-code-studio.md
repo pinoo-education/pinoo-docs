@@ -39,9 +39,13 @@ Pinoo OS masaüstünden ya da Pinoo Welcome ekranından **Pinoo Studio**'yu aç.
 
 ![Pinoo Studio, Pinoo Pi Hat kartı: Dikey Bloklar sekmesi ve Editörü Başlat düğmesi](../assets/pi-studio-dikey-bloklar.png){ width="560" loading=lazy }
 
+### Başlangıç bloğu
+
+**Olaylar** grubundan **🏴 tıklandığında** bloğunu çalışma alanına sürükle. Program yeşil bayrağa tıklayınca bu bloktan başlar.
+
 ### Sürekli tekrarla
 
-**sürekli tekrarla** bloğunu çalışma alanına koy. İçine bir **eğer ... ise ... değilse** bloğu yerleştir. Blokları bulmak için soldaki arama kutusunu kullanabilirsin.
+**sürekli tekrarla** bloğunu **tıklandığında** bloğunun altına yapıştır. İçine bir **eğer ... ise ... değilse** bloğu yerleştir. Blokları bulmak için soldaki arama kutusunu kullanabilirsin.
 
 ### Soru: butona basılıyor mu?
 
@@ -51,7 +55,7 @@ Pinoo OS masaüstünden ya da Pinoo Welcome ekranından **Pinoo Studio**'yu aç.
 
 **eğer**'in içine **LED Kapı [4] Değeri [1] Ayarla** bloğunu koy: kapı **4**, değer **1** olsun. **değilse**'nin içine aynı bloktan bir tane daha koy, değerini **0** yap.
 
-![Pinoo Studio'da biten program: sürekli tekrarla, eğer buton 1 ise LED 1, değilse LED 0](../assets/pi-studio-program.png){ width="700" loading=lazy }
+![Pinoo Studio'da biten program: yeşil bayrak, sürekli tekrarla, eğer buton 1 ise LED 1, değilse LED 0](../assets/pi-studio-program.png){ width="700" loading=lazy }
 
 ### Yükle
 

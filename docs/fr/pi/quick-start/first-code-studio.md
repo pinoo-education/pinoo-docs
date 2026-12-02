@@ -39,9 +39,13 @@ Ouvre **Pinoo Studio** depuis le bureau de Pinoo OS ou depuis l'écran Pinoo Wel
 
 ![Pinoo Studio, carte Pinoo Pi Hat : onglet Blocs verticaux et bouton Démarrer l'éditeur](../assets/pi-studio-dikey-bloklar.png){ width="560" loading=lazy }
 
+### Bloc de départ
+
+Dans le groupe **Olaylar** (Événements), glisse le bloc **🏴 tıklandığında** (quand le drapeau vert est cliqué) dans la zone de travail. Le programme démarre de ce bloc quand tu cliques sur le drapeau vert.
+
 ### Répéter indéfiniment
 
-Pose le bloc **sürekli tekrarla** (répéter indéfiniment) dans la zone de travail. Place un bloc **eğer ... ise ... değilse** (si ... alors ... sinon) à l'intérieur. Utilise la zone de recherche à gauche pour trouver les blocs.
+Accroche le bloc **sürekli tekrarla** (répéter indéfiniment) sous le bloc **tıklandığında**. Place un bloc **eğer ... ise ... değilse** (si ... alors ... sinon) à l'intérieur. Utilise la zone de recherche à gauche pour trouver les blocs.
 
 ### La question : est-ce qu'on appuie sur le bouton ?
 
@@ -51,7 +55,7 @@ Dans l'espace à côté de **eğer** (si), mets un bloc **=**. Dans sa case de g
 
 À l'intérieur de **eğer**, mets le bloc **LED Kapı [4] Değeri [1] Ayarla** (régler la LED) : port **4**, valeur **1**. À l'intérieur de **değilse** (sinon), mets un deuxième bloc pareil, avec la valeur **0**.
 
-![Le programme terminé dans Pinoo Studio : répéter indéfiniment, si bouton = 1 alors LED 1, sinon LED 0](../assets/pi-studio-program.png){ width="700" loading=lazy }
+![Le programme terminé dans Pinoo Studio : drapeau vert, répéter indéfiniment, si bouton = 1 alors LED 1, sinon LED 0](../assets/pi-studio-program.png){ width="700" loading=lazy }
 
 ### Téléverse
 
