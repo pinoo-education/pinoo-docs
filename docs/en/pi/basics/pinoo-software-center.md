@@ -4,7 +4,9 @@ icon: material/store
 
 # What Is the Pinoo Software Center?
 
-![](../assets/image-4.png){ loading=lazy }
+![Pinoo Software Center (Turkish interface)](../assets/pi-yazilim-merkezi.png){ width="560" loading=lazy }
+
+In the start menu, click **Tercihler > Pinoo Yazılım Merkezi** (*Preferences > Pinoo Software Center*, in Turkish).
 
 ### What is the Pinoo Software Center?
 

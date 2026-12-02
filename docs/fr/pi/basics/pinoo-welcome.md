@@ -4,7 +4,7 @@ icon: material/hand-wave
 
 # Qu'est-ce que Pinoo Welcome ?
 
-![](../assets/image-5.png){ loading=lazy }
+![Écran Applications de Pinoo Welcome (interface en turc)](../assets/pi-welcome-uygulamalar.png){ width="560" loading=lazy }
 
 ### Qu'est-ce que Pinoo Welcome ?
 
@@ -30,3 +30,9 @@ C'est surtout utile pour ceux qui utilisent Pinoo OS pour la première fois. Il 
 ### Pourquoi c'est important ?
 
 Pour un débutant, les premières minutes comptent beaucoup. Pinoo Welcome rend ce premier pas plus facile.
+
+### Comment l'ouvrir ?
+
+Dans le menu de démarrage, clique sur **Donanımlar > Pinoo Welcome** (*Accessoires*, en turc).
+
+![Menu de démarrage, la liste Donanımlar (interface en turc)](../assets/pi-menu-donanimlar.png){ width="420" loading=lazy }

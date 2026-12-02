@@ -4,7 +4,9 @@ icon: material/store
 
 # Pinoo Yazılım Merkezi Nedir?
 
-![](../assets/image-4.png){ loading=lazy }
+![Pinoo Yazılım Merkezi](../assets/pi-yazilim-merkezi.png){ width="560" loading=lazy }
+
+Başlat menüsünde **Tercihler > Pinoo Yazılım Merkezi**'ne tıkla.
 
 ### Pinoo Yazılım Merkezi nedir?
 

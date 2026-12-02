@@ -49,3 +49,15 @@ Once the code is verified, your account is prepared. Your device is linked to th
 * The data shows up on the dashboard
 * You can watch your IoT projects from far away
 
+### See your device on iot.pinoo.io
+
+Log in to iot.pinoo.io. You will see your device on the **Assets > Devices** page (*Varlıklar > Cihazlar* in the Turkish interface). The **Status** column should say **Active** (*Aktif*).
+
+![iot.pinoo.io login page (Turkish interface)](../assets/pi-iot-giris.png){ width="520" loading=lazy }
+
+![iot.pinoo.io Devices page (Turkish interface)](../assets/pi-iot-cihazlar.png){ width="620" loading=lazy }
+
+!!! tip "If you want to do the activation later"
+    If you skipped the activation during the setup, you can open **Tercihler > Pinoo Kurulum ve Aktivasyon** (*Preferences > Pinoo Setup and Activation*, in Turkish) in the start menu.
+
+    ![Start menu, the Tercihler list (Turkish interface)](../assets/pi-menu-tercihler.png){ width="420" loading=lazy }

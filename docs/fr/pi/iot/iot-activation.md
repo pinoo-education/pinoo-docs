@@ -48,3 +48,16 @@ Une fois le code vérifié, ton compte est préparé. Ton appareil est relié à
 * L'appareil peut envoyer des données
 * Les données apparaissent sur le tableau de bord
 * Tu peux suivre tes projets IoT à distance
+
+### Vois ton appareil sur iot.pinoo.io
+
+Connecte-toi à iot.pinoo.io. Tu verras ton appareil sur la page **Actifs > Appareils** (*Varlıklar > Cihazlar* dans l'interface en turc). La colonne **État** doit afficher **Actif** (*Aktif*).
+
+![Page de connexion d'iot.pinoo.io (interface en turc)](../assets/pi-iot-giris.png){ width="520" loading=lazy }
+
+![Page Appareils d'iot.pinoo.io (interface en turc)](../assets/pi-iot-cihazlar.png){ width="620" loading=lazy }
+
+!!! tip "Si tu veux faire l'activation plus tard"
+    Si tu as passé l'activation pendant l'installation, tu peux ouvrir **Tercihler > Pinoo Kurulum ve Aktivasyon** (*Préférences > Installation et activation de Pinoo*, en turc) dans le menu de démarrage.
+
+    ![Menu de démarrage, la liste Tercihler (interface en turc)](../assets/pi-menu-tercihler.png){ width="420" loading=lazy }

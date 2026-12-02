@@ -4,7 +4,9 @@ icon: material/store
 
 # Qu'est-ce que le Centre de logiciels Pinoo ?
 
-![](../assets/image-4.png){ loading=lazy }
+![Centre logiciel Pinoo (interface en turc)](../assets/pi-yazilim-merkezi.png){ width="560" loading=lazy }
+
+Dans le menu de démarrage, clique sur **Tercihler > Pinoo Yazılım Merkezi** (*Préférences > Centre logiciel Pinoo*, en turc).
 
 ### Qu'est-ce que le Centre de logiciels Pinoo ?
 

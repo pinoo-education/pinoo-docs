@@ -49,3 +49,15 @@ Kod doğrulanınca hesabın hazırlanır. Cihazın bu hesapla bağlanır.
 * Veriler panelde görünür
 * IoT projelerini uzaktan izleyebilirsin
 
+### Cihazını iot.pinoo.io'da gör
+
+iot.pinoo.io'a giriş yap. **Varlıklar > Cihazlar** sayfasında cihazını görürsün. **Durum** sütununda **Aktif** yazmalı.
+
+![iot.pinoo.io giriş sayfası](../assets/pi-iot-giris.png){ width="520" loading=lazy }
+
+![iot.pinoo.io Cihazlar sayfası](../assets/pi-iot-cihazlar.png){ width="620" loading=lazy }
+
+!!! tip "Aktivasyonu sonradan yapmak istersen"
+    Kurulum sırasında aktivasyonu atladıysan, Başlat menüsünde **Tercihler > Pinoo Kurulum ve Aktivasyon**'u açabilirsin.
+
+    ![Başlat menüsü, Tercihler listesi](../assets/pi-menu-tercihler.png){ width="420" loading=lazy }
