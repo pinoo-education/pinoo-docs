@@ -21,7 +21,9 @@ Pinoo OS masaüstünden ya da Pinoo Welcome ekranından **Arduino IDE**'yi aç.
 
 ### Kartı seç
 
-**Araçlar > Kart** menüsünden **Pinoo Pi** kartını seç.
+**Araçlar > Kart** menüsünden **Pinoo Pi Hat** kartını seç. **Upload Method** (Yükleme Yöntemi) **Raspberry Pi Hat** olmalı.
+
+![Arduino IDE'de Araçlar menüsü: Kart "Pinoo Pi Hat", Upload Method "Raspberry Pi Hat"](../assets/pi-arduino-kart-menusu.png){ width="640" loading=lazy }
 
 ### Kodu yapıştır
 
@@ -44,6 +46,8 @@ void loop() {
   delay(20);
 }
 ```
+![Arduino IDE'de ButonluLed kodu ve "Derleme tamamlandı" çıktısı](../assets/pi-arduino-kod-derleme.png){ width="640" loading=lazy }
+
 
 ### Yükle
 

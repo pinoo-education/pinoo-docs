@@ -35,19 +35,23 @@ Bunu bir **eğer... ise... değilse** bloğuyla yaparız.
 
 ### Pinoo Studio'yu aç
 
-Pinoo OS masaüstünden ya da Pinoo Welcome ekranından **Pinoo Studio**'yu aç. Kartlar arasından **Pinoo Pi**'yi seç ve blok editörünü aç.
+Pinoo OS masaüstünden ya da Pinoo Welcome ekranından **Pinoo Studio**'yu aç. Kart ekranında **Pinoo Pi Hat** kartını seç, **Dikey Bloklar** sekmesine geç ve **Editörü Başlat**'a tıkla. Editör karta Raspberry Pi üzerinden kendiliğinden bağlanır; port seçmen, USB kablosu takman ya da sürücü kurman gerekmez.
+
+![Pinoo Studio, Pinoo Pi Hat kartı: Dikey Bloklar sekmesi ve Editörü Başlat düğmesi](../assets/pi-studio-dikey-bloklar.png){ width="560" loading=lazy }
 
 ### Sürekli tekrarla
 
-**sürekli tekrarla** bloğunu çalışma alanına koy. İçine bir **eğer ... ise ... değilse** bloğu yerleştir.
+**sürekli tekrarla** bloğunu çalışma alanına koy. İçine bir **eğer ... ise ... değilse** bloğu yerleştir. Blokları bulmak için soldaki arama kutusunu kullanabilirsin.
 
 ### Soru: butona basılıyor mu?
 
-**eğer**'in yanındaki boşluğa bir **=** bloğu koy. Sol kutusuna **buton okuma** bloğunu koy ve kapıyı **3** yap. Sağ kutuya `1` yaz.
+**eğer**'in yanındaki boşluğa bir **=** bloğu koy. Sol kutusuna **Buton Kapı [3] Değeri Oku** bloğunu koy ve kapıyı **3** yap. Sağ kutuya `1` yaz.
 
 ### LED'i yak ve söndür
 
-**eğer**'in içine **LED yakma** bloğunu koy, kapıyı **4**, değeri **1** yap. **değilse**'nin içine aynı bloktan bir tane daha koy, değerini **0** yap.
+**eğer**'in içine **LED Kapı [4] Değeri [1] Ayarla** bloğunu koy: kapı **4**, değer **1** olsun. **değilse**'nin içine aynı bloktan bir tane daha koy, değerini **0** yap.
+
+![Pinoo Studio'da biten program: sürekli tekrarla, eğer buton 1 ise LED 1, değilse LED 0](../assets/pi-studio-program.png){ width="700" loading=lazy }
 
 ### Yükle
 

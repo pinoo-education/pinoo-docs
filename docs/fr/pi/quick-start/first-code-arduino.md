@@ -21,7 +21,9 @@ Ouvre l'**Arduino IDE** depuis le bureau de Pinoo OS ou depuis l'écran Pinoo We
 
 ### Choisis la carte
 
-Dans le menu **Outils > Carte**, choisis la carte **Pinoo Pi**.
+Dans le menu **Outils > Carte**, choisis la carte **Pinoo Pi Hat**. La **méthode de téléversement** (Upload Method) doit être **Raspberry Pi Hat**.
+
+![Le menu Outils de l'Arduino IDE : carte « Pinoo Pi Hat », Upload Method « Raspberry Pi Hat »](../assets/pi-arduino-kart-menusu.png){ width="640" loading=lazy }
 
 ### Colle le code
 
@@ -44,6 +46,8 @@ void loop() {
   delay(20);
 }
 ```
+![Le code ButonluLed dans l'Arduino IDE avec la sortie « Derleme tamamlandı » (compilation terminée)](../assets/pi-arduino-kod-derleme.png){ width="640" loading=lazy }
+
 
 ### Téléverse
 

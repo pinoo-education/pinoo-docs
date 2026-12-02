@@ -35,19 +35,23 @@ Pour ça, nous utilisons un bloc **si ... alors ... sinon**.
 
 ### Ouvre Pinoo Studio
 
-Ouvre **Pinoo Studio** depuis le bureau de Pinoo OS ou depuis l'écran Pinoo Welcome. Choisis **Pinoo Pi** parmi les cartes et ouvre l'éditeur de blocs.
+Ouvre **Pinoo Studio** depuis le bureau de Pinoo OS ou depuis l'écran Pinoo Welcome. Sur l'écran des cartes, choisis **Pinoo Pi Hat**, passe à l'onglet **Dikey Bloklar** (blocs verticaux) et clique sur **Editörü Başlat** (démarrer l'éditeur). L'éditeur se connecte tout seul à la carte via le Raspberry Pi : pas besoin de choisir un port, de brancher un câble USB ni d'installer un pilote.
+
+![Pinoo Studio, carte Pinoo Pi Hat : onglet Blocs verticaux et bouton Démarrer l'éditeur](../assets/pi-studio-dikey-bloklar.png){ width="560" loading=lazy }
 
 ### Répéter indéfiniment
 
-Pose le bloc **répéter indéfiniment** dans la zone de travail. Place un bloc **si ... alors ... sinon** à l'intérieur.
+Pose le bloc **sürekli tekrarla** (répéter indéfiniment) dans la zone de travail. Place un bloc **eğer ... ise ... değilse** (si ... alors ... sinon) à l'intérieur. Utilise la zone de recherche à gauche pour trouver les blocs.
 
 ### La question : est-ce qu'on appuie sur le bouton ?
 
-Dans l'espace à côté de **si**, mets un bloc **=**. Dans sa case de gauche, mets le bloc **lire le bouton** et règle le port sur **3**. Dans la case de droite, écris `1`.
+Dans l'espace à côté de **eğer** (si), mets un bloc **=**. Dans sa case de gauche, mets le bloc **Buton Kapı [3] Değeri Oku** (lire le bouton) et règle le port sur **3**. Dans la case de droite, écris `1`.
 
 ### Allume et éteins la LED
 
-À l'intérieur de **si**, mets le bloc **allumer la LED**, avec le port **4** et la valeur **1**. À l'intérieur de **sinon**, mets un deuxième bloc pareil, avec la valeur **0**.
+À l'intérieur de **eğer**, mets le bloc **LED Kapı [4] Değeri [1] Ayarla** (régler la LED) : port **4**, valeur **1**. À l'intérieur de **değilse** (sinon), mets un deuxième bloc pareil, avec la valeur **0**.
+
+![Le programme terminé dans Pinoo Studio : répéter indéfiniment, si bouton = 1 alors LED 1, sinon LED 0](../assets/pi-studio-program.png){ width="700" loading=lazy }
 
 ### Téléverse
 

@@ -35,19 +35,23 @@ We do this with an **if ... then ... else** block.
 
 ### Open Pinoo Studio
 
-Open **Pinoo Studio** from the Pinoo OS desktop or from the Pinoo Welcome screen. Choose **Pinoo Pi** from the boards and open the block editor.
+Open **Pinoo Studio** from the Pinoo OS desktop or from the Pinoo Welcome screen. On the board screen choose the **Pinoo Pi Hat** card, switch to the **Dikey Bloklar** (Vertical Blocks) tab and click **Editörü Başlat** (Start Editor). The editor connects to the board by itself through the Raspberry Pi; you don't need to pick a port, plug in a USB cable or install a driver.
+
+![Pinoo Studio, Pinoo Pi Hat board: Vertical Blocks tab and Start Editor button](../assets/pi-studio-dikey-bloklar.png){ width="560" loading=lazy }
 
 ### Forever
 
-Put the **forever** block in the workspace. Place an **if ... then ... else** block inside it.
+Put the **sürekli tekrarla** (forever) block in the workspace. Place an **eğer ... ise ... değilse** (if ... then ... else) block inside it. Use the search box on the left to find blocks.
 
 ### Question: is the button being pressed?
 
-Put an **=** block in the space next to **if**. Put the **read button** block in its left box and set the port to **3**. Type `1` in the right box.
+Put an **=** block in the space next to **eğer** (if). Put the **Buton Kapı [3] Değeri Oku** (read button) block in its left box and set the port to **3**. Type `1` in the right box.
 
 ### Turn the LED on and off
 
-Put the **turn on LED** block inside **if**, and set the port to **4** and the value to **1**. Put another one of the same block inside **else** and set its value to **0**.
+Put the **LED Kapı [4] Değeri [1] Ayarla** (set LED) block inside **eğer**: port **4**, value **1**. Put another one of the same block inside **değilse** (else) and set its value to **0**.
+
+![The finished program in Pinoo Studio: forever, if button is 1 then LED 1, else LED 0](../assets/pi-studio-program.png){ width="700" loading=lazy }
 
 ### Upload
 

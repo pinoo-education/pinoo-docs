@@ -21,7 +21,9 @@ Open **Arduino IDE** from the Pinoo OS desktop or from the Pinoo Welcome screen.
 
 ### Select the board
 
-Select the **Pinoo Pi** board from the **Tools > Board** menu.
+Select the **Pinoo Pi Hat** board from the **Tools > Board** menu. **Upload Method** should be **Raspberry Pi Hat**.
+
+![The Tools menu in Arduino IDE: Board "Pinoo Pi Hat", Upload Method "Raspberry Pi Hat"](../assets/pi-arduino-kart-menusu.png){ width="640" loading=lazy }
 
 ### Paste the code
 
@@ -44,6 +46,8 @@ void loop() {
   delay(20);
 }
 ```
+![The ButonluLed code in Arduino IDE with the "Derleme tamamlandı" (compile done) output](../assets/pi-arduino-kod-derleme.png){ width="640" loading=lazy }
+
 
 ### Upload
 
