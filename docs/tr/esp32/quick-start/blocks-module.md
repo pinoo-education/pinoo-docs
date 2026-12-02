@@ -6,13 +6,6 @@ icon: material/toy-brick-plus-outline
 
 Kartının kendi ışıklarını bloklarla yaktın. Şimdi karta **modül takacağız**: bir LED ve bir buton. Butona bastığında LED yanacak, bıraktığında sönecek.
 
-<figure class="pinoo-video-dosya" markdown="0">
-  <video controls preload="metadata" poster="../assets/video/studio-ilk-modul.jpg">
-    <source src="../assets/video/studio-ilk-modul.mp4" type="video/mp4">
-  </video>
-  <figcaption>Bu adımın videosu</figcaption>
-</figure>
-
 ## Modül nasıl takılır?
 
 Her modülün bir kablosu var. Kablonun iki ucu da telefon kablosu ucuna benzer.

@@ -6,13 +6,6 @@ icon: material/toy-brick-plus-outline
 
 You lit your board's own lights with blocks. Now we'll **plug modules into the board**: an LED and a button. When you press the button, the LED turns on; when you let go, it turns off.
 
-<figure class="pinoo-video-dosya" markdown="0">
-  <video controls preload="metadata" poster="../assets/video/studio-ilk-modul.jpg">
-    <source src="../assets/video/studio-ilk-modul.mp4" type="video/mp4">
-  </video>
-  <figcaption>The video for this step</figcaption>
-</figure>
-
 ## How do you plug in a module?
 
 Every module has a cable. Both ends of the cable look like the end of a phone cable.
