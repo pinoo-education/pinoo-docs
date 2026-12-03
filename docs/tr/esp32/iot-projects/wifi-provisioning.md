@@ -46,6 +46,10 @@ ve her şey hazır olduğunda, kartımızla **veri göndermeye başlayacağız.*
 
 ### 1. iot.pinoo.io Üzerinden Cihaz Oluşturma
 
+!!! tip "Kartını Pinoo Kontrol Merkezi ile aktive ettin mi?"
+
+    [Aktivasyon](activation.md) kartı iot.pinoo.io hesabına zaten bağlar ve cihazı senin için oluşturur; token da karta yazılır. Bu adımı atlayabilir, 5. adımdaki kurulum sayfasında token kutusunu boş bırakabilirsin.
+
 1. iot.pinoo.io adresine git.
 2. Giriş yaptıktan sonra **“Cihazlar”** sekmesine tıkla.
 3. **Yeni cihaz ekle** butonuna bas.
@@ -114,6 +118,9 @@ Bağlantılar: **ışık sensörü Kapı 5**'e, **LED modülü Kapı 1**'e takı
      * iot.pinoo.io'daki cihazının erişim anahtarını (token) yazarsın. Kart bunları saklar ve
      * sonraki açılışlarda kendiliğinden bağlanır.
      *
+     * Kartı Pinoo Kontrol Merkezi ile aktive ettiysen token zaten kartta kayıtlıdır: kurulum
+     * sayfasında token kutusunu boş bırakabilirsin.
+     *
      * Bu örnek üç parçaya bölünmüştür (Arduino IDE'de üstteki sekmeler):
      *   - WifiKurulum : Wi-Fi ve token kurulumu (SmartProv)
      *   - IotBaglanti : iot.pinoo.io bağlantısı, veri gönderme, komut alma
@@ -168,7 +175,7 @@ Bağlantılar: **ışık sensörü Kapı 5**'e, **LED modülü Kapı 1**'e takı
     void   wifiKurulumBaslat();    // setup() içinde bir kez çağır
     void   wifiKurulumGuncelle();  // loop() içinde her seferinde çağır
     bool   wifiBagliMi();          // Wi-Fi'ye bağlı mı?
-    String iotToken();             // kurulum sayfasında girilen iot.pinoo.io token'ı
+    String iotToken();             // iot.pinoo.io token'ı: kurulum sayfasından ya da aktivasyondan
     ```
 
 === "WifiKurulum.cpp"
@@ -182,6 +189,7 @@ Bağlantılar: **ışık sensörü Kapı 5**'e, **LED modülü Kapı 1**'e takı
     #define SP_AP_PREFIX "Pinoo"  // kurulum ağının adı: Pinoo_XXXX
     #include <SmartProv.h>
     #include "WifiKurulum.h"
+    #include <Preferences.h>
 
     // Pinoo ESP32'de durum LED'i USER LED (GPIO 13), sıfırlama düğmesi BOOT (GPIO 0).
     // SmartProv'un varsayılan LED pini (GPIO 2) bu kartta Motor 1'e bağlı olduğu için kullanılmaz.
@@ -208,8 +216,18 @@ Bağlantılar: **ışık sensörü Kapı 5**'e, **LED modülü Kapı 1**'e takı
       return kurulum.isConnected();
     }
 
+    // Token önce kurulum sayfasından (SmartProv) okunur. Orada yoksa Pinoo Kontrol Merkezi ile
+    // aktivasyonda karta yazılan kopyaya bakılır. Böylece BOOT ile kurulum sıfırlansa da token kaybolmaz.
+    // Token from the setup page first; otherwise the copy written at activation by Pinoo Control Center.
     String iotToken() {
-      return kurulum.getField("iot_token");
+      String t = kurulum.getField("iot_token");
+      if (t.length() > 0) return t;
+      Preferences p;
+      if (p.begin("pinoo", true)) {
+        t = p.getString("iot_token", "");
+        p.end();
+      }
+      return t;
     }
     ```
 

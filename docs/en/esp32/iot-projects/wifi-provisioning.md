@@ -46,6 +46,10 @@ and when everything is ready, we'll **start sending data** with our board.
 
 ### 1. Creating a Device on iot.pinoo.io
 
+!!! tip "Did you activate your board with Pinoo Control Center?"
+
+    [Activation](activation.md) already links the board to your iot.pinoo.io account and creates the device for you; the token is written to the board too. You can skip this step and leave the token box empty on the setup page in step 5.
+
 1. Go to iot.pinoo.io.
 2. After signing in, click the **“Devices”** tab.
 3. Press the **Add new device** button.
@@ -114,6 +118,9 @@ Connections: the **light sensor** goes into **Port 5** and the **LED module** in
      * opens you choose your Wi-Fi and type your password and the access token of your device on
      * iot.pinoo.io. The board saves them and connects by itself on later starts.
      *
+     * Kartı Pinoo Kontrol Merkezi ile aktive ettiysen token zaten kartta kayıtlıdır: kurulum
+     * sayfasında token kutusunu boş bırakabilirsin.
+     *
      * This example is split into three parts (the tabs at the top of Arduino IDE):
      *   - WifiKurulum : Wi-Fi and token setup (SmartProv)
      *   - IotBaglanti : iot.pinoo.io connection, sending data, receiving commands
@@ -168,7 +175,7 @@ Connections: the **light sensor** goes into **Port 5** and the **LED module** in
     void   wifiKurulumBaslat();    // call once in setup()
     void   wifiKurulumGuncelle();  // call every time in loop()
     bool   wifiBagliMi();          // connected to Wi-Fi?
-    String iotToken();             // the iot.pinoo.io token entered on the setup page
+    String iotToken();             // iot.pinoo.io token: from the setup page or from activation
     ```
 
 === "WifiKurulum.cpp"
@@ -183,6 +190,7 @@ Connections: the **light sensor** goes into **Port 5** and the **LED module** in
     #define SP_AP_PREFIX "Pinoo"  // name of the setup network: Pinoo_XXXX
     #include <SmartProv.h>
     #include "WifiKurulum.h"
+    #include <Preferences.h>
 
     // On Pinoo ESP32 the status LED is the USER LED (GPIO 13) and the reset button is BOOT (GPIO 0).
     // SmartProv's default LED pin (GPIO 2) is not used, because on this board it is connected to Motor 1.
@@ -209,8 +217,18 @@ Connections: the **light sensor** goes into **Port 5** and the **LED module** in
       return kurulum.isConnected();
     }
 
+    // Token önce kurulum sayfasından (SmartProv) okunur. Orada yoksa Pinoo Kontrol Merkezi ile
+    // aktivasyonda karta yazılan kopyaya bakılır. Böylece BOOT ile kurulum sıfırlansa da token kaybolmaz.
+    // Token from the setup page first; otherwise the copy written at activation by Pinoo Control Center.
     String iotToken() {
-      return kurulum.getField("iot_token");
+      String t = kurulum.getField("iot_token");
+      if (t.length() > 0) return t;
+      Preferences p;
+      if (p.begin("pinoo", true)) {
+        t = p.getString("iot_token", "");
+        p.end();
+      }
+      return t;
     }
     ```
 

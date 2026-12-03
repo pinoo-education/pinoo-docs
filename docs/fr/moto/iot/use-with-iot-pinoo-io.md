@@ -131,6 +131,10 @@ Téléverse le programme ci-dessous sur ton module ESP-01. **Tu n'as besoin d'é
  *    - Il publie directement sur ThingsBoard les lignes de télémétrie (au format JSON) qui arrivent de la Pinoo Moto par le port série.
  *    - Il transmet directement à la Pinoo Moto, par le port série, les ordres de contrôle à distance (RPC) qui viennent de ThingsBoard.
  *    - Quand la commande "SYS:RESET_WIFI" arrive de la Pinoo Moto, il efface les informations réseau enregistrées et repasse en mode configuration.
+ *    - Kart Pinoo Kontrol Merkezi ile aktive edildiyse Pinoo Moto token'ı "SYS:TOKEN:<token>" ile verir.
+ *      Bu durumda kurulum sayfasında token kutusu boş bırakılabilir. Aktivasyon token'ı varsa
+ *      kurulum sayfasındaki token'dan önce gelir (eski bir token sayfada kalmış olabilir).
+
  * 
  * Matériel :
  *   - ESP-01 (ESP8266, 1MB Flash)
@@ -168,6 +172,7 @@ PubSubClient mqttClient(espClient);
 String tbServer = "iot.pinoo.io";
 int    tbPort   = 1883;
 String tbToken  = "";
+bool   tokenFromBoard  = false;  // Pinoo Moto aktivasyon token'ı verdi mi? (verdiyse o kullanılır)
 
 unsigned long lastMqttRetry = 0;
 bool tbConnectedLast = false;
@@ -257,7 +262,7 @@ void setup() {
 
     if (savedServer.length() > 0) tbServer = savedServer;
     if (savedPort.length() > 0)   tbPort   = savedPort.toInt();
-    if (savedToken.length() > 0)  tbToken  = savedToken;
+    if (savedToken.length() > 0 && !tokenFromBoard) tbToken = savedToken;
 
     Serial.print("[INFO:TB_SERVER:");
     Serial.print(tbServer);
@@ -355,6 +360,21 @@ void loop() {
           }
         }
       }
+      // AKTİVASYON TOKEN'I:
+      // Pinoo Moto, Pinoo Kontrol Merkezi aktivasyonunda kaydedilen token'ı gönderir
+      // (SYS:TOKEN:<token>). Kurulum sayfasındaki token'dan önce gelir.
+      // Token is kept in RAM only; Pinoo Moto sends it again after every restart.
+      else if (line.startsWith("SYS:TOKEN:")) {
+        String t = line.substring(10);
+        t.trim();
+        if (t.length() > 0 && t.length() < 64 && t != tbToken) {
+          tbToken = t;
+          tokenFromBoard = true;
+          Serial.println("[STATUS:TOKEN_FROM_BOARD]");
+          if (mqttClient.connected()) mqttClient.disconnect();
+          lastMqttRetry = 0;  // hemen yeniden bağlan / reconnect right away
+        }
+      }
       // ORDRE SYSTÈME / RÉINITIALISATION DES RÉGLAGES :
       // Si on veut réinitialiser le Wi-Fi / le jeton avec un bouton de la Pinoo Moto
       else if (line == "SYS:RESET_WIFI" || line == "RESET_WIFI") {
@@ -385,7 +405,7 @@ Une fois le firmware téléversé, quand l'appareil démarre pour la première f
 3. Dès que tu es connecté, la **page de configuration SmartProv** s'ouvre automatiquement dans ton navigateur (si elle ne s'ouvre pas, va à l'adresse `192.168.4.1` dans le navigateur).
 4. **Choix du Wi-Fi :** les réseaux autour de toi sont recherchés ; choisis le réseau de ta maison ou de ton école et entre son mot de passe.
 5. **Informations ThingsBoard :**
-   * **Jeton de l'appareil ThingsBoard :** colle le jeton d'accès de l'appareil (Access Token) que tu as obtenu sur [iot.pinoo.io](https://iot.pinoo.io).
+   * **Jeton de l'appareil ThingsBoard :** si tu as [activé ta carte avec le Pinoo Control Center](activation.md), **laisse-le vide** : le jeton est enregistré dans la Pinoo Moto et donné automatiquement à l'ESP-01. Sinon, colle le jeton d'accès de l'appareil (Access Token) que tu as obtenu sur [iot.pinoo.io](https://iot.pinoo.io).
    * **Adresse du serveur ThingsBoard :** tu peux laisser la valeur par défaut `iot.pinoo.io`.
    * **Port ThingsBoard :** tu peux laisser la valeur standard `1883`.
 6. Clique sur le bouton **Enregistrer (Save)**.

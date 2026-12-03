@@ -61,6 +61,14 @@ Kod, SDK içindeki `examples/Pinoo_Moto/ThingsBoard_ESP01/PinooMoto_ThingsBoard_
  *    - ThingsBoard'dan gelen uzaktan kontrol komutlarını (RPC) ayrıştırır ve motorları/eyleyicileri çalıştırır.
  *    - İstenirse ThingsBoard'a RPC cevabı (response) döner.
  *    - Kart üzerindeki bir durumdan veya butondan ESP-01'in Wi-Fi ayarlarını sıfırlayabilir ("SYS:RESET_WIFI").
+ * 3. Kart Pinoo Kontrol Merkezi ile aktive edildiyse iot.pinoo.io token'ı Pinoo Moto'nun
+ *    EEPROM'unda durur. Bu yazılım onu ESP-01'e "SYS:TOKEN:<token>" satırıyla verir; böylece
+ *    ESP-01 kurulum sayfasında token kutusu boş bırakılabilir (aktivasyon token'ı önceliklidir).
+ * 4. Pinoo Kontrol Merkezi aktivasyonu dahili Bluetooth modülü (JDY-23) üzerinden yapılır:
+ *    PCC "Z#" (seri numarası), "K?#" (token var mı) ve "K<token>#" (token'ı kaydet) gönderir,
+ *    yanıtlar da '#' ile biter. Bu yazılım yüklüyken ayrı aktivasyon yazılımı gerekmez.
+ * 5. RGB LED durumları: turuncu = ESP-01 kurulum modunda, yeşil flaş = iot.pinoo.io'ya bağlandı,
+ *    kırmızı flaş = bağlantı reddedildi/koptu, mor = ESP-01'de token yok (kart aktive edilmemiş).
  * 
  * ÖNEMLİ:
  * Pinoo Moto'ya bu kodu yüklerken ESP-01 modülü kart soketinden GEÇİCİ OLARAK ÇIKARILMALIDIR!
@@ -70,6 +78,8 @@ Kod, SDK içindeki `examples/Pinoo_Moto/ThingsBoard_ESP01/PinooMoto_ThingsBoard_
  */
 
 #include <Pinoo.h>
+#include <EEPROM.h>
+#include <avr/boot.h>
 
 // =============================================================================
 // DONANIM VE BİLEŞEN TANIMLAMALARI
@@ -251,9 +261,73 @@ String jsonValue(const String& payload, const char* key) {
 }
 
 // =============================================================================
+// AKTİVASYON TOKEN'I (ACTIVATION TOKEN)
+// =============================================================================
+// Pinoo Kontrol Merkezi aktivasyonu token'ı EEPROM'un sonuna yazar:
+// 956-957 'P','T' işareti, 958 uzunluk, 959'dan itibaren token.
+// The activation stores the token at the end of EEPROM (see layout above).
+const int TOKEN_ADRES = 956;
+
+String aktivasyonToken() {
+  if (EEPROM.read(TOKEN_ADRES) != 'P' || EEPROM.read(TOKEN_ADRES + 1) != 'T') return "";
+  uint8_t n = EEPROM.read(TOKEN_ADRES + 2);
+  if (n == 0 || n > 64) return "";
+  String t;
+  for (uint8_t i = 0; i < n; i++) t += (char)EEPROM.read(TOKEN_ADRES + 3 + i);
+  return t;
+}
+
+// Aktivasyon (PCC) için kartın seri numarası: ATmega328P imza satırı, 18 hex.
+// Board serial for activation: ATmega328P signature row, 18 hex digits.
+String seriNumarasi() {
+  String s;
+  for (uint8_t i = 0; i < 10; i++) {
+    if (i == 6) continue;  // 0x14 atlanır / skipped
+    uint8_t b = boot_signature_byte_get(0x0E + i);
+    if (b < 0x10) s += '0';
+    s += String(b, HEX);
+  }
+  s.toUpperCase();
+  return s;
+}
+
+bool tokenKaydet(const String& t) {
+  if (t.length() == 0 || t.length() > 64) return false;
+  EEPROM.update(TOKEN_ADRES, 'P');
+  EEPROM.update(TOKEN_ADRES + 1, 'T');
+  EEPROM.update(TOKEN_ADRES + 2, (uint8_t)t.length());
+  for (uint8_t i = 0; i < t.length(); i++) EEPROM.update(TOKEN_ADRES + 3 + i, t[i]);
+  return aktivasyonToken() == t;
+}
+
+// Token'ı ESP-01'e ver (kartta token yoksa bir şey göndermez).
+// Give the token to the ESP-01 (sends nothing if the board has no token).
+void tokenGonder() {
+  String t = aktivasyonToken();
+  if (t.length() == 0) return;
+  Serial.print("SYS:TOKEN:");
+  Serial.println(t);
+}
+
+// =============================================================================
 // GELEN SERİ VERİLERİ AYRIŞTIRICI (PARSER)
 // =============================================================================
 void processIncomingSerial(String line) {
+  // PCC aktivasyon komutları (JDY-23 üzerinden): Z#, K?#, K<token>#
+  // PCC activation commands over the built-in Bluetooth (JDY-23)
+  if (line.endsWith("#")) {
+    String k = line.substring(0, line.length() - 1);
+    if (k == "Z") {
+      Serial.println("Z" + seriNumarasi() + "#");
+    } else if (k == "K?") {
+      Serial.println(aktivasyonToken().length() > 0 ? "K1#" : "K0#");
+    } else if (k.length() > 1 && k[0] == 'K') {
+      bool ok = tokenKaydet(k.substring(1));
+      Serial.println(ok ? "KOK#" : "KERR#");
+      if (ok) tokenGonder();  // ESP-01 yeni token'la hemen bağlansın
+    }
+    return;
+  }
   // Format: RPC:<requestId>:<json_payload>
   // Örn: RPC:1:{"method":"setMotor","params":180}
   if (line.startsWith("RPC:")) {
@@ -273,6 +347,15 @@ void processIncomingSerial(String line) {
       }
     }
   }
+  // ESP-01 açıldı, Wi-Fi'ye bağlandı ya da token istiyor: aktivasyon token'ını ver
+  // ESP-01 started, joined Wi-Fi or needs a token: hand over the activation token
+  else if (line == "[PINOO_MOTO_ESP01_SMARTPROV_START]" ||
+           line == "[STATUS:WIFI_CONNECTED]" ||
+           line == "[ERROR:TB_TOKEN_EMPTY]") {
+    tokenGonder();
+    // Kartta da token yoksa mor yak: kart henüz aktive edilmemiş
+    if (line == "[ERROR:TB_TOKEN_EMPTY]" && aktivasyonToken().length() == 0) rgb.setColorAll(120, 0, 255);
+  }
   // ESP-01 Durum Bildirimleri
   else if (line == "[STATUS:SETUP_MODE]") {
     // ESP-01 kurulum modunda (AP açık); RGB LED'i turuncu yaparak kullanıcıya bildir
@@ -282,6 +365,12 @@ void processIncomingSerial(String line) {
   else if (line == "[STATUS:TB_CONNECTED]") {
     // ThingsBoard'a başarıyla bağlandı; yeşil flaş
     rgb.setColorAll(0, 255, 0);
+    delay(200);
+    rgb.clear();
+  }
+  else if (line.startsWith("[ERROR:TB_CONNECT_FAILED")) {
+    // Sunucu bağlantıyı reddetti (yanlış/eski token ya da ağ sorunu); kırmızı flaş
+    rgb.setColorAll(255, 0, 0);
     delay(200);
     rgb.clear();
   }
@@ -312,6 +401,10 @@ void setup() {
   rgb.setColorAll(0, 0, 255);
   delay(400);
   rgb.clear();
+
+  // ESP-01 Pinoo Moto'dan önce açılmış olabilir; token'ı bir kez de burada ver
+  // The ESP-01 may have started first; hand over the token once here as well
+  tokenGonder();
 }
 
 // =============================================================================

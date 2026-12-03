@@ -46,6 +46,10 @@ et quand tout sera prêt, nous allons **commencer à envoyer des données** avec
 
 ### 1. Créer un appareil sur iot.pinoo.io
 
+!!! tip "As-tu activé ta carte avec le Pinoo Control Center ?"
+
+    L'[activation](activation.md) lie déjà la carte à ton compte iot.pinoo.io et crée l'appareil pour toi ; le jeton est aussi écrit dans la carte. Tu peux sauter cette étape et laisser la case du jeton vide sur la page de configuration à l'étape 5.
+
 1. Va sur le site iot.pinoo.io.
 2. Une fois connecté, clique sur l'onglet **« Appareils »** (**Devices**).
 3. Appuie sur le bouton **Ajouter un appareil** (**Add new device**).
@@ -114,6 +118,9 @@ Branchements : le **capteur de lumière** se branche sur le **port 5** et le **m
      * téléphone, une page s'ouvre : tu y choisis ton Wi-Fi, tu tapes ton mot de passe et la clé
      * d'accès (jeton) de ton appareil sur iot.pinoo.io. La carte les garde en mémoire et se connecte
      * toute seule aux démarrages suivants.
+     * Kartı Pinoo Kontrol Merkezi ile aktive ettiysen token zaten kartta kayıtlıdır: kurulum
+     * sayfasında token kutusunu boş bırakabilirsin.
+     *
      *
      * Cet exemple est découpé en trois parties (les onglets en haut de l'Arduino IDE) :
      *   - WifiKurulum : configuration du Wi-Fi et du jeton (SmartProv)
@@ -169,7 +176,7 @@ Branchements : le **capteur de lumière** se branche sur le **port 5** et le **m
     void   wifiKurulumBaslat();    // à appeler une fois dans setup()
     void   wifiKurulumGuncelle();  // à appeler à chaque passage dans loop()
     bool   wifiBagliMi();          // connectée au Wi-Fi ?
-    String iotToken();             // le jeton iot.pinoo.io saisi sur la page de configuration
+    String iotToken();             // jeton iot.pinoo.io : page de configuration ou activation
     ```
 
 === "WifiKurulum.cpp"
@@ -184,6 +191,7 @@ Branchements : le **capteur de lumière** se branche sur le **port 5** et le **m
     #define SP_AP_PREFIX "Pinoo"  // nom du réseau de configuration : Pinoo_XXXX
     #include <SmartProv.h>
     #include "WifiKurulum.h"
+    #include <Preferences.h>
 
     // Sur la Pinoo ESP32, la LED d'état est la USER LED (GPIO 13) et le bouton de réinitialisation est BOOT (GPIO 0).
     // La broche LED par défaut de SmartProv (GPIO 2) n'est pas utilisée, car sur cette carte elle est reliée au Moteur 1.
@@ -210,8 +218,18 @@ Branchements : le **capteur de lumière** se branche sur le **port 5** et le **m
       return kurulum.isConnected();
     }
 
+    // Token önce kurulum sayfasından (SmartProv) okunur. Orada yoksa Pinoo Kontrol Merkezi ile
+    // aktivasyonda karta yazılan kopyaya bakılır. Böylece BOOT ile kurulum sıfırlansa da token kaybolmaz.
+    // Token from the setup page first; otherwise the copy written at activation by Pinoo Control Center.
     String iotToken() {
-      return kurulum.getField("iot_token");
+      String t = kurulum.getField("iot_token");
+      if (t.length() > 0) return t;
+      Preferences p;
+      if (p.begin("pinoo", true)) {
+        t = p.getString("iot_token", "");
+        p.end();
+      }
+      return t;
     }
     ```
 
