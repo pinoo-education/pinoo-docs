@@ -38,7 +38,7 @@ Install the program on your computer. You'll use it in a moment to prepare the c
 
 ### Download the Pinoo OS file
 
-<a href="https://dev.proteales.com.tr/pinoo/2026-05-06-pinooos-2026-arm64.zip" class="button primary" data-icon="download">Download the Pinoo OS Image</a>
+<a href="https://dev.proteales.com.tr/pinoo/latest.zip" class="button primary" data-icon="download">Download the Pinoo OS Image</a>
 
 Save the file somewhere on your computer where you can find it easily.
 

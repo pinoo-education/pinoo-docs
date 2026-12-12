@@ -38,7 +38,7 @@ Installe le programme sur ton ordinateur. Tu vas l'utiliser dans un instant pour
 
 ### Télécharge le fichier Pinoo OS
 
-<a href="https://dev.proteales.com.tr/pinoo/2026-05-06-pinooos-2026-arm64.zip" class="button primary" data-icon="download">Télécharger l'image Pinoo OS</a>
+<a href="https://dev.proteales.com.tr/pinoo/latest.zip" class="button primary" data-icon="download">Télécharger l'image Pinoo OS</a>
 
 Enregistre le fichier à un endroit de ton ordinateur où tu le retrouveras facilement.
 

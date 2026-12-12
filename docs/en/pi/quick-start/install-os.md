@@ -16,7 +16,7 @@ Download **Raspberry Pi Imager** from [raspberrypi.com/software](https://www.ras
 
 ### Download Pinoo OS
 
-Download the file from the [Download the Pinoo OS Image](https://dev.proteales.com.tr/pinoo/2026-05-06-pinooos-2026-arm64.zip){ target="_blank" } link and save it somewhere easy to find.
+Download the file from the [Download the Pinoo OS Image](https://dev.proteales.com.tr/pinoo/latest.zip){ target="_blank" } link and save it somewhere easy to find.
 
 ### Plug the microSD card into the computer
 

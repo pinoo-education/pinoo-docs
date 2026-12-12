@@ -16,7 +16,7 @@ Télécharge **Raspberry Pi Imager** sur [raspberrypi.com/software](https://www.
 
 ### Télécharge Pinoo OS
 
-Télécharge le fichier avec le lien [Télécharger l'image de Pinoo OS](https://dev.proteales.com.tr/pinoo/2026-05-06-pinooos-2026-arm64.zip){ target="_blank" } et enregistre-le à un endroit où tu le retrouveras facilement.
+Télécharge le fichier avec le lien [Télécharger l'image de Pinoo OS](https://dev.proteales.com.tr/pinoo/latest.zip){ target="_blank" } et enregistre-le à un endroit où tu le retrouveras facilement.
 
 ### Branche la carte microSD sur l'ordinateur
 

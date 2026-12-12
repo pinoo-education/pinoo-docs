@@ -16,7 +16,7 @@ Bu adımı **başka bir bilgisayarda** yapacaksın. Pinoo OS'u microSD karta yaz
 
 ### Pinoo OS'u indir
 
-[Pinoo OS İmajını İndir](https://dev.proteales.com.tr/pinoo/2026-05-06-pinooos-2026-arm64.zip){ target="_blank" } bağlantısından dosyayı indir ve kolay bulacağın bir yere kaydet.
+[Pinoo OS İmajını İndir](https://dev.proteales.com.tr/pinoo/latest.zip){ target="_blank" } bağlantısından dosyayı indir ve kolay bulacağın bir yere kaydet.
 
 ### microSD kartı bilgisayara tak
 
