@@ -52,7 +52,7 @@ Dans l'Arduino IDE, **Outils > Carte > Pinoo AVR Boards > Pinoo Moto** (**Tools 
 Branche les quatre moteurs selon le tableau ci-dessus et alimente les moteurs (VM1 / VM2). Quand la carte s'allume, tu entends un petit bip et les LED RVB s'allument en bleu un instant.
 
 ### Connecte-toi avec le téléphone
-Ouvre Pinoo Control Center, choisis **Contrôle PinooBot**, choisis **Moto** comme carte et appuie sur **Connexion rapide** pour l'appareil **JDY-23 (Pinoo Kart)**. Pour les étapes détaillées, regarde la page [Bluetooth](../onboard/bluetooth.md). Une fois connectée, la carte joue une petite mélodie.
+Ouvre Pinoo Control Center, choisis la carte **Moto**, puis le projet **Voiture 4x4**, et appuie sur **Connexion rapide** pour l'appareil **JDY-23 (Pinoo Kart)** (ou le nom du module Bluetooth externe installé). Pour les étapes détaillées, regarde la page [Bluetooth](../onboard/bluetooth.md). Une fois connectée, la carte joue une petite mélodie.
 
 ### Pilote
 Avec le levier **Direction** à gauche, tourne à droite et à gauche ; avec le levier **Accélérateur / Frein** à droite, avance et recule. Choisis la vitesse avec les boutons **Vitesse 1–4** au milieu. Le bouton **LED** allume et éteint les LED RVB.

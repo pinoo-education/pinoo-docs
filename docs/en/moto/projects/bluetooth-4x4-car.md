@@ -52,7 +52,7 @@ In the Arduino IDE, make sure **Tools > Board > Pinoo AVR Boards > Pinoo Moto** 
 Connect the four motors as shown in the table above and turn on the motor power (VM1 / VM2). When the board turns on, you'll hear a short beep and the RGB LEDs will light up blue for a moment.
 
 ### Connect with your phone
-Open Pinoo Control Center, choose **PinooBot Control**, choose **Moto** as the board and press **Quick Connect** for the **JDY-23 (Pinoo Board)** device. For detailed steps, see the [Bluetooth](../onboard/bluetooth.md) page. Once it connects, the board plays a short melody.
+Open Pinoo Control Center, choose the **Moto** board, then the **4x4 Car** project, and press **Quick Connect** for the **JDY-23 (Pinoo Board)** device (or the name of the external Bluetooth module you fitted). For detailed steps, see the [Bluetooth](../onboard/bluetooth.md) page. Once it connects, the board plays a short melody.
 
 ### Drive
 Turn left and right with the **Steering** stick on the left, and go forward and backward with the **Throttle / Brake** stick on the right. Choose the speed with the **Gear 1–4** buttons in the middle. The **LED** button turns the RGB LEDs on and off.

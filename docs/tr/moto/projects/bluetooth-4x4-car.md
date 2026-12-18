@@ -52,7 +52,7 @@ Arduino IDE'de **Araçlar > Kart > Pinoo AVR Boards > Pinoo Moto** seçili olsun
 Dört motoru yukarıdaki tabloya göre bağla ve motor gücünü (VM1 / VM2) ver. Kart açılınca kısa bir bip duyulur ve RGB LED'ler bir an mavi yanar.
 
 ### Telefonla bağlan
-Pinoo Kontrol Merkezi'ni aç, **PinooBot Kontrolü**'nü seç, kart olarak **Moto**'yu seç ve **JDY-23 (Pinoo Kart)** cihazına **Hızlı Bağlan**'a bas. Ayrıntılı adımlar için [Bluetooth](../onboard/bluetooth.md) sayfasına bak. Bağlanınca kartta kısa bir melodi çalar.
+Pinoo Kontrol Merkezi'ni aç, kart olarak **Moto**'yu, sonra **4x4 Araba** projesini seç ve **JDY-23 (Pinoo Kart)** cihazına (harici Bluetooth modülü taktıysan onun adına) **Hızlı Bağlan**'a bas. Ayrıntılı adımlar için [Bluetooth](../onboard/bluetooth.md) sayfasına bak. Bağlanınca kartta kısa bir melodi çalar.
 
 ### Sür
 Soldaki **Yön** çubuğuyla sağa ve sola dön, sağdaki **Gaz / Fren** çubuğuyla ileri ve geri git. Ortadaki **Vites 1–4** düğmeleriyle hızı seç. **LED** düğmesi RGB LED'leri açar ve kapatır.
